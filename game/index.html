@@ -66,6 +66,7 @@ header.band{background:var(--sky);color:#fff;padding-block:14px}
 .note p{margin:0;color:var(--dim);font-size:15px}
 h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:var(--sky2)}
 .stripes{height:10px;background:repeating-linear-gradient(90deg,#e2231a 0 36px,#fff 36px 72px)}
+.timer{width:min(320px,80%);height:10px;border-radius:999px;background:#eee;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;width:100%;background:var(--red)}
 @media(max-width:700px){.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:15%;border-width:2px;font-size:9px;padding:1px}.card{inset:4%}.q h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ball,.keeper{transition:none}.cheer .crowd{animation:none}}
 </style>
@@ -162,10 +163,10 @@ document.querySelector(`.tgt[data-k="${k}"]`).classList.add(ok?'right':'wrong');
 S.res[S.i]=ok?1:0;ok?S.goals++:S.saves++;hud();
 if(ok){[$('leftW'),$('rightW')].forEach(w=>{w.classList.remove('cheer');void w.offsetWidth;w.classList.add('cheer')})}
 $('fbText').textContent=(ok?'Get in! ':'Not this time. ')+q.why;$('fb').hidden=false;$('next').textContent=S.i===8?'See final score':((S.i+1)%3===0?'Meet the coach':'Next penalty');$('next').focus()},600)}
-function jobCard(r){const c=$('card'),x=R[r];c.innerHTML=`<div class="k">End of round ${r+1} · the real job behind it</div><h3>${x.host}</h3><p>${x.job}</p><p><b>${x.route}</b></p><button class="btn" type="button" id="cardBtn">Next round</button>`;c.hidden=false;$('cardBtn').focus();$('cardBtn').onclick=()=>{c.hidden=true;show()}}
+function jobCard(r){const c=$('card'),x=R[r],T=7;c.innerHTML=`<div class="k">End of round ${r+1} · the real job behind it</div><h3>${x.host}</h3><p>${x.job}</p><p><b>${x.route}</b></p><div class="timer" aria-hidden="true"><i id="tbar"></i></div><p class="k" id="tleft" role="status">Next round in ${T}</p>`;c.hidden=false;let n=T;const bar=$('tbar');requestAnimationFrame(()=>{bar.style.transition=`width ${T}s linear`;bar.style.width='0%'});clearInterval(S.tm);S.tm=setInterval(()=>{n--;if(n>0){$('tleft').textContent=`Next round in ${n}`}else{clearInterval(S.tm);c.hidden=true;show()}},1000)}
 function finale(){const c=$('card');const msg=S.goals>=7?'Player of the match!':S.goals>=4?'Solid performance!':'Keep training, you’ll get there!';c.innerHTML=`<div class="k">Full time</div><h3>${S.goals} goals out of 9</h3><p>${msg}</p><p>You just met three real jobs in sport: sports nutritionist, physiotherapist and sports psychologist. Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus();$('again').onclick=restart}
 function next(){$('fb').hidden=true;const done=S.i;S.i++;if(S.i>=9){finale();return}if(S.i%3===0){resetShot();jobCard(Q[done].r);return}show()}
-function restart(){S.i=0;S.goals=0;S.saves=0;S.res=[];$('card').hidden=true;show()}
+function restart(){clearInterval(S.tm);S.i=0;S.goals=0;S.saves=0;S.res=[];$('card').hidden=true;show()}
 $('tgts').addEventListener('click',e=>{const t=e.target.closest('.tgt');if(t)shoot(+t.dataset.k)});
 $('next').addEventListener('click',next);$('restart').addEventListener('click',restart);
 show();
