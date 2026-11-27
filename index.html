@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick It Healthy Website</title>
+<meta name="description" content="Kick It Healthy builds interactive football games that get young people learning about health and careers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion/business: a small student studio's promo site, friendly and confident
+   IDEA a matchday programme: kick-off hero, team sheet, the game as the main feature
+   PICTURE a big illustrated goal with three answer targets and a ball mid-flight, the product itself
+   COLOUR team blue ground for hero and footer, white sections, lime accent, pitch green fields
+   TYPE Fredoka + Inter
+   LAYOUT hero: title left, goal picture right (stacks on phone); then services, project, team sheet, process, contact, footer */
+:root{color-scheme:light;--blue:#0b3a8c;--blue2:#1f6fe0;--lime:#c6f432;--pitch:#1e9b4f;--ink:#0d1b2a;--dim:#44536b;--bg:#ffffff;--soft:#eef4ff;--edge:#c9d6ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+a{color:var(--blue2)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:600;z-index:99}
+.skip:focus{left:16px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,44px);color:var(--blue)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:65ch}
+.nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 24px Fredoka,sans-serif}
+.logo svg{width:40px;height:40px}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;display:inline-block}
+.nav ul a:hover{color:var(--lime)}
+.hero{background:var(--blue);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:19px;color:#dbe6ff}
+.hero .mission{font:600 20px/1.4 Fredoka,sans-serif;color:var(--lime);border-left:4px solid var(--lime);padding-left:14px;margin:18px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:700 17px Fredoka,sans-serif;background:var(--lime);color:var(--ink);border:none;border-radius:999px;padding:12px 24px;min-height:48px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.goalpic{width:100%;height:auto;display:block;border-radius:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc{background:var(--soft);border-radius:16px;padding:22px}
+.svc svg{width:48px;height:48px;margin-bottom:10px}
+.svc p{color:var(--dim);margin:0;font-size:16px}
+.project{background:var(--soft)}
+.project .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:14px}
+.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pitch);color:#fff;font:700 18px Fredoka,sans-serif}
+.steps p{margin:0;color:var(--dim);font-size:16px}
+.steps h3{font-size:19px;margin:0 0 2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:20px}
+.fact{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:14px}
+.fact strong{display:block;font:700 34px/1 Fredoka,sans-serif;color:var(--blue2)}
+.fact span{font-size:14px;color:var(--dim)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.player{text-align:center;border:1px solid var(--edge);border-radius:16px;padding:20px 12px}
+.shirt{width:84px;height:84px;margin:0 auto 10px;display:block}
+.player h3{font-size:19px;margin:0}
+.player p{margin:4px 0 0;color:var(--dim);font-size:15px}
+.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.process div{border-top:4px solid var(--blue2);padding-top:12px}
+.process p{color:var(--dim);font-size:16px;margin:0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+form{display:grid;gap:14px}form .btn{justify-self:start}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+input,textarea,select{width:100%;font:16px Inter,sans-serif;padding:12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue2);outline:none;box-shadow:0 0 0 3px rgba(31,111,224,.25)}
+.ok{background:#e7f8d0;border:2px solid var(--pitch);border-radius:10px;padding:12px;font-weight:600}
+footer{background:var(--ink);color:#c9d3e6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--lime)}
+@media(max-width:900px){.hero .wrap,.project .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.process{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.process{grid-template-columns:minmax(0,1fr)}.nav ul{gap:2px 14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav"><div class="wrap">
+<a class="logo" href="#top" aria-label="Kick It Healthy home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 9l7 5-3 8h-8l-3-8z" fill="#0d1b2a"/><path d="M20 33c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9z" fill="#c6f432"/></svg>
+Kick It Healthy</a>
+<nav aria-label="Main"><ul><li><a href="#services">What we do</a></li><li><a href="#project">Our project</a></li><li><a href="#team">Team</a></li><li><a href="game/">Play</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+</div></header>
+
+<main id="main">
+<section class="band hero" id="top" aria-labelledby="hero-title"><div class="wrap">
+<div>
+<h1 id="hero-title">Learning that hits the back of the net</h1>
+<p>We're a team of five digital apprentices from the University of Sunderland. We build interactive football games that get young people moving, thinking about their health and discovering real careers.</p>
+<p class="mission">Our mission: make healthy choices and future careers feel like a matchday, not a lesson.</p>
+<div class="cta"><a class="btn" href="#project">See our game</a><a class="btn ghost" href="game/">Play the prototype</a></div>
+</div>
+<svg class="goalpic" viewBox="0 0 600 420" role="img" aria-labelledby="pic-t">
+<title id="pic-t">A football goal with three answer targets. A ball is flying towards the middle answer while the keeper dives the wrong way.</title>
+<defs><pattern id="n" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L20 20M20 0L0 20" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/></pattern></defs>
+<rect width="600" height="420" fill="#1f6fe0"/>
+<rect y="300" width="600" height="120" fill="#1e9b4f"/>
+<rect y="300" width="600" height="8" fill="#22a957"/>
+<rect x="70" y="80" width="460" height="222" fill="rgba(0,0,0,.2)"/>
+<rect x="70" y="80" width="460" height="222" fill="url(#n)"/>
+<path d="M70 304V80h460v224" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+<g font-family="Fredoka, sans-serif" font-weight="700" font-size="20" text-anchor="middle">
+<rect x="98" y="150" width="120" height="80" rx="12" fill="rgba(13,27,42,.6)" stroke="#fff" stroke-width="3"/><text x="158" y="196" fill="#fff">2 a day</text>
+<rect x="240" y="150" width="120" height="80" rx="12" fill="rgba(198,244,50,.7)" stroke="#c6f432" stroke-width="3"/><text x="300" y="196" fill="#0d1b2a">5 a day</text>
+<rect x="382" y="150" width="120" height="80" rx="12" fill="rgba(13,27,42,.6)" stroke="#fff" stroke-width="3"/><text x="442" y="196" fill="#fff">10 a day</text>
+</g>
+<g transform="translate(470 272) rotate(75) scale(.8)"><circle r="16" fill="#f2c79b" cy="-40"/><rect x="-22" y="-22" width="44" height="50" rx="10" fill="#ff8a00"/><rect x="-18" y="26" width="14" height="38" rx="6" fill="#0d1b2a"/><rect x="4" y="26" width="14" height="38" rx="6" fill="#0d1b2a"/></g>
+<path d="M300 380 Q300 300 300 240" stroke="rgba(255,255,255,.6)" stroke-width="4" stroke-dasharray="6 8" fill="none"/>
+<g transform="translate(300 262)"><circle r="20" fill="#fff" stroke="#0d1b2a" stroke-width="2"/><path d="M0-10l8 6-3 9h-10l-3-9z" fill="#0d1b2a"/></g>
+<text x="300" y="50" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#fff">How many portions of fruit and veg a day?</text>
+</svg>
+</div></section>
+
+<section class="band" id="services" aria-labelledby="svc-title"><div class="wrap">
+<h2 id="svc-title">What we do</h2>
+<p>We bring together game design, web development and cyber security skills from our day jobs to build digital experiences people actually want to use.</p>
+<div class="grid3">
+<article class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="4" fill="#1f6fe0"/><circle cx="24" cy="24" r="7" fill="#c6f432"/></svg><h3>Immersive games</h3><p>Interactive content for projection rooms and touch walls, designed for groups of young people and easy for staff to run.</p></article>
+<article class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4" fill="#1e9b4f"/><rect x="10" y="14" width="28" height="4" rx="2" fill="#fff"/><rect x="10" y="22" width="18" height="4" rx="2" fill="#fff"/></svg><h3>Accessible websites</h3><p>Fast, accessible websites that work on any phone, follow WCAG guidelines and are easy to update.</p></article>
+<article class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="#0b3a8c"/><path d="M17 24l5 5 9-10" stroke="#c6f432" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>Secure by design</h3><p>Two of our team work as cyber security engineers, so everything we build is planned with safety and privacy in mind.</p></article>
+</div>
+</div></section>
+
+<section class="band project" id="project" aria-labelledby="proj-title"><div class="wrap">
+<div>
+<h2 id="proj-title">Our project: the Kick It Healthy quiz</h2>
+<p>We're working with the <strong>Foundation of Light</strong> to create a game for the Immersive Space at the Beacon of Light, which welcomes around 7,000 visitors a week.</p>
+<p>Players step into a stadium. The crowd is on the walls either side, and a goal is in front of them. Each question is a penalty: hit the right answer in the goal to score, and if you get it wrong, the keeper saves it.</p>
+<div class="facts">
+<div class="fact"><strong>9</strong><span>penalties per game</span></div>
+<div class="fact"><strong>3</strong><span>rounds: food, fitness, mind</span></div>
+<div class="fact"><strong>3</strong><span>real careers in sport</span></div>
+</div>
+</div>
+<ol class="steps" aria-label="How the game works">
+<li><b aria-hidden="true">1</b><div><h3>Step into the stadium</h3><p>Projected stands fill the side walls and the goal fills the front wall.</p></div></li>
+<li><b aria-hidden="true">2</b><div><h3>Take your penalty</h3><p>Answer questions on food, fitness and wellbeing by hitting the right target.</p></div></li>
+<li><b aria-hidden="true">3</b><div><h3>Goal or save</h3><p>Score and the crowd goes wild. Miss and the keeper saves it, then you learn the right answer.</p></div></li>
+<li><b aria-hidden="true">4</b><div><h3>Meet the coach</h3><p>Each round is set by a real job, such as a sports nutritionist, physiotherapist or sports psychologist, and shows how to get into it.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band" id="team" aria-labelledby="team-title"><div class="wrap">
+<h2 id="team-title">The team sheet</h2>
+<p>Five digital apprentices who study on Fridays and work in industry the rest of the week.</p>
+<div class="team" id="teamGrid"></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)" aria-labelledby="how-title"><div class="wrap">
+<h2 id="how-title">How we work</h2>
+<div class="process">
+<div><h3>Listen</h3><p>We meet the client, ask questions and agree what success looks like.</p></div>
+<div><h3>Plan</h3><p>Requirements, user research and a clear project plan with weekly check-ins.</p></div>
+<div><h3>Build</h3><p>Prototype early, test with real users and improve based on feedback.</p></div>
+<div><h3>Deliver</h3><p>A finished product, a user guide and support so staff can run it with confidence.</p></div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact" aria-labelledby="c-title"><div class="wrap">
+<div>
+<h2 id="c-title">Let's work together</h2>
+<p>Got an idea for an interactive game, a website or a digital project? Send us a message and we'll get back to you within a week.</p>
+<p>We're based at the University of Sunderland and work with organisations across the North East.</p>
+</div>
+<form id="cform" novalidate>
+<div><label for="cname">Your name</label><input id="cname" name="name" autocomplete="name" required></div>
+<div><label for="cemail">Email address</label><input id="cemail" name="email" type="email" autocomplete="email" required></div>
+<div><label for="ctype">What do you need?</label><select id="ctype" name="type"><option>An interactive game</option><option>A website</option><option>Something else</option></select></div>
+<div><label for="cmsg">Message</label><textarea id="cmsg" name="message" rows="4" required></textarea></div>
+<button class="btn" type="submit">Send message</button>
+<div id="cdone" role="status" aria-live="polite"></div>
+</form>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+<span>© 2027 Kick It Healthy · Team Blue · University of Sunderland DTS203</span>
+<a href="#top">Back to top</a>
+</div></footer>
+
+<script>
+{
+const team=[["Joel Mitchinson","Project Manager","Content and research","#1f6fe0"],["Colin Robson","Deputy Project Manager","Programmer","#1e9b4f"],["David Leach","Governance","Admin and security","#0b3a8c"],["Sean Scott","Presenting Lead","Project planning","#ff8a00"],["Tom Baptist","Web Developer","Website and prototype","#7a3cff"]];
+document.getElementById('teamGrid').innerHTML=team.map((t,i)=>`<article class="player"><svg class="shirt" viewBox="0 0 84 84" aria-hidden="true"><path d="M26 10l-18 12 8 14 8-4v42h36V32l8 4 8-14-18-12c-2 6-8 10-16 10s-14-4-16-10z" fill="${t[3]}"/><text x="42" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fff">${i+1}</text></svg><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></article>`).join('');
+const f=document.getElementById('cform'),d=document.getElementById('cdone');
+f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
+f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+if(bad.length){bad.forEach(x=>x.setAttribute('aria-invalid','true'));bad[0].focus();d.className='';d.textContent='Please fill in your name, a valid email and a message.';return}
+d.className='ok';d.textContent='Thanks! This is a demo form, so nothing was sent. On the live site this will go to the team inbox.';f.reset()});
+}
+</script>
+</body>
+</html>
