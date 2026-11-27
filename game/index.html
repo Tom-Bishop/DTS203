@@ -66,6 +66,8 @@ header.band{background:var(--sky);color:#fff;padding-block:14px}
 .note p{margin:0;color:var(--dim);font-size:15px}
 h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:var(--sky2)}
 .stripes{height:10px;background:repeating-linear-gradient(90deg,#e2231a 0 36px,#fff 36px 72px)}
+.tgt.big{width:14%}
+.ages{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}.btn.age{font-size:20px;padding:14px 26px;display:flex;flex-direction:column;align-items:center;line-height:1.1}.btn.age small{font:600 12px Inter,sans-serif;opacity:.85;margin-top:2px}
 .timer{width:min(320px,80%);height:10px;border-radius:999px;background:#eee;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;width:100%;background:var(--red)}
 @media(max-width:700px){.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:15%;border-width:2px;font-size:9px;padding:1px}.card{inset:4%}.q h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ball,.keeper{transition:none}.cheer .crowd{animation:none}}
@@ -74,7 +76,7 @@ h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:va
 <body>
 <header class="band"><div class="wrap top">
 <a class="brand" href="../" aria-label="Kick It Healthy home page"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 9l7 5-3 8h-8l-3-8z" fill="#0d1b2a"/><path d="M20 31c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9z" fill="#e2231a" transform="translate(0 2) scale(1 .9)"/></svg>Kick It Healthy</a>
-<div class="hud"><span>Goals <b id="hGoals">0</b></span><span>Question <b id="hQ">1</b>/9</span><button class="btn" id="restart" type="button">Restart</button></div>
+<div class="hud"><span>Goals <b id="hGoals">0</b></span><span id="ageTag">Pick a squad</span><span>Question <b id="hQ">1</b>/9</span><button class="btn" id="restart" type="button">Restart</button></div>
 </div></header>
 <div class="stripes" aria-hidden="true"></div>
 
@@ -119,32 +121,45 @@ h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:va
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2 class="sec">How this becomes the real room</h2>
 <div class="notes">
-<div class="note"><h3>Each question is 3 scenes</h3><p>A question scene with 6 round answer hotspots (four corners, two up the middle), a "goal" scene and a "save" scene. 9 questions plus intro, 3 job cards and the final score come to about 33 scenes, all from one template.</p></div>
-<div class="note"><h3>Animations become videos</h3><p>The shot, keeper dive and cheering crowd are recorded from this prototype as short mp4 clips: one goal clip and one save clip per target (12 clips), reused for every question.</p></div>
-<div class="note"><h3>Ball or touch</h3><p>Six round targets: one in each corner and two up the middle above the keeper's head, and the keeper stays in the middle so nothing is hidden. Targets are smaller, so test that the cameras can tell them apart. Ask Ben whether the touch cameras register a thrown ball; if not, kids slap the answer instead.</p></div>
+<div class="note"><h3>Each question is 3 scenes</h3><p>A question scene with 3 big answer hotspots (up to 12) or 6 (12 to 16), a "goal" scene and a "save" scene. 9 questions plus intro, 3 job cards and the final score come to about 33 scenes, all from one template.</p></div>
+<div class="note"><h3>Animations become videos</h3><p>The shot, keeper dive and cheering crowd are recorded from this prototype as short mp4 clips: one goal clip and one save clip per target (18 clips across both age groups), reused for every question.</p></div>
+<div class="note"><h3>Ball or touch</h3><p>Up to 12s get 3 big targets and simpler questions; 12 to 16s get 6 targets (four corners, two up the middle) and harder questions. Either way and the keeper stays in the middle so nothing is hidden. Targets are smaller, so test that the cameras can tell them apart. Ask Ben whether the touch cameras register a thrown ball; if not, kids slap the answer instead.</p></div>
 <div class="note"><h3>Careers in every round</h3><p>Each round is set by a real job (nutritionist, physiotherapist, sports psychologist) with a job card at the end of the round. That keeps us on the client's careers brief.</p></div>
 </div>
 </div></section>
 
 <script>
 {
-const Q=[
-{r:0,q:"How many portions of fruit and veg should you aim for each day?",a:["1","2","At least 5","None","3","20"],c:2,why:"The NHS recommends at least 5 portions of fruit and veg a day."},
-{r:0,q:"What's the best drink to keep you hydrated during a match?",a:["Fizzy drink","Energy drink","Milkshake","Water","Coffee","Slushie"],c:3,why:"Water is best. Energy drinks are not recommended for under-16s."},
-{r:0,q:"Which food gives you long-lasting energy before a game?",a:["Sweets","Crisps","Chocolate bar","Fizzy drink","Wholegrain pasta","Nothing"],c:4,why:"Wholegrain carbs release energy slowly, so you don't run out at half-time."},
-{r:1,q:"What should you do before training to avoid injury?",a:["Sit still","Warm up","Eat a big meal","Play on your phone","Have a nap","Skip it"],c:1,why:"A warm-up gets your muscles ready and helps prevent strains."},
-{r:1,q:"How much activity should young people do each day?",a:["5 minutes","15 minutes","30 minutes","None","10 minutes","60 minutes"],c:5,why:"UK guidance says children and young people should average at least 60 minutes a day."},
-{r:1,q:"You twist your ankle. What should you do first?",a:["Keep playing","Run it off","Ignore it","Rest and ice it","Jump on it","Hide it"],c:3,why:"Stop, rest and ice it, and tell an adult. Playing on can make it worse."},
-{r:2,q:"How many hours of sleep do teenagers need?",a:["3 to 4","5 to 6","8 to 10","6 to 7","12 to 14","16 or more"],c:2,why:"Teenagers need about 8 to 10 hours of sleep to recover and focus."},
-{r:2,q:"You feel nervous before a big match. What helps?",a:["Skip breakfast","Stay up late","Shout at teammates","Energy drink","Slow, deep breaths","Give up"],c:4,why:"Slow breathing calms your body down. Players use it before penalties!"},
-{r:2,q:"What helps you sleep better?",a:["Phone off early","Gaming until midnight","An energy drink","A big meal at bedtime","Scary films","Loud music"],c:0,why:"Screens keep your brain awake. Switching off early helps you sleep."}];
+const QS={
+young:[
+{r:0,q:"How many portions of fruit and veg should you eat every day?",a:["1","At least 5","20"],c:1,why:"Aim for at least 5 portions of fruit and veg every day."},
+{r:0,q:"What's the best drink when you're playing football?",a:["Water","Fizzy drink","Energy drink"],c:0,why:"Water is best. Fizzy and energy drinks are full of sugar."},
+{r:0,q:"Which food gives you energy for the whole match?",a:["Sweets","Crisps","Pasta"],c:2,why:"Pasta gives you energy slowly, so it lasts the whole game."},
+{r:1,q:"What should you do before you play?",a:["Sit still","Warm up","Eat a big meal"],c:1,why:"A warm-up gets your body ready and stops you getting hurt."},
+{r:1,q:"How long should you be active every day?",a:["60 minutes","5 minutes","No time at all"],c:0,why:"Try to be active for about an hour every day. Football counts!"},
+{r:1,q:"You hurt your ankle. What should you do?",a:["Keep playing","Run it off","Stop and tell an adult"],c:2,why:"Stop, rest it and tell an adult. Playing on can make it worse."},
+{r:2,q:"How much sleep do kids your age need?",a:["4 hours","9 to 12 hours","20 hours"],c:1,why:"Kids need about 9 to 12 hours of sleep to grow and feel great."},
+{r:2,q:"You feel nervous before a match. What helps?",a:["Big deep breaths","Shouting","Skipping breakfast"],c:0,why:"Slow, deep breaths help you feel calm. Footballers do it too!"},
+{r:2,q:"What helps you sleep well?",a:["Gaming late","Fizzy drink","Screens off early"],c:2,why:"Turning screens off before bed helps your brain get ready to sleep."}],
+teen:[
+{r:0,q:"What's the most free sugar people aged 11+ should have a day?",a:["10g","120g","30g","200g","60g","90g"],c:2,why:"The NHS says no more than 30g of free sugar a day for 11+, about 7 sugar cubes. One can of cola has about 35g."},
+{r:0,q:"What's protein's main job after training?",a:["Instant energy","Repair muscles","Hydrate you","Burn fat","Store vitamins","Better eyesight"],c:1,why:"Protein helps your muscles repair and grow after exercise."},
+{r:0,q:"Why aren't energy drinks recommended for under-16s?",a:["Too much protein","Too cold","Too many vitamins","Too much caffeine","Not fizzy enough","Too salty"],c:3,why:"They're high in caffeine and sugar, which can affect sleep, mood and heart rate."},
+{r:1,q:"What does the E in RICE injury treatment stand for?",a:["Exercise","Energy","Effort","Ease","Elevation","Extension"],c:4,why:"RICE is Rest, Ice, Compression, Elevation. Raising the injury helps reduce swelling."},
+{r:1,q:"Which of these is a dynamic warm-up?",a:["Leg swings","Sitting stretch","Lying down","Holding a stretch","Standing still","A nap"],c:0,why:"Dynamic warm-ups use movement, like leg swings and high knees, to get muscles ready."},
+{r:1,q:"UK guidance: young people should average at least how much activity a day?",a:["10 minutes","20 minutes","30 minutes","45 minutes","5 minutes","60 minutes"],c:5,why:"The UK Chief Medical Officers say 5 to 18 year olds should average at least 60 minutes a day."},
+{r:2,q:"How many hours of sleep do teenagers need?",a:["4 to 5","5 to 6","6 to 7","8 to 10","12 to 14","15+"],c:3,why:"Teenagers need about 8 to 10 hours to recover, learn and stay focused."},
+{r:2,q:"Screen light at night reduces which sleep hormone?",a:["Adrenaline","Insulin","Melatonin","Oestrogen","Thyroxine","Glucagon"],c:2,why:"Blue light from screens reduces melatonin, the hormone that makes you sleepy."},
+{r:2,q:"In box breathing, how many seconds is each step?",a:["1","2","10","20","4","30"],c:4,why:"Box breathing: in for 4, hold for 4, out for 4, hold for 4. It calms nerves before big moments."}]};
+let Q=QS.young;
 const R=[
 {name:"Fuel up",host:"Sports nutritionist",job:"Sports nutritionists plan what players eat and drink so they have the energy to train, play and recover.",route:"Route in: college course in sport or science, then a nutrition degree or apprenticeship."},
 {name:"Fit to play",host:"Physiotherapist",job:"Physiotherapists help players avoid injuries and get back on the pitch when they're hurt.",route:"Route in: college course in sport or science, then a physiotherapy degree or degree apprenticeship."},
 {name:"Mind games",host:"Sports psychologist",job:"Sports psychologists help players stay calm, confident and focused under pressure.",route:"Route in: college course, then a psychology degree and further training."}];
-const POS=[{x:22,y:39},{x:38,y:40},{x:22,y:61},{x:78,y:39},{x:62,y:40},{x:78,y:61}];
+const POSS={young:[{x:22,y:44},{x:50,y:40},{x:78,y:44}],teen:[{x:22,y:39},{x:38,y:40},{x:22,y:61},{x:78,y:39},{x:62,y:40},{x:78,y:61}]};
+let POS=POSS.young;
 const $=id=>document.getElementById(id);
-const S={i:0,goals:0,saves:0,res:[],busy:false};
+const S={i:0,goals:0,saves:0,res:[],busy:true,age:null};
 
 function stands(el){let s='<defs><pattern id="sh" width="6" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#e2231a"/><rect x="3" width="3" height="16" fill="#fff"/></pattern></defs><rect width="400" height="300" fill="#141414"/>';const kits=['url(#sh)','url(#sh)','url(#sh)','#e2231a','#111111','#ffffff'];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;for(let row=0;row<7;row++){for(let k=0;k<14;k++){const x=k*29+(row%2)*14+6,y=40+row*36;s+=`<g class="crowd" style="animation-delay:${(rnd()*.3).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="7" fill="#f2c79b"/><rect x="${x-9}" y="${y+7}" width="18" height="16" rx="5" fill="${kits[Math.floor(rnd()*kits.length)]}" stroke="#111" stroke-width=".5"/></g>`}}s+='<rect y="270" width="400" height="15" fill="#fff"/><text x="200" y="281.5" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#e2231a" text-anchor="middle">KICK IT HEALTHY · KICK IT HEALTHY · KICK IT HEALTHY</text><rect y="285" width="400" height="15" fill="#1e9b4f"/>';el.innerHTML=s}
 stands($('standsL'));stands($('standsR'));
@@ -152,11 +167,11 @@ stands($('standsL'));stands($('standsR'));
 function hud(){$('hGoals').textContent=S.goals;$('hQ').textContent=Math.min(S.i+1,9);$('sbScore').textContent=`${S.goals} – ${S.saves}`;$('dots').innerHTML=Q.map((_,k)=>`<i class="${S.res[k]===1?'g':S.res[k]===0?'s':''}"></i>`).join('')}
 function resetShot(){const b=$('ball');b.style.transition='none';b.style.left='50%';b.style.top='90%';b.style.width='7%';void b.offsetWidth;b.style.transition='';$('keeper').style.left='50%';$('keeper').style.top='59%';$('keeper').style.transform='translate(-50%,-50%)';$('banner').className='banner';$('fb').hidden=true}
 function show(){resetShot();const q=Q[S.i],r=R[q.r];$('rnd').textContent=`Round ${q.r+1} · ${r.name} · set by a ${r.host.toLowerCase()}`;$('hostName').textContent=r.host;$('qText').textContent=q.q;
-$('tgts').innerHTML=q.a.map((a,k)=>`<button class="tgt" type="button" data-k="${k}" style="left:${POS[k].x}%;top:${POS[k].y}%">${a}</button>`).join('');S.busy=false;hud()}
+$('tgts').innerHTML=q.a.map((a,k)=>`<button class="tgt${S.age==='young'?' big':''}" type="button" data-k="${k}" style="left:${POS[k].x}%;top:${POS[k].y}%">${a}</button>`).join('');S.busy=false;hud()}
 function shoot(k){if(S.busy)return;S.busy=true;const q=Q[S.i],ok=k===q.c,p=POS[k];const b=$('ball'),kp=$('keeper');
 document.querySelectorAll('.tgt').forEach(t=>t.disabled=true);
 b.style.left=p.x+'%';b.style.top=p.y+'%';b.style.width='4.5%';
-if(ok){const away=POS[(k+3)%6];kp.style.left=(away.x<50?36:64)+'%';kp.style.top=away.y+'%';kp.style.transform=`translate(-50%,-50%) rotate(${away.x<50?-70:70}deg)`}
+if(ok){const away=POS.filter((_,j)=>j!==k).sort((m,n)=>Math.abs(n.x-p.x)-Math.abs(m.x-p.x))[0];kp.style.left=(away.x<50?36:64)+'%';kp.style.top=away.y+'%';kp.style.transform=`translate(-50%,-50%) rotate(${away.x<50?-70:70}deg)`}
 else{kp.style.left=p.x+'%';kp.style.top=p.y+'%';kp.style.transform=`translate(-50%,-50%) rotate(${p.x<50?-50:50}deg)`}
 setTimeout(()=>{const bn=$('banner');bn.textContent=ok?'GOAL!':'SAVED!';bn.className='banner on'+(ok?'':' save');
 document.querySelector(`.tgt[data-k="${k}"]`).classList.add(ok?'right':'wrong');if(!ok)document.querySelector(`.tgt[data-k="${q.c}"]`).classList.add('right');
@@ -166,10 +181,11 @@ $('fbText').textContent=(ok?'Get in! ':'Not this time. ')+q.why;$('fb').hidden=f
 function jobCard(r){const c=$('card'),x=R[r],T=7;c.innerHTML=`<div class="k">End of round ${r+1} · the real job behind it</div><h3>${x.host}</h3><p>${x.job}</p><p><b>${x.route}</b></p><div class="timer" role="progressbar" aria-label="Next round loading"><i id="tbar"></i></div>`;c.hidden=false;const bar=$('tbar');requestAnimationFrame(()=>{bar.style.transition=`width ${T}s linear`;bar.style.width='0%'});clearTimeout(S.tm);S.tm=setTimeout(()=>{c.hidden=true;show()},T*1000)}
 function finale(){const c=$('card');const msg=S.goals>=7?'Player of the match!':S.goals>=4?'Solid performance!':'Keep training, you’ll get there!';c.innerHTML=`<div class="k">Full time</div><h3>${S.goals} goals out of 9</h3><p>${msg}</p><p>You just met three real jobs in sport: sports nutritionist, physiotherapist and sports psychologist. Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus();$('again').onclick=restart}
 function next(){$('fb').hidden=true;const done=S.i;S.i++;if(S.i>=9){finale();return}if(S.i%3===0){resetShot();jobCard(Q[done].r);return}show()}
-function restart(){clearTimeout(S.tm);S.i=0;S.goals=0;S.saves=0;S.res=[];$('card').hidden=true;show()}
+function restart(){clearTimeout(S.tm);S.i=0;S.goals=0;S.saves=0;S.res=[];S.busy=true;resetShot();$('tgts').innerHTML='';$('qText').textContent='Pick your age group';$('rnd').textContent='Kick It Healthy';hud();picker()}
+function picker(){const c=$('card');c.innerHTML=`<div class="k">Welcome to matchday</div><h3>Pick your squad</h3><p>Choose your age group to start the shoot-out.</p><div class="ages"><button class="btn age" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn age" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`;c.hidden=false;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;Q=QS[S.age];POS=POSS[S.age];$('ageTag').textContent=S.age==='young'?'Up to 12':'12 to 16';c.hidden=true;show()})}
 $('tgts').addEventListener('click',e=>{const t=e.target.closest('.tgt');if(t)shoot(+t.dataset.k)});
 $('next').addEventListener('click',next);$('restart').addEventListener('click',restart);
-show();
+restart();
 }
 </script>
 </body>
