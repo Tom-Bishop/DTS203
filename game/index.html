@@ -33,13 +33,13 @@ header.band{background:var(--sky);color:#fff;padding-block:14px}
 .q{position:absolute;left:4%;right:4%;top:4%;z-index:5;text-align:center;color:#fff}
 .q .rnd{font:600 clamp(11px,1.1vw,15px) Inter,sans-serif;color:var(--lime)}
 .q h2{font:700 clamp(17px,2.3vw,34px)/1.1 Fredoka,sans-serif;margin:4px 0 0}
-.tgt{position:absolute;z-index:6;width:23%;height:12%;transform:translate(-50%,-50%);border-radius:14px;border:3px solid #fff;background:rgba(13,27,42,.55);color:#fff;font:700 clamp(11px,1.2vw,18px)/1.05 Fredoka,sans-serif;padding:4px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.tgt{position:absolute;z-index:6;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;background:rgba(13,27,42,.55);color:#fff;font:700 clamp(11px,1.2vw,18px)/1.05 Fredoka,sans-serif;padding:4px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
 .tgt:hover,.tgt:focus-visible{background:rgba(198,244,50,.3);outline:3px solid var(--lime);outline-offset:2px}
 .tgt[disabled]{cursor:default}
 .tgt.right{background:rgba(198,244,50,.55);color:var(--ink);border-color:var(--lime)}
 .tgt.wrong{background:rgba(255,77,77,.6);border-color:var(--red)}
 .ball{position:absolute;z-index:8;width:7%;aspect-ratio:1;left:50%;top:90%;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.2,.7,.3,1),top .55s cubic-bezier(.2,.7,.3,1),width .55s}
-.keeper{position:absolute;z-index:7;width:13%;left:50%;top:55%;transform:translate(-50%,-50%);transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out}
+.keeper{position:absolute;z-index:7;width:12%;left:50%;top:59%;transform:translate(-50%,-50%);transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out}
 .banner{position:absolute;z-index:9;left:50%;top:46%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 clamp(30px,6vw,90px)/1 Fredoka,sans-serif;color:var(--lime);text-shadow:0 4px 0 var(--ink);pointer-events:none;transition:transform .3s,opacity .3s}
 .banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .banner.save{color:var(--red)}
@@ -65,7 +65,7 @@ header.band{background:var(--sky);color:#fff;padding-block:14px}
 .note h3{font:700 18px Fredoka,sans-serif;margin:0 0 4px;color:var(--sky)}
 .note p{margin:0;color:var(--dim);font-size:15px}
 h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:var(--sky)}
-@media(max-width:700px){.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:34%;border-width:2px;font-size:11px;padding:1px 3px;border-radius:8px}.card{inset:4%}.q h2{font-size:18px}}
+@media(max-width:700px){.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:15%;border-width:2px;font-size:9px;padding:1px}.card{inset:4%}.q h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ball,.keeper{transition:none}.cheer .crowd{animation:none}}
 </style>
 </head>
@@ -116,9 +116,9 @@ h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:va
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2 class="sec">How this becomes the real room</h2>
 <div class="notes">
-<div class="note"><h3>Each question is 3 scenes</h3><p>A question scene with 6 answer hotspots, three down each side of the goal, a "goal" scene and a "save" scene. 9 questions plus intro, 3 job cards and the final score come to about 33 scenes, all from one template.</p></div>
+<div class="note"><h3>Each question is 3 scenes</h3><p>A question scene with 6 round answer hotspots (four corners, two up the middle), a "goal" scene and a "save" scene. 9 questions plus intro, 3 job cards and the final score come to about 33 scenes, all from one template.</p></div>
 <div class="note"><h3>Animations become videos</h3><p>The shot, keeper dive and cheering crowd are recorded from this prototype as short mp4 clips: one goal clip and one save clip per target (12 clips), reused for every question.</p></div>
-<div class="note"><h3>Ball or touch</h3><p>Six answers sit down both sides of the goal (top, middle, bottom) and the keeper stays in the middle so nothing is hidden. Targets are smaller, so test that the cameras can tell them apart. Ask Ben whether the touch cameras register a thrown ball; if not, kids slap the answer instead.</p></div>
+<div class="note"><h3>Ball or touch</h3><p>Six round targets: one in each corner and two up the middle above the keeper's head, and the keeper stays in the middle so nothing is hidden. Targets are smaller, so test that the cameras can tell them apart. Ask Ben whether the touch cameras register a thrown ball; if not, kids slap the answer instead.</p></div>
 <div class="note"><h3>Careers in every round</h3><p>Each round is set by a real job (nutritionist, physiotherapist, sports psychologist) with a job card at the end of the round. That keeps us on the client's careers brief.</p></div>
 </div>
 </div></section>
@@ -134,12 +134,12 @@ const Q=[
 {r:1,q:"You twist your ankle. What should you do first?",a:["Keep playing","Run it off","Ignore it","Rest and ice it","Jump on it","Hide it"],c:3,why:"Stop, rest and ice it, and tell an adult. Playing on can make it worse."},
 {r:2,q:"How many hours of sleep do teenagers need?",a:["3 to 4","5 to 6","8 to 10","6 to 7","12 to 14","16 or more"],c:2,why:"Teenagers need about 8 to 10 hours of sleep to recover and focus."},
 {r:2,q:"You feel nervous before a big match. What helps?",a:["Skip breakfast","Stay up late","Shout at teammates","Energy drink","Slow, deep breaths","Give up"],c:4,why:"Slow breathing calms your body down. Players use it before penalties!"},
-{r:2,q:"What helps you sleep better?",a:["Phone off an hour before bed","Gaming until midnight","An energy drink","A big meal at bedtime","Scary films","Loud music"],c:0,why:"Screens keep your brain awake. Switching off early helps you sleep."}];
+{r:2,q:"What helps you sleep better?",a:["Phone off early","Gaming until midnight","An energy drink","A big meal at bedtime","Scary films","Loud music"],c:0,why:"Screens keep your brain awake. Switching off early helps you sleep."}];
 const R=[
 {name:"Fuel up",host:"Sports nutritionist",job:"Sports nutritionists plan what players eat and drink so they have the energy to train, play and recover.",route:"Route in: college course in sport or science, then a nutrition degree or apprenticeship."},
 {name:"Fit to play",host:"Physiotherapist",job:"Physiotherapists help players avoid injuries and get back on the pitch when they're hurt.",route:"Route in: college course in sport or science, then a physiotherapy degree or degree apprenticeship."},
 {name:"Mind games",host:"Sports psychologist",job:"Sports psychologists help players stay calm, confident and focused under pressure.",route:"Route in: college course, then a psychology degree and further training."}];
-const POS=[{x:27,y:36},{x:27,y:50},{x:27,y:64},{x:73,y:36},{x:73,y:50},{x:73,y:64}];
+const POS=[{x:22,y:39},{x:38,y:40},{x:22,y:61},{x:78,y:39},{x:62,y:40},{x:78,y:61}];
 const $=id=>document.getElementById(id);
 const S={i:0,goals:0,saves:0,res:[],busy:false};
 
@@ -147,7 +147,7 @@ function stands(el){let s='<rect width="400" height="300" fill="#0b3a8c"/>';cons
 stands($('standsL'));stands($('standsR'));
 
 function hud(){$('hGoals').textContent=S.goals;$('hQ').textContent=Math.min(S.i+1,9);$('sbScore').textContent=`${S.goals} – ${S.saves}`;$('dots').innerHTML=Q.map((_,k)=>`<i class="${S.res[k]===1?'g':S.res[k]===0?'s':''}"></i>`).join('')}
-function resetShot(){const b=$('ball');b.style.transition='none';b.style.left='50%';b.style.top='90%';b.style.width='7%';void b.offsetWidth;b.style.transition='';$('keeper').style.left='50%';$('keeper').style.top='55%';$('keeper').style.transform='translate(-50%,-50%)';$('banner').className='banner';$('fb').hidden=true}
+function resetShot(){const b=$('ball');b.style.transition='none';b.style.left='50%';b.style.top='90%';b.style.width='7%';void b.offsetWidth;b.style.transition='';$('keeper').style.left='50%';$('keeper').style.top='59%';$('keeper').style.transform='translate(-50%,-50%)';$('banner').className='banner';$('fb').hidden=true}
 function show(){resetShot();const q=Q[S.i],r=R[q.r];$('rnd').textContent=`Round ${q.r+1} · ${r.name} · set by a ${r.host.toLowerCase()}`;$('hostName').textContent=r.host;$('qText').textContent=q.q;
 $('tgts').innerHTML=q.a.map((a,k)=>`<button class="tgt" type="button" data-k="${k}" style="left:${POS[k].x}%;top:${POS[k].y}%">${a}</button>`).join('');S.busy=false;hud()}
 function shoot(k){if(S.busy)return;S.busy=true;const q=Q[S.i],ok=k===q.c,p=POS[k];const b=$('ball'),kp=$('keeper');
