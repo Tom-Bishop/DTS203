@@ -87,6 +87,7 @@ h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:va
 .duel .p.on{border-color:var(--red);background:rgba(226,35,26,.25)}
 .duel .turn{margin-top:8px;font:700 clamp(13px,1.3vw,18px) Fredoka,sans-serif;color:#fff}
 .banner.miss{color:#ddd;text-shadow:0 5px 0 #111}
+.ring{width:44px;height:44px;flex:none;align-self:center}
 .timer{width:min(320px,80%);height:10px;border-radius:999px;background:#eee;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;width:100%;background:var(--red)}
 @media(max-width:700px){.room.two{grid-template-columns:minmax(0,1fr)}.two .side{min-height:0;aspect-ratio:1566/1080}.two #front{min-height:340px}.two .side .lab{display:block}.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:15%;border-width:2px;font-size:9px;padding:1px}.card{inset:4%}.q h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ball,.keeper{transition:none}.cheer .crowd{animation:none}}
@@ -125,7 +126,7 @@ h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:va
 <svg class="keeper" id="keeper" viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="22" r="18" fill="#f2c79b"/><rect x="34" y="40" width="52" height="58" rx="12" fill="#ffd400"/><rect x="6" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(-35 23 51)"/><rect x="80" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(35 97 51)"/><circle cx="10" cy="30" r="10" fill="#fff"/><circle cx="110" cy="30" r="10" fill="#fff"/><rect x="38" y="96" width="18" height="48" rx="8" fill="#0d1b2a"/><rect x="64" y="96" width="18" height="48" rx="8" fill="#0d1b2a"/></svg>
 <svg class="ball" id="ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#0d1b2a" stroke-width="2"/><path d="M20 10l7 5-3 8h-8l-3-8z" fill="#0d1b2a"/><path d="M4 18l6-2M36 18l-6-2M14 33l2-6M26 33l-2-6" stroke="#0d1b2a" stroke-width="2"/></svg>
 <div class="banner" id="banner" aria-hidden="true">GOAL!</div>
-<div class="fb" id="fb" hidden role="status"><span id="fbText"></span><button class="btn" id="next" type="button">Next penalty</button></div>
+<div class="fb" id="fb" hidden role="status"><span id="fbText"></span><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next penalty loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="ringFg" cx="22" cy="22" r="18" fill="none" stroke="#e2231a" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg></div>
 <div class="card" id="card" hidden></div>
 <span class="lab">Front wall: goal (touch or ball)</span>
 </div>
@@ -205,7 +206,8 @@ setTimeout(()=>{const bn=$('banner');bn.textContent=ok?'GOAL!':'SAVED!';bn.class
 document.querySelector(`.tgt[data-k="${k}"]`).classList.add(ok?'right':'wrong');if(!ok)document.querySelector(`.tgt[data-k="${q.c}"]`).classList.add('right');
 S.res[S.i]=ok?1:0;if(two){if(ok)S.sc[S.i%2]++}else{ok?S.goals++:S.saves++}hud();
 if(ok&&!two){[$('leftW'),$('rightW')].forEach(w=>{w.classList.remove('cheer');void w.offsetWidth;w.classList.add('cheer')})}
-const who=two?`Player ${S.i%2+1}: `:'';$('fbText').textContent=who+(ok?'Get in! ':'Saved! ')+q.why;$('fb').hidden=false;$('next').textContent=S.i===N()-1?'See final score':((S.i+1)%3===0&&S.i<9?'Meet the coach':(two?`Player ${(S.i+1)%2+1}'s turn`:'Next penalty'));$('next').focus()},600)}
+const who=two?`Player ${S.i%2+1}: `:'';$('fbText').textContent=who+(ok?'Get in! ':'Saved! ')+q.why;$('fb').hidden=false;ring()},600)}
+function ring(){const f=$('ringFg');f.style.transition='none';f.style.strokeDashoffset='0';void f.getBoundingClientRect();f.style.transition='stroke-dashoffset 7s linear';f.style.strokeDashoffset='113.1';clearTimeout(S.tm);S.tm=setTimeout(next,7000)}
 function jobCard(r){const c=$('card'),x=R[r],T=7;c.innerHTML=`<div class="k">End of round ${r+1} · the real job behind it</div><h3>${x.host}</h3><p>${x.job}</p><p><b>${x.route}</b></p><div class="timer" role="progressbar" aria-label="Next round loading"><i id="tbar"></i></div>`;c.hidden=false;const bar=$('tbar');requestAnimationFrame(()=>{bar.style.transition=`width ${T}s linear`;bar.style.width='0%'});clearTimeout(S.tm);S.tm=setTimeout(()=>{c.hidden=true;show()},T*1000)}
 function finale(){const c=$('card');let head,msg;if(S.players===2){const[a,b]=S.sc;head=a===b?`It's a draw, ${a} – ${b}!`:`Player ${a>b?1:2} wins ${Math.max(a,b)} – ${Math.min(a,b)}!`;msg='Great game, both of you.'}else{head=`${S.goals} goals out of ${N()}`;msg=S.goals>=7?'Player of the match!':S.goals>=4?'Solid performance!':'Keep training, you’ll get there!'}
 c.innerHTML=`<div class="k">Full time</div><h3>${head}</h3><p>${msg}</p><p>You just met three real jobs in sport: sports nutritionist, physiotherapist and sports psychologist. Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus();$('again').onclick=restart}
@@ -215,7 +217,7 @@ function restart(){clearTimeout(S.tm);S.i=0;S.goals=0;S.saves=0;S.sc=[0,0];S.res
 function picker(){const c=$('card');c.innerHTML=`<div class="k">Welcome to matchday</div><h3>How many players?</h3><div class="ages"><button class="btn age" type="button" data-n="1">1 player<small>Beat the keeper</small></button><button class="btn age" type="button" data-n="2">2 players<small>Take turns, a goal each</small></button></div>`;c.hidden=false;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.players=+b.dataset.n;agePick()})}
 function agePick(){const c=$('card');c.innerHTML=`<div class="k">${S.players===2?'2 players':'1 player'}</div><h3>Pick your squad</h3><p>Choose your age group to start the shoot-out.</p><div class="ages"><button class="btn age" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn age" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;Q=S.players===2?QS[S.age].concat(EXTRA[S.age]):QS[S.age];POS=POSS[S.age];setMode(S.players);$('ageTag').textContent=(S.players===2?'2 players · ':'')+(S.age==='young'?'Up to 12':'12 to 16');c.hidden=true;show()})}
 document.addEventListener('click',e=>{const t=e.target.closest('.tgt');if(t)shoot(+t.dataset.k)});
-$('next').addEventListener('click',next);$('restart').addEventListener('click',restart);
+$('restart').addEventListener('click',restart);
 restart();
 }
 </script>
