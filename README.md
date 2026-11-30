@@ -4,6 +4,7 @@ Static site, no build step.
 
 - `index.html`: promotional website (B2)
 - `game/index.html`: playable quiz prototype (A7 / B6)
+- `game3d/`: first 3D version in Babyl.js (see `game3d/README.md`), same wall modes
 
 ## Cloudflare Pages
 - Framework preset: None
