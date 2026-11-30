@@ -10,3 +10,11 @@ Static site, no build step.
 - Build command: (leave empty)
 - Build output directory: `/`
 - Custom domain: add it under the Pages project > Custom domains
+
+## Running it on the touch walls
+- `game/?wall=front`: goal wall only, full screen, 1 player (one 1566x1080 surface)
+- `game/?wall=room`: left, front and right walls side by side, full screen, 1 or 2 players (one 4698x1080 output)
+- `game/`: normal preview page with notes
+
+Wall mode hides the page chrome and cursor, sizes text to the wall height, fires answers on the first
+touch (`pointerdown`) so a quick slap or ball hit counts, and goes back to the start screen after 60s idle.
