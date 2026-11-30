@@ -90,6 +90,25 @@ h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:va
 .ring{width:44px;height:44px;flex:none;align-self:center}
 .timer{width:min(320px,80%);height:10px;border-radius:999px;background:#eee;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;width:100%;background:var(--red)}
 @media(max-width:700px){.room.two{grid-template-columns:minmax(0,1fr)}.two .side{min-height:0;aspect-ratio:1566/1080}.two #front{min-height:340px}.two .side .lab{display:block}.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:15%;border-width:2px;font-size:9px;padding:1px}.card{inset:4%}.q h2{font-size:18px}}
+/* WALL MODE (?wall=front or ?wall=room): what runs on the real projectors. No page chrome, fills the screen,
+   sizes text from the wall's height (1080 px per wall), hides the cursor, blocks zoom/selection/long-press menus */
+body.kiosk{background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+.kiosk *{cursor:none!important;-webkit-tap-highlight-color:transparent}
+.kiosk header,.kiosk .stripes,.kiosk section,.kiosk main>.wrap>p,.kiosk .lab{display:none!important}
+.kiosk main.band{padding:0}.kiosk .wrap{max-width:none}
+.kiosk .room,.kiosk .room.two{height:100vh;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kiosk .wall,.kiosk .two .side,.kiosk .two #front{aspect-ratio:auto;border-radius:0;container-type:size;min-height:0}
+.wall-front .room{grid-template-columns:minmax(0,1fr)!important}.wall-front #leftW,.wall-front #rightW{display:none}
+.kiosk .q .rnd{font-size:2.4cqh}.kiosk .q h2,.kiosk .two .q h2{font-size:5.6cqh}
+.kiosk .tgt{font-size:2.8cqh;border-width:.5cqh}
+.kiosk .banner{font-size:13cqh}
+.kiosk .fb,.kiosk .two .fb{font-size:2.8cqh;padding:1.6cqh 2cqh}
+.kiosk .ring{width:6cqh;height:6cqh}
+.kiosk .card,.kiosk .two .card{gap:1.2cqh;padding:4cqh}
+.kiosk .card .k{font-size:2.2cqh}.kiosk .card h3,.kiosk .two .card h3{font-size:5.6cqh}.kiosk .card p,.kiosk .two .card p{font-size:2.8cqh}
+.kiosk .btn,.kiosk .btn.age{font-size:3.4cqh;padding:2cqh 4cqh}.kiosk .btn.age small{font-size:2cqh}.kiosk .ages{gap:3cqh}
+.kiosk .sb{font-size:6cqh}.kiosk .sbl{font-size:2.4cqh}.kiosk .dots i{width:2cqh}
+.kiosk .duel .sc{font-size:5cqh}.kiosk .duel .p{font-size:2cqh}.kiosk .duel .p b{font-size:7cqh}.kiosk .duel .turn{font-size:3cqh}
 @media(prefers-reduced-motion:reduce){.ball,.keeper{transition:none}.cheer .crowd{animation:none}}
 </style>
 </head>
@@ -213,9 +232,26 @@ function finale(){const c=$('card');let head,msg;if(S.players===2){const[a,b]=S.
 c.innerHTML=`<div class="k">Full time</div><h3>${head}</h3><p>${msg}</p><p>You just met three real jobs in sport: sports nutritionist, physiotherapist and sports psychologist. Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus();$('again').onclick=restart}
 function next(){$('fb').hidden=true;const done=S.i;S.i++;if(S.i>=N()){finale();return}if(S.i%3===0){resetShot();jobCard(Q[done].r);return}show()}
 function setMode(n){['tgts','keeper','ball','banner'].forEach(id=>$('front').insertBefore($(id),$('fb')));S.players=n;$('room').classList.toggle('two',n===2);$('duel').hidden=n!==2;const cl=pre=>goalSVG.replace('class="bgsvg"','class="gsvg"').replace(/id="/g,'id="'+pre).replace(/url\(#/g,'url(#'+pre);$('g2L').innerHTML=n===2?cl('gl'):'';$('g2R').innerHTML=n===2?cl('gr'):'';$('labL').textContent=n===2?'Left wall: Player 1 goal':'Left wall: stands';$('labR').textContent=n===2?'Right wall: Player 2 goal':'Right wall: scoreboard';$('front').querySelector('.lab').textContent=n===2?'Front wall: question and score':'Front wall: goal (touch or ball)'}
-function restart(){clearTimeout(S.tm);S.i=0;S.goals=0;S.saves=0;S.sc=[0,0];S.res=[];S.busy=true;setMode(1);resetShot();place();$('tgts').innerHTML='';$('qText').textContent='Pick your squad';$('rnd').textContent='Kick It Healthy';$('ageTag').textContent='Pick a squad';hud();picker()}
-function picker(){const c=$('card');c.innerHTML=`<div class="k">Welcome to matchday</div><h3>How many players?</h3><div class="ages"><button class="btn age" type="button" data-n="1">1 player<small>Beat the keeper</small></button><button class="btn age" type="button" data-n="2">2 players<small>Take turns, a goal each</small></button></div>`;c.hidden=false;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.players=+b.dataset.n;agePick()})}
-function agePick(){const c=$('card');c.innerHTML=`<div class="k">${S.players===2?'2 players':'1 player'}</div><h3>Pick your squad</h3><p>Choose your age group to start the shoot-out.</p><div class="ages"><button class="btn age" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn age" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;Q=S.players===2?QS[S.age].concat(EXTRA[S.age]):QS[S.age];POS=POSS[S.age];setMode(S.players);$('ageTag').textContent=(S.players===2?'2 players · ':'')+(S.age==='young'?'Up to 12':'12 to 16');c.hidden=true;show()})}
+function restart(){clearTimeout(S.tm);S.fresh=true;S.i=0;S.goals=0;S.saves=0;S.sc=[0,0];S.res=[];S.busy=true;setMode(1);resetShot();place();$('tgts').innerHTML='';$('qText').textContent='Pick your squad';$('rnd').textContent='Kick It Healthy';$('ageTag').textContent='Pick a squad';hud();picker()}
+function picker(){const c=$('card');if(WALL==='front'){S.players=1;agePick();return}c.innerHTML=`<div class="k">Welcome to matchday</div><h3>How many players?</h3><div class="ages"><button class="btn age" type="button" data-n="1">1 player<small>Beat the keeper</small></button><button class="btn age" type="button" data-n="2">2 players<small>Take turns, a goal each</small></button></div>`;c.hidden=false;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.players=+b.dataset.n;agePick()})}
+function agePick(){const c=$('card');c.hidden=false;c.innerHTML=`<div class="k">${S.players===2?'2 players':'1 player'}</div><h3>Pick your squad</h3><p>Choose your age group to start the shoot-out.</p><div class="ages"><button class="btn age" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn age" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;Q=S.players===2?QS[S.age].concat(EXTRA[S.age]):QS[S.age];POS=POSS[S.age];setMode(S.players);S.fresh=false;$('ageTag').textContent=(S.players===2?'2 players · ':'')+(S.age==='young'?'Up to 12':'12 to 16');c.hidden=true;show()})}
+// WALL MODE. ?wall=front shows only the goal wall full screen (one 1566x1080 surface, single player).
+// ?wall=room shows left, front and right walls side by side full screen (one output spanning 3 walls, 4698x1080).
+// No parameter keeps the normal preview page.
+const WALL=new URLSearchParams(location.search).get('wall');const KIOSK=WALL==='front'||WALL==='room';
+if(KIOSK){document.body.classList.add('kiosk','wall-'+WALL);document.addEventListener('contextmenu',e=>e.preventDefault())}
+// Idle reset: in wall mode, go back to the start screen after 60 seconds with nobody touching the wall
+const IDLE_MS=60000;let lastInput=Date.now();
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{lastInput=Date.now()},{passive:true,capture:true}));
+if(KIOSK)setInterval(()=>{if(!S.fresh&&Date.now()-lastInput>IDLE_MS)restart()},5000);
+// Input. Touch walls usually send a touch or a mouse click. pointerdown fires the moment the wall registers contact,
+// which suits a quick slap or a ball hit better than click (click needs a clean press and release on the same spot).
+// click stays for keyboard users. shoot() ignores repeats because S.busy is set on the first hit.
+let lastPtr=0;
+document.addEventListener('pointerdown',e=>{lastPtr=Date.now();const t=e.target.closest('.tgt');if(t){shoot(+t.dataset.k);return}
+const b=e.target.closest('.card .btn');if(b&&KIOSK){b.click()}},{passive:true});
+// In wall mode a button already fired on pointerdown, so swallow the mouse click that follows it
+document.addEventListener('click',e=>{if(KIOSK&&e.isTrusted&&Date.now()-lastPtr<800&&e.target.closest('.card .btn')){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('click',e=>{const t=e.target.closest('.tgt');if(t)shoot(+t.dataset.k)});
 $('restart').addEventListener('click',restart);
 restart();
