@@ -3,83 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kick It Healthy Website</title>
-<meta name="description" content="Kick It Healthy builds interactive football games that get young people learning about health and careers.">
+<title>Kick It Healthy</title>
+<meta name="description" content="Kick It Healthy is a football penalty quiz for the Beacon of Light Immersive Space. Young people score goals by answering health questions and meet the real jobs behind sport.">
+<meta name="theme-color" content="#0e0e10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion/business: a small student studio's promo site, friendly and confident
-   IDEA a matchday programme: kick-off hero, team sheet, the game as the main feature
-   PICTURE a big illustrated goal with three answer targets and a ball mid-flight, the product itself
-   COLOUR Sunderland red and white stripes, black hero and footer, pitch green
-   TYPE Fredoka + Inter
-   LAYOUT hero: title left, goal picture right (stacks on phone); then services, project, team sheet, process, contact, footer */
-:root{color-scheme:light;--blue:#111111;--blue2:#b5121b;--lime:#e2231a;--hi:#ff6b63;--pitch:#1e9b4f;--ink:#111111;--dim:#5a4a4a;--bg:#ffffff;--soft:#f6f2f2;--edge:#e3d2d2}
+/* Kick It Healthy promo site (DTS203, Team Blue)
+   Idea: a matchday programme. Professional enough for a client pitch, playful through football language and illustration.
+   Colour: Sunderland-style red and white, near-black hero and footer, pitch green for "correct". No club crest.
+   Type: Barlow Condensed (scoreboard headings) + Inter (body). */
+:root{
+  color-scheme:light;
+  --red:#d71920;--red-dk:#a50f15;--red-lt:#ff5a5f;
+  --pitch:#178a45;--pitch-dk:#0f6b34;
+  --night:#0e0e10;--night2:#1a1a1f;
+  --ink:#141416;--dim:#55555c;--line:#e6e2e2;
+  --bg:#ffffff;--paper:#f7f4f2;
+  --radius:14px;
+  --gut:max(16px,5vw,env(safe-area-inset-left,0px));
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-a{color:var(--blue2)}
-:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;z-index:99}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+img,svg{display:block;max-width:100%}
+a{color:var(--red-dk)}
+:focus-visible{outline:3px solid var(--red-lt);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;z-index:99}
 .skip:focus{left:16px}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1160px;margin:0 auto}
-h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
-h1{font-size:clamp(38px,6vw,64px)}
-h2{font-size:clamp(30px,4vw,44px);color:var(--blue)}
-h3{font-size:22px}
-p{margin:0 0 1em;max-width:65ch}
-.nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 24px Fredoka,sans-serif}
-.logo svg{width:40px;height:40px}
-.nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
-.nav ul a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;display:inline-block}
-.nav ul a:hover{color:var(--hi)}
-.stripes{height:10px;background:repeating-linear-gradient(90deg,#e2231a 0 36px,#fff 36px 72px)}
-.hero{background:var(--blue);color:#fff;padding-top:clamp(24px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{font-size:19px;color:#e9dede}
-.hero .mission{font:600 20px/1.4 Fredoka,sans-serif;color:#fff;border-left:4px solid var(--lime);padding-left:14px;margin:18px 0 24px}
+
+h1,h2,h3,.kicker,.num,.btn,.logo{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif}
+h1,h2,h3{line-height:1;margin:0 0 .35em;letter-spacing:.005em}
+h1{font:italic 800 clamp(46px,7.4vw,92px)/.92 "Barlow Condensed",sans-serif;text-transform:uppercase}
+h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;text-transform:uppercase}
+h3{font-size:26px;font-weight:800;text-transform:uppercase}
+p{margin:0 0 1em;max-width:62ch}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.kicker::before{content:"";width:28px;height:4px;background:currentColor;border-radius:2px}
+.lede{font-size:19px;color:var(--dim)}
+
+.band{padding:clamp(56px,8vw,112px) var(--gut)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{max-width:760px;margin-bottom:clamp(28px,4vw,48px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(14,14,16,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);color:#fff;padding:10px var(--gut);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-style:italic;font-size:26px;text-transform:uppercase;letter-spacing:.01em}
+.logo svg{width:38px;height:38px}
+.nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#e8e6e6;text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;display:inline-block}
+.nav ul a:hover{color:#fff}
+.nav ul a.btn{color:#fff;padding:8px 18px;min-height:0;font-size:17px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.04em;text-transform:uppercase;background:var(--red);color:#fff;border:2px solid var(--red);border-radius:999px;padding:12px 26px;min-height:52px;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--red-dk);border-color:var(--red-dk);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.6)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn svg{width:20px;height:20px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;font:700 17px Fredoka,sans-serif;background:var(--lime);color:#fff;border:none;border-radius:999px;padding:12px 24px;min-height:48px;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
-.goalpic{width:100%;height:auto;display:block;border-radius:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.svc{background:var(--soft);border-radius:16px;padding:22px}
-.svc svg{width:48px;height:48px;margin-bottom:10px}
-.svc p{color:var(--dim);margin:0;font-size:16px}
-.project{background:var(--soft)}
-.project .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:14px}
-.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pitch);color:#fff;font:700 18px Fredoka,sans-serif}
-.steps p{margin:0;color:var(--dim);font-size:16px}
-.steps h3{font-size:19px;margin:0 0 2px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:20px}
-.fact{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:14px}
-.fact strong{display:block;font:700 34px/1 Fredoka,sans-serif;color:var(--blue2)}
-.fact span{font-size:14px;color:var(--dim)}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.player{text-align:center;border:1px solid var(--edge);border-radius:16px;padding:20px 12px}
-.shirt{width:84px;height:84px;margin:0 auto 10px;display:block}
-.player h3{font-size:19px;margin:0}
-.player p{margin:4px 0 0;color:var(--dim);font-size:15px}
-.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.process div{border-top:4px solid var(--blue2);padding-top:12px}
-.process p{color:var(--dim);font-size:16px;margin:0}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-form{display:grid;gap:14px}form .btn{justify-self:start}
-label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
-input,textarea,select{width:100%;font:16px Inter,sans-serif;padding:12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink)}
-input:focus,textarea:focus,select:focus{border-color:var(--blue2);outline:none;box-shadow:0 0 0 3px rgba(226,35,26,.25)}
-.ok{background:#e7f8d0;border:2px solid var(--pitch);border-radius:10px;padding:12px;font-weight:600}
-footer{background:var(--ink);color:#c9d3e6;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{color:var(--hi)}
-@media(max-width:900px){.hero .wrap,.project .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.process{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.process{grid-template-columns:minmax(0,1fr)}.nav ul{gap:2px 14px}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 80% at 85% 0%,#3b0a0e 0%,rgba(59,10,14,0) 60%),linear-gradient(180deg,var(--night) 0%,#16090b 100%);color:#fff;padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .kicker{color:var(--red-lt)}
+.hero h1 .hl{color:var(--red-lt);display:block}
+.hero .lede{color:#cfcaca;margin:18px 0 28px}
+.hero-pic{border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.ball{animation:shot 4.5s cubic-bezier(.3,.1,.3,1) infinite}
+@keyframes shot{0%,8%{transform:translate(300px,392px) scale(1.25)}40%,78%{transform:translate(334px,158px) scale(.6)}100%{transform:translate(334px,158px) scale(.6);opacity:0}}
+.flash{animation:flash 4.5s ease infinite}
+@keyframes flash{0%,38%{opacity:0}44%,74%{opacity:1}100%{opacity:0}}
+.score-strip{margin:clamp(40px,6vw,72px) calc(-1 * var(--gut)) 0;background:var(--red);position:relative}
+.score-strip::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(90deg,#fff 0 28px,var(--red) 28px 56px)}
+.score-strip .wrap{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));padding:28px 0 22px}
+.stat{padding:0 18px;border-left:1px solid rgba(255,255,255,.3)}
+.stat:first-child{border-left:0;padding-left:0}
+.num{display:block;font-weight:800;font-style:italic;font-size:clamp(44px,5vw,64px);line-height:1}
+.stat span{font-size:15px;color:#ffe3e3;font-weight:500}
+.stat span:not(.num){display:block;line-height:1.35;margin-top:8px}
+.stat .num{display:block;font-size:clamp(44px,5vw,64px);color:#fff}
+
+/* idea */
+.idea .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.pillars{display:grid;gap:14px}
+.pillar{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.pillar svg{width:56px;height:56px}
+.pillar h3{font-size:24px;margin:2px 0 4px}
+.pillar p{margin:0;color:var(--dim);font-size:16px}
+.quote{margin:28px 0 0;padding:20px 22px;border-left:5px solid var(--red);background:var(--paper);border-radius:0 var(--radius) var(--radius) 0;font:italic 800 clamp(24px,2.6vw,30px)/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase}
+
+/* how it plays */
+.plays{background:var(--paper)}
+.match{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.match li{background:#fff;border-radius:var(--radius);padding:22px 20px 24px;border:1px solid var(--line);position:relative}
+.min{display:inline-block;font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.1em;background:var(--night);color:#fff;border-radius:6px;padding:3px 9px;margin-bottom:14px}
+.match li:nth-child(3) .min{background:var(--pitch)}
+.match li:last-child .min{background:var(--red)}
+.match h3{font-size:25px}
+.match p{margin:0;color:var(--dim);font-size:16px}
+.match svg{width:100%;height:auto;margin-bottom:14px;border-radius:10px}
+
+/* room */
+.room .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.specs{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.specs b{font-weight:600}
+.specs span{color:var(--dim);text-align:right}
+
+/* squads */
+.squads{background:var(--night);color:#fff}
+.squads .kicker{color:var(--red-lt)}
+.squads .lede{color:#c9c5c5}
+.sq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sq{background:var(--night2);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.sq svg{width:100%;height:auto;margin-bottom:18px;border-radius:10px}
+.sq .tag{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red-lt);margin-bottom:6px}
+.sq p{color:#c9c5c5;margin:0;font-size:16px}
+
+/* careers */
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.job{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.job-top{background:var(--red);color:#fff;padding:22px 22px 18px;position:relative}
+.job:nth-child(2) .job-top{background:var(--night)}
+.job:nth-child(3) .job-top{background:var(--pitch)}
+.job-top .r{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.job-top h3{font-size:32px;margin:4px 0 0}
+.job-top svg{position:absolute;right:18px;top:18px;width:52px;height:52px;opacity:.95}
+.job-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.job-body p{margin:0;color:var(--dim);font-size:16px}
+.job-body .role{color:var(--ink);font-weight:600}
+.route{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;color:var(--dim)}
+.route b{color:var(--ink)}
+
+/* team */
+.team{background:linear-gradient(180deg,var(--pitch) 0%,var(--pitch-dk) 100%);color:#fff;position:relative;overflow:hidden}
+.team::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 80px,transparent 80px 160px);pointer-events:none}
+.team .wrap{position:relative}
+.team .kicker{color:#fff}
+.team .lede{color:#dff3e6}
+.lineup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.player{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:22px 14px 20px;text-align:center}
+.shirt{width:88px;height:88px;margin:0 auto 12px}
+.player h3{font-size:23px;margin:0 0 4px}
+.player .pos{font-weight:600;font-size:15px;margin:0}
+.player .does{font-size:14px;color:#d4ecdc;margin:2px 0 0}
+
+/* roadmap */
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:var(--line);border-radius:2px}
+.road li{position:relative;padding:44px 20px 0 0}
+.road li::before{content:"";position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--line)}
+.road li.done::before{background:var(--pitch);border-color:var(--pitch)}
+.road li.now::before{background:#fff;border-color:var(--red);box-shadow:0 0 0 6px rgba(215,25,32,.18)}
+.road .when{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.road h3{font-size:25px;margin:4px 0 6px}
+.road p{margin:0;color:var(--dim);font-size:16px}
+
+/* final cta */
+.final{background:var(--red);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final::before,.final::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#fff 0 28px,var(--red) 28px 56px)}
+.final::before{top:0}.final::after{bottom:0}
+.final h2{font-style:italic;font-size:clamp(44px,6vw,76px)}
+.final p{margin:0 auto 28px;color:#ffe3e3;font-size:19px}
+.final .cta{justify-content:center}
+.final .btn{background:#fff;color:var(--red-dk);border-color:#fff}
+.final .btn:hover{background:var(--night);color:#fff;border-color:var(--night)}
+
+footer{background:var(--night);color:#a9a5a5;font-size:15px;padding:28px var(--gut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+footer a{color:#fff}
+footer .logo{font-size:22px}
+footer .logo svg{width:30px;height:30px}
+
+@media(max-width:980px){
+  .hero .wrap,.idea .wrap,.room .wrap{grid-template-columns:minmax(0,1fr)}
+  .match,.road{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road{row-gap:28px}.road::before{display:none}
+  .sq-grid,.jobs{grid-template-columns:minmax(0,1fr)}
+  .lineup{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .score-strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+}
+@media(max-width:600px){
+  .nav ul li:not(:last-child){display:none}
+  .match,.road{grid-template-columns:minmax(0,1fr)}
+  .stat{padding:0 12px}
+  .pillar{grid-template-columns:44px minmax(0,1fr);padding:16px}.pillar svg{width:44px;height:44px}
+  .btn{font-size:18px;padding:10px 22px}
+}
 </style>
 </head>
 <body>
@@ -87,117 +202,271 @@ footer a{color:var(--hi)}
 
 <header class="nav"><div class="wrap">
 <a class="logo" href="./" aria-label="Kick It Healthy home page">
-<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 9l7 5-3 8h-8l-3-8z" fill="#0d1b2a"/><path d="M20 33c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9z" fill="#e2231a"/></svg>
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 10.5l7.2 5.2-2.7 8.5h-9l-2.7-8.5z" fill="#0e0e10"/><path d="M20 2a18 18 0 0 1 17.4 13.5l-6.6-.2L20 10.5z M2.6 15.5A18 18 0 0 1 20 2v8.5L9.2 15.3z M11.5 36A18 18 0 0 1 2.3 22.5l5.7-3.3 6.4 7.6z M37.7 22.5A18 18 0 0 1 28.5 36l-2.9-9.2 6.4-7.6z" fill="#d71920"/></svg>
 Kick It Healthy</a>
-<nav aria-label="Main"><ul><li><a href="#services">What we do</a></li><li><a href="#project">Our project</a></li><li><a href="#team">Team</a></li><li><a href="game/">Play</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<nav aria-label="Main"><ul>
+<li><a href="#idea">The idea</a></li>
+<li><a href="#how">How it plays</a></li>
+<li><a href="#careers">Careers</a></li>
+<li><a href="#team">Team</a></li>
+<li><a class="btn" href="game/">Play</a></li>
+</ul></nav>
 </div></header>
-<div class="stripes" aria-hidden="true"></div>
 
 <main id="main">
-<section class="band hero" id="top" aria-labelledby="hero-title"><div class="wrap">
+
+<!-- HERO -->
+<section class="band hero" id="top" aria-labelledby="hero-title">
+<div class="wrap">
 <div>
-<h1 id="hero-title">Learning that hits the back of the net</h1>
-<p>We're a team of five digital apprentices from the University of Sunderland. We build interactive football games that get young people moving, thinking about their health and discovering real careers.</p>
-<p class="mission">Our mission: make healthy choices and future careers feel like a matchday, not a lesson.</p>
-<div class="cta"><a class="btn" href="#project">See our game</a><a class="btn ghost" href="game/">Play the prototype</a></div>
+<p class="kicker">Beacon of Light · Immersive Space</p>
+<h1 id="hero-title">Healthy habits, <span class="hl">one penalty at a time</span></h1>
+<p class="lede">Kick It Healthy turns the Immersive Space into a stadium. Young visitors answer questions about food, fitness and wellbeing by scoring penalties, and meet the real jobs that keep footballers at the top of their game.</p>
+<div class="cta">
+<a class="btn" href="game/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play the prototype</a>
+<a class="btn ghost" href="#how">How it plays</a>
 </div>
-<svg class="goalpic" viewBox="0 0 600 420" role="img" aria-labelledby="pic-t">
-<title id="pic-t">A football goal with three answer targets. A ball is flying towards the middle answer while the keeper dives the wrong way.</title>
-<defs><pattern id="n" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L20 20M20 0L0 20" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/></pattern></defs>
-<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#3a0b10"/></linearGradient><radialGradient id="hf" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,255,240,.5)"/><stop offset="1" stop-color="rgba(255,255,240,0)"/></radialGradient></defs><rect width="600" height="420" fill="url(#hs)"/><circle cx="30" cy="20" r="120" fill="url(#hf)"/><circle cx="570" cy="20" r="120" fill="url(#hf)"/>
-<rect y="300" width="600" height="120" fill="#1e9b4f"/>
-<rect y="292" width="600" height="12" fill="#fff"/><g fill="#e2231a"><rect x="0" y="292" width="30" height="12"/><rect x="60" y="292" width="30" height="12"/><rect x="120" y="292" width="30" height="12"/><rect x="180" y="292" width="30" height="12"/><rect x="240" y="292" width="30" height="12"/><rect x="300" y="292" width="30" height="12"/><rect x="360" y="292" width="30" height="12"/><rect x="420" y="292" width="30" height="12"/><rect x="480" y="292" width="30" height="12"/><rect x="540" y="292" width="30" height="12"/></g>
-<rect x="70" y="80" width="460" height="222" fill="rgba(0,0,0,.2)"/>
-<rect x="70" y="80" width="460" height="222" fill="url(#n)"/>
-<path d="M70 304V80h460v224" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
-<g font-family="Fredoka, sans-serif" font-weight="700" font-size="20" text-anchor="middle">
-<circle cx="158" cy="190" r="50" fill="rgba(13,27,42,.6)" stroke="#fff" stroke-width="3"/><text x="158" y="196" fill="#fff">2 a day</text>
-<circle cx="300" cy="190" r="50" fill="rgba(47,191,107,.85)" stroke="#2fbf6b" stroke-width="3"/><text x="300" y="196" fill="#fff">5 a day</text>
-<circle cx="442" cy="190" r="50" fill="rgba(13,27,42,.6)" stroke="#fff" stroke-width="3"/><text x="442" y="196" fill="#fff">10 a day</text>
+</div>
+
+<div class="hero-pic">
+<svg viewBox="0 0 600 440" role="img" aria-labelledby="hp-t">
+<title id="hp-t">A floodlit goal with three answer targets for the question "How many portions of fruit and veg a day?". A ball flies into the correct answer, 5 a day, while the keeper dives the wrong way.</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#09090b"/><stop offset="1" stop-color="#2c0a0e"/></linearGradient>
+<radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,250,230,.55)"/><stop offset="1" stop-color="rgba(255,250,230,0)"/></radialGradient>
+<pattern id="net" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0L18 18M18 0L0 18" stroke="rgba(255,255,255,.28)" stroke-width="1.4"/></pattern>
+<pattern id="crowd" width="16" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="3.2" fill="#3a1418"/><circle cx="12" cy="10" r="3.2" fill="#2a0f12"/></pattern>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a9a4d"/><stop offset="1" stop-color="#0f6b34"/></linearGradient>
+</defs>
+<rect width="600" height="440" fill="url(#sky)"/>
+<rect y="40" width="600" height="250" fill="url(#crowd)" opacity=".9"/>
+<circle cx="40" cy="20" r="140" fill="url(#fl)"/><circle cx="560" cy="20" r="140" fill="url(#fl)"/>
+<g fill="#fff"><rect x="24" y="8" width="32" height="10" rx="2"/><rect x="544" y="8" width="32" height="10" rx="2"/></g>
+<rect y="300" width="600" height="140" fill="url(#grass)"/>
+<g fill="rgba(255,255,255,.06)"><rect y="320" width="600" height="20"/><rect y="360" width="600" height="20"/><rect y="400" width="600" height="20"/></g>
+<rect y="290" width="600" height="12" fill="#fff"/>
+<g fill="#d71920"><rect x="0" y="290" width="30" height="12"/><rect x="60" y="290" width="30" height="12"/><rect x="120" y="290" width="30" height="12"/><rect x="180" y="290" width="30" height="12"/><rect x="240" y="290" width="30" height="12"/><rect x="300" y="290" width="30" height="12"/><rect x="360" y="290" width="30" height="12"/><rect x="420" y="290" width="30" height="12"/><rect x="480" y="290" width="30" height="12"/><rect x="540" y="290" width="30" height="12"/></g>
+<rect x="70" y="92" width="460" height="214" fill="rgba(0,0,0,.35)"/>
+<rect x="70" y="92" width="460" height="214" fill="url(#net)"/>
+<path d="M70 308V92h460v216" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+<rect x="90" y="22" width="420" height="44" rx="10" fill="rgba(255,255,255,.95)"/>
+<text x="300" y="51" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" fill="#141416" letter-spacing=".5">HOW MANY PORTIONS OF FRUIT &amp; VEG A DAY?</text>
+<g font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="26" text-anchor="middle">
+<circle cx="160" cy="190" r="50" fill="rgba(14,14,16,.65)" stroke="#fff" stroke-width="3"/><text x="160" y="199" fill="#fff">2 A DAY</text>
+<circle cx="300" cy="190" r="50" fill="rgba(14,14,16,.65)" stroke="#fff" stroke-width="3"/>
+<circle class="flash" cx="300" cy="190" r="50" fill="#178a45" stroke="#3ddc84" stroke-width="4"/>
+<text x="300" y="199" fill="#fff">5 A DAY</text>
+<circle cx="440" cy="190" r="50" fill="rgba(14,14,16,.65)" stroke="#fff" stroke-width="3"/><text x="440" y="199" fill="#fff">10 A DAY</text>
 </g>
-<g transform="translate(470 272) rotate(75) scale(.8)"><circle r="16" fill="#f2c79b" cy="-40"/><rect x="-22" y="-22" width="44" height="50" rx="10" fill="#ffd400"/><rect x="-18" y="26" width="14" height="38" rx="6" fill="#0d1b2a"/><rect x="4" y="26" width="14" height="38" rx="6" fill="#0d1b2a"/></g>
-<path d="M300 380 Q300 300 300 240" stroke="rgba(255,255,255,.6)" stroke-width="4" stroke-dasharray="6 8" fill="none"/>
-<g transform="translate(300 262)"><circle r="20" fill="#fff" stroke="#0d1b2a" stroke-width="2"/><path d="M0-10l8 6-3 9h-10l-3-9z" fill="#0d1b2a"/></g>
-<text x="300" y="50" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#fff">How many portions of fruit and veg a day?</text>
+<g transform="translate(468 262) rotate(72) scale(.85)"><circle r="15" fill="#f2c79b" cy="-40"/><rect x="-22" y="-22" width="44" height="50" rx="10" fill="#ffd400"/><rect x="-36" y="-18" width="16" height="12" rx="6" fill="#ffd400"/><rect x="20" y="-18" width="16" height="12" rx="6" fill="#ffd400"/><rect x="-18" y="26" width="14" height="36" rx="6" fill="#141416"/><rect x="4" y="26" width="14" height="36" rx="6" fill="#141416"/></g>
+<path d="M300 400 Q298 310 300 236" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-dasharray="6 9" fill="none"/>
+<g class="ball" transform="translate(334 158) scale(.6)"><circle r="20" fill="#fff" stroke="#141416" stroke-width="2"/><path d="M0-10l8 6-3 9h-10l-3-9z" fill="#141416"/></g>
+<g class="flash"><rect x="232" y="252" width="136" height="34" rx="17" fill="#fff"/><text x="300" y="276" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-style="italic" font-size="24" fill="#178a45">GOAL!</text></g>
 </svg>
-</div></section>
-
-<section class="band" id="services" aria-labelledby="svc-title"><div class="wrap">
-<h2 id="svc-title">What we do</h2>
-<p>We bring together game design, web development and cyber security skills from our day jobs to build digital experiences people actually want to use.</p>
-<div class="grid3">
-<article class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="4" fill="#111"/><circle cx="24" cy="24" r="7" fill="#e2231a"/></svg><h3>Immersive games</h3><p>Interactive content for projection rooms and touch walls, designed for groups of young people and easy for staff to run.</p></article>
-<article class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4" fill="#1e9b4f"/><rect x="10" y="14" width="28" height="4" rx="2" fill="#fff"/><rect x="10" y="22" width="18" height="4" rx="2" fill="#fff"/></svg><h3>Accessible websites</h3><p>Fast, accessible websites that work on any phone, follow WCAG guidelines and are easy to update.</p></article>
-<article class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="#e2231a"/><path d="M17 24l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>Secure by design</h3><p>Two of our team work as cyber security engineers, so everything we build is planned with safety and privacy in mind.</p></article>
 </div>
-</div></section>
+</div>
 
-<section class="band project" id="project" aria-labelledby="proj-title"><div class="wrap">
+<div class="score-strip" aria-label="Game at a glance"><div class="wrap" style="padding-left:var(--gut);padding-right:var(--gut);max-width:calc(1180px + 2 * var(--gut))">
+<div class="stat"><span class="num">9</span><span>penalties per game</span></div>
+<div class="stat"><span class="num">3</span><span>rounds: food, fitness, mind</span></div>
+<div class="stat"><span class="num">3</span><span>real careers in sport</span></div>
+<div class="stat"><span class="num">2</span><span>age groups, plus a 2-player mode</span></div>
+</div></div>
+</section>
+
+<!-- IDEA -->
+<section class="band idea" id="idea" aria-labelledby="idea-title"><div class="wrap">
 <div>
-<h2 id="proj-title">Our project: the Kick It Healthy quiz</h2>
-<p>We're working with the <strong>Foundation of Light</strong> to create a game for the Immersive Space at the Beacon of Light, which welcomes around 7,000 visitors a week.</p>
-<p>Players step into a stadium. The crowd is on the walls either side, and a goal is in front of them. Each question is a penalty: hit the right answer in the goal to score, and if you get it wrong, the keeper saves it.</p>
-<div class="facts">
-<div class="fact"><strong>9</strong><span>penalties per game</span></div>
-<div class="fact"><strong>3</strong><span>rounds: food, fitness, mind</span></div>
-<div class="fact"><strong>3</strong><span>real careers in sport</span></div>
+<p class="kicker">The idea</p>
+<h2 id="idea-title">Learning that hits the back of the net</h2>
+<p class="lede">The Foundation of Light wants young people to leave the Immersive Space inspired about their health and their future careers. Most visitors are children and football fans, so we built the message into the thing they already love: a penalty shoot-out.</p>
+<p>The Beacon of Light welcomes around 7,000 visitors a week. Kick It Healthy gives school groups and families a short, high-energy session that staff can start with one tap and run again and again.</p>
+<p class="quote">Make healthy choices and future careers feel like a matchday, not a lesson.</p>
 </div>
+<div class="pillars">
+<article class="pillar">
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#fde8e9"/><circle cx="33" cy="15" r="5" fill="#d71920"/><path d="M30 22l-8 8 6 5-4 11M30 22l6 9 7-2M22 30l-7-1" stroke="#d71920" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h3>Get moving</h3><p>Every answer is a shot at goal, so players are up on their feet instead of sat behind a screen.</p></div>
+</article>
+<article class="pillar">
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#e3f4ea"/><path d="M28 16c-2-5-9-5-11 0-3 7 4 14 11 22 7-8 14-15 11-22-2-5-9-5-11 0z" fill="#178a45"/><path d="M22 26h12M28 20v12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div><h3>Learn something useful</h3><p>Short, clear questions on food, fitness and mental wellbeing, with the right answer explained after every shot.</p></div>
+</article>
+<article class="pillar">
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#ececee"/><rect x="14" y="20" width="28" height="20" rx="4" fill="#141416"/><path d="M22 20v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" stroke="#141416" stroke-width="3.5" fill="none"/><rect x="14" y="28" width="28" height="3" fill="#d71920"/></svg>
+<div><h3>See a future in sport</h3><p>Each round is hosted by a real job, so players finish knowing what a nutritionist, physio or sports psychologist actually does.</p></div>
+</article>
 </div>
-<ol class="steps" aria-label="How the game works">
-<li><b aria-hidden="true">1</b><div><h3>Step into the stadium</h3><p>Projected stands fill the side walls and the goal fills the front wall.</p></div></li>
-<li><b aria-hidden="true">2</b><div><h3>Take your penalty</h3><p>Answer questions on food, fitness and wellbeing by hitting the right target.</p></div></li>
-<li><b aria-hidden="true">3</b><div><h3>Goal or save</h3><p>Score and the crowd goes wild. Miss and the keeper saves it, then you learn the right answer.</p></div></li>
-<li><b aria-hidden="true">4</b><div><h3>Meet the coach</h3><p>Each round is set by a real job, such as a sports nutritionist, physiotherapist or sports psychologist, and shows how to get into it.</p></div></li>
+</div></section>
+
+<!-- HOW IT PLAYS -->
+<section class="band plays" id="how" aria-labelledby="how-title"><div class="wrap">
+<div class="head">
+<p class="kicker">How it plays</p>
+<h2 id="how-title">Kick-off to full-time</h2>
+<p class="lede">Nine penalties across three rounds. Short and snappy, so a school group can rotate through without long queues.</p>
+</div>
+<ol class="match">
+<li>
+<svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#0e0e10"/><rect x="0" y="16" width="56" height="80" fill="#3a1418"/><rect x="184" y="16" width="56" height="80" fill="#3a1418"/><g fill="#d71920"><circle cx="12" cy="30" r="4"/><circle cx="28" cy="44" r="4"/><circle cx="44" cy="30" r="4"/><circle cx="12" cy="58" r="4"/><circle cx="196" cy="30" r="4"/><circle cx="212" cy="44" r="4"/><circle cx="228" cy="30" r="4"/><circle cx="228" cy="58" r="4"/></g><rect x="76" y="26" width="88" height="56" fill="none" stroke="#fff" stroke-width="5"/><rect y="96" width="240" height="24" fill="#178a45"/></svg>
+<span class="min">Kick-off</span><h3>Step into the stadium</h3><p>Crowds fill the side walls and a goal fills the front wall. Pick your squad and you're on.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#0e0e10"/><rect x="40" y="18" width="160" height="78" fill="none" stroke="#fff" stroke-width="5"/><g fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="2"><circle cx="80" cy="56" r="18"/><circle cx="120" cy="56" r="18"/><circle cx="160" cy="56" r="18"/></g><rect y="96" width="240" height="24" fill="#178a45"/><circle cx="120" cy="106" r="8" fill="#fff"/></svg>
+<span class="min">Penalty</span><h3>Pick your target</h3><p>A question appears with answers in the goal. Hit the one you think is right.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#0e0e10"/><rect x="40" y="18" width="160" height="78" fill="none" stroke="#fff" stroke-width="5"/><g stroke="#fff" stroke-width="2"><circle cx="80" cy="56" r="18" fill="rgba(255,255,255,.15)"/><circle cx="120" cy="56" r="18" fill="#178a45"/><circle cx="160" cy="56" r="18" fill="rgba(255,255,255,.15)"/></g><circle cx="120" cy="56" r="7" fill="#fff"/><rect x="66" y="64" width="16" height="22" rx="4" fill="#ffd400" transform="rotate(-60 74 75)"/><rect y="96" width="240" height="24" fill="#178a45"/></svg>
+<span class="min">Goal or save</span><h3>Score or get saved</h3><p>Right answer, the net bulges and the crowd goes wild. Wrong one, the keeper saves it and shows you why.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#f7f4f2"/><rect x="56" y="14" width="128" height="92" rx="10" fill="#fff" stroke="#e6e2e2" stroke-width="2"/><rect x="56" y="14" width="128" height="28" rx="10" fill="#d71920"/><rect x="56" y="32" width="128" height="10" fill="#d71920"/><rect x="70" y="54" width="80" height="7" rx="3" fill="#141416"/><rect x="70" y="68" width="100" height="6" rx="3" fill="#c8c4c4"/><rect x="70" y="80" width="90" height="6" rx="3" fill="#c8c4c4"/></svg>
+<span class="min">Full-time</span><h3>Meet the pro</h3><p>After each round a job card shows who set the questions and how you could get into that career.</p>
+</li>
 </ol>
 </div></section>
 
-<section class="band" id="team" aria-labelledby="team-title"><div class="wrap">
-<h2 id="team-title">The team sheet</h2>
-<p>Five digital apprentices who study on Fridays and work in industry the rest of the week.</p>
-<div class="team" id="teamGrid"></div>
-</div></section>
-
-<section class="band" style="background:var(--soft)" aria-labelledby="how-title"><div class="wrap">
-<h2 id="how-title">How we work</h2>
-<div class="process">
-<div><h3>Listen</h3><p>We meet the client, ask questions and agree what success looks like.</p></div>
-<div><h3>Plan</h3><p>Requirements, user research and a clear project plan with weekly check-ins.</p></div>
-<div><h3>Build</h3><p>Prototype early, test with real users and improve based on feedback.</p></div>
-<div><h3>Deliver</h3><p>A finished product, a user guide and support so staff can run it with confidence.</p></div>
-</div>
-</div></section>
-
-<section class="band contact" id="contact" aria-labelledby="c-title"><div class="wrap">
+<!-- ROOM -->
+<section class="band room" id="room" aria-labelledby="room-title"><div class="wrap">
+<svg viewBox="0 0 640 420" role="img" aria-labelledby="room-t">
+<title id="room-t">The Immersive Space laid out as a stadium: a crowd on the left and right walls, the goal on the front wall, the scoreboard on the rear wall and a pitch projected on the floor.</title>
+<defs><pattern id="cr2" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#d71920"/><circle cx="11" cy="9" r="3" fill="#7a1015"/></pattern>
+<pattern id="net2" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0L12 12M12 0L0 12" stroke="rgba(255,255,255,.35)" stroke-width="1"/></pattern></defs>
+<polygon points="40,20 180,90 180,290 40,400" fill="#1a1a1f"/>
+<polygon points="40,20 180,90 180,290 40,400" fill="url(#cr2)" opacity=".75"/>
+<polygon points="600,20 460,90 460,290 600,400" fill="#1a1a1f"/>
+<polygon points="600,20 460,90 460,290 600,400" fill="url(#cr2)" opacity=".75"/>
+<rect x="180" y="90" width="280" height="200" fill="#0e0e10"/>
+<rect x="215" y="140" width="210" height="130" fill="url(#net2)"/>
+<path d="M215 272V140h210v132" fill="none" stroke="#fff" stroke-width="7"/>
+<g fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="2"><circle cx="262" cy="205" r="22"/><circle cx="320" cy="205" r="22"/><circle cx="378" cy="205" r="22"/></g>
+<polygon points="180,290 460,290 600,400 40,400" fill="#178a45"/>
+<path d="M110 345H530" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+<ellipse cx="320" cy="345" rx="60" ry="16" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+<circle cx="320" cy="378" r="9" fill="#fff"/>
+<g font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="17" letter-spacing="1">
+<rect x="262" y="104" width="116" height="24" rx="12" fill="#d71920"/><text x="320" y="121" text-anchor="middle" fill="#fff">FRONT · GOAL</text>
+<rect x="48" y="196" width="108" height="24" rx="12" fill="#fff"/><text x="102" y="213" text-anchor="middle" fill="#141416">LEFT · CROWD</text>
+<rect x="484" y="196" width="112" height="24" rx="12" fill="#fff"/><text x="540" y="213" text-anchor="middle" fill="#141416">RIGHT · CROWD</text>
+<rect x="262" y="380" width="116" height="24" rx="12" fill="#fff" opacity=".95"/><text x="320" y="397" text-anchor="middle" fill="#141416">FLOOR · PITCH</text>
+</g>
+</svg>
 <div>
-<h2 id="c-title">Let's work together</h2>
-<p>Got an idea for an interactive game, a website or a digital project? Send us a message and we'll get back to you within a week.</p>
-<p>We're based at the University of Sunderland and work with organisations across the North East.</p>
+<p class="kicker">Built for the room</p>
+<h2 id="room-title">The whole room becomes the stadium</h2>
+<p class="lede">We designed around the Immersive Space as it really is: projected walls, touch hotspots and scenes linked together, so it can be loaded and run by the Foundation's own staff.</p>
+<ul class="specs">
+<li><b>Front wall</b><span>The goal, the question and the answer targets</span></li>
+<li><b>Side walls</b><span>Home crowd that reacts to every goal</span></li>
+<li><b>Rear wall</b><span>Scoreboard and round progress</span></li>
+<li><b>Floor</b><span>Penalty spot and pitch markings</span></li>
+<li><b>Built from</b><span>About 33 scenes from one reusable template</span></li>
+</ul>
 </div>
-<form id="cform" novalidate>
-<div><label for="cname">Your name</label><input id="cname" name="name" autocomplete="name" required></div>
-<div><label for="cemail">Email address</label><input id="cemail" name="email" type="email" autocomplete="email" required></div>
-<div><label for="ctype">What do you need?</label><select id="ctype" name="type"><option>An interactive game</option><option>A website</option><option>Something else</option></select></div>
-<div><label for="cmsg">Message</label><textarea id="cmsg" name="message" rows="4" required></textarea></div>
-<button class="btn" type="submit">Send message</button>
-<div id="cdone" role="status" aria-live="polite"></div>
-</form>
 </div></section>
+
+<!-- SQUADS -->
+<section class="band squads" aria-labelledby="sq-title"><div class="wrap">
+<div class="head">
+<p class="kicker">Pick your squad</p>
+<h2 id="sq-title">Pitched at the right level</h2>
+<p class="lede">The same game adapts to who walks in, so a Year 3 class and a group of teenagers both get a fair challenge.</p>
+</div>
+<div class="sq-grid">
+<article class="sq">
+<svg viewBox="0 0 240 110" aria-hidden="true"><rect width="240" height="110" fill="#0e0e10"/><rect x="30" y="14" width="180" height="84" fill="none" stroke="#fff" stroke-width="5"/><g fill="rgba(215,25,32,.55)" stroke="#fff" stroke-width="2"><circle cx="72" cy="56" r="22"/><circle cx="120" cy="56" r="22"/><circle cx="168" cy="56" r="22"/></g></svg>
+<p class="tag">Up to 12</p><h3>Junior squad</h3><p>Three big targets and simpler questions. Easy to hit, quick to understand.</p>
+</article>
+<article class="sq">
+<svg viewBox="0 0 240 110" aria-hidden="true"><rect width="240" height="110" fill="#0e0e10"/><rect x="30" y="14" width="180" height="84" fill="none" stroke="#fff" stroke-width="5"/><g fill="rgba(215,25,32,.55)" stroke="#fff" stroke-width="2"><circle cx="62" cy="38" r="15"/><circle cx="178" cy="38" r="15"/><circle cx="62" cy="76" r="15"/><circle cx="178" cy="76" r="15"/><circle cx="120" cy="38" r="15"/><circle cx="120" cy="76" r="15"/></g></svg>
+<p class="tag">12 to 16</p><h3>Senior squad</h3><p>Six targets, from the corners to up the middle, and tougher questions that make players think.</p>
+</article>
+<article class="sq">
+<svg viewBox="0 0 240 110" aria-hidden="true"><rect width="240" height="110" fill="#0e0e10"/><rect x="10" y="22" width="90" height="66" fill="none" stroke="#d71920" stroke-width="5"/><rect x="140" y="22" width="90" height="66" fill="none" stroke="#fff" stroke-width="5"/><text x="120" y="64" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-style="italic" font-size="22" fill="#fff">VS</text></svg>
+<p class="tag">Head to head</p><h3>2-player mode</h3><p>A goal on each side wall and a keeper in both. First to find the net with the right answer wins the point.</p>
+</article>
+</div>
+</div></section>
+
+<!-- CAREERS -->
+<section class="band" id="careers" aria-labelledby="car-title"><div class="wrap">
+<div class="head">
+<p class="kicker">The real jobs behind the game</p>
+<h2 id="car-title">Every round has a gaffer</h2>
+<p class="lede">The Foundation's brief is about inspiring careers. Each round is set by a real job in sport, and ends with a card showing what that person does and how to get there.</p>
+</div>
+<div class="jobs">
+<article class="job">
+<div class="job-top"><span class="r">Round 1 · Fuel up</span><h3>Sports nutritionist</h3>
+<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="rgba(255,255,255,.18)"/><circle cx="26" cy="29" r="11" fill="#fff"/><path d="M26 18c0-4 3-6 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<div class="job-body"><p class="role">Plans what players eat and drink so they have the energy to train, play and recover.</p><p>Questions on fruit and veg, the best drinks for sport, sugar and what to eat for energy.</p>
+<p class="route"><b>Route in:</b> a college course in sport or science, then a nutrition degree or apprenticeship.</p></div>
+</article>
+<article class="job">
+<div class="job-top"><span class="r">Round 2 · Fit to play</span><h3>Physiotherapist</h3>
+<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="rgba(255,255,255,.18)"/><path d="M26 14v24M14 26h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div>
+<div class="job-body"><p class="role">Helps players avoid injuries and get back on the pitch when they do get hurt.</p><p>Questions on warming up, staying active every day and what to do when you get hurt.</p>
+<p class="route"><b>Route in:</b> a college course in sport or science, then a physiotherapy degree or degree apprenticeship.</p></div>
+</article>
+<article class="job">
+<div class="job-top"><span class="r">Round 3 · Mind games</span><h3>Sports psychologist</h3>
+<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="rgba(255,255,255,.18)"/><path d="M26 15a10 10 0 0 0-10 10c0 4 2 6 4 8v5h12v-5c2-2 4-4 4-8a10 10 0 0 0-10-10z" fill="#fff"/></svg></div>
+<div class="job-body"><p class="role">Helps players stay calm, confident and focused when the pressure is on.</p><p>Questions on match-day nerves, breathing techniques and getting a good night's sleep.</p>
+<p class="route"><b>Route in:</b> a college course, then a psychology degree and further training.</p></div>
+</article>
+</div>
+</div></section>
+
+<!-- TEAM -->
+<section class="band team" id="team" aria-labelledby="team-title"><div class="wrap">
+<div class="head">
+<p class="kicker">The team sheet</p>
+<h2 id="team-title">Five apprentices, one squad</h2>
+<p class="lede">We're digital apprentices at the University of Sunderland. We study on Fridays and work in industry the rest of the week, including in web development and cyber security, so we build things that are reliable, accessible and safe.</p>
+</div>
+<div class="lineup" id="lineup"></div>
+</div></section>
+
+<!-- ROADMAP -->
+<section class="band" aria-labelledby="road-title"><div class="wrap">
+<div class="head">
+<p class="kicker">Road to full-time</p>
+<h2 id="road-title">Where we are in the season</h2>
+</div>
+<ol class="road">
+<li class="done"><span class="when">November 2026</span><h3>Team talk</h3><p>Read the Foundation's brief, agreed the idea and formed the squad.</p></li>
+<li class="now"><span class="when">Now</span><h3>Training ground</h3><p>Building and testing a playable prototype, and shaping the questions with real job roles.</p></li>
+<li><span class="when">January 2027</span><h3>The pitch</h3><p>Presenting the concept and prototype to the Foundation of Light.</p></li>
+<li><span class="when">February 2027</span><h3>Final whistle</h3><p>A finished demo for the Immersive Space, with a guide so staff can run it with confidence.</p></li>
+</ol>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="band final" aria-labelledby="fin-title"><div class="wrap">
+<h2 id="fin-title">Fancy a penalty?</h2>
+<p>Try the prototype in your browser. Pick a squad, read the question and hit the right answer.</p>
+<div class="cta"><a class="btn" href="game/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play now</a></div>
+</div></section>
+
 </main>
 
-<footer class="band" style="padding-block:28px"><div class="wrap">
-<span>© 2027 Kick It Healthy · Team Blue · University of Sunderland DTS203</span>
-<a href="#top">Back to top</a>
+<footer><div class="wrap">
+<a class="logo" href="#top" aria-label="Back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 10.5l7.2 5.2-2.7 8.5h-9l-2.7-8.5z" fill="#0e0e10"/><path d="M20 2a18 18 0 0 1 17.4 13.5l-6.6-.2L20 10.5z M2.6 15.5A18 18 0 0 1 20 2v8.5L9.2 15.3z M11.5 36A18 18 0 0 1 2.3 22.5l5.7-3.3 6.4 7.6z M37.7 22.5A18 18 0 0 1 28.5 36l-2.9-9.2 6.4-7.6z" fill="#d71920"/></svg>Kick It Healthy</a>
+<span>Team Blue · University of Sunderland · DTS203 · A student project for the Foundation of Light</span>
+<a href="#top">Back to top ↑</a>
 </div></footer>
 
 <script>
 {
-const team=[["Joel Mitchinson","Project Manager","Content and research"],["Colin Robson","Deputy Project Manager","Programmer"],["David Leach","Governance","Admin and security"],["Sean Scott","Presenting Lead","Project planning"],["Tom Baptist","Web Developer","Website and prototype"]];
-document.getElementById('teamGrid').innerHTML=team.map((t,i)=>`<article class="player"><svg class="shirt" viewBox="0 0 84 84" aria-hidden="true"><defs><clipPath id="c${i}"><path d="M26 10l-18 12 8 14 8-4v42h36V32l8 4 8-14-18-12c-2 6-8 10-16 10s-14-4-16-10z"/></clipPath></defs><g clip-path="url(#c${i})"><rect width="84" height="84" fill="#fff"/>${[0,1,2,3,4,5,6].map(k=>`<rect x="${k*12}" width="6" height="84" fill="#e2231a"/>`).join('')}</g><path d="M26 10l-18 12 8 14 8-4v42h36V32l8 4 8-14-18-12c-2 6-8 10-16 10s-14-4-16-10z" fill="none" stroke="#111" stroke-width="2"/><circle cx="42" cy="52" r="13" fill="#111"/><text x="42" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="19" fill="#fff">${i+1}</text></svg><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></article>`).join('');
-const f=document.getElementById('cform'),d=document.getElementById('cdone');
-f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
-f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
-if(bad.length){bad.forEach(x=>x.setAttribute('aria-invalid','true'));bad[0].focus();d.className='';d.textContent='Please fill in your name, a valid email and a message.';return}
-d.className='ok';d.textContent='Thanks! This is a demo form, so nothing was sent. On the live site this will go to the team inbox.';f.reset()});
+  const team=[
+    ["Joel Mitchinson","Project Manager","Content and research"],
+    ["Colin Robson","Deputy Project Manager","Programming"],
+    ["David Leach","Governance","Admin and security"],
+    ["Sean Scott","Presenting Lead","Project planning"],
+    ["Tom Baptist","Web Developer","Website and prototype"]
+  ];
+  const shirt="M26 10l-18 12 8 14 8-4v42h36V32l8 4 8-14-18-12c-2 6-8 10-16 10s-14-4-16-10z";
+  document.getElementById('lineup').innerHTML=team.map((t,i)=>`<article class="player"><svg class="shirt" viewBox="0 0 84 84" aria-hidden="true"><defs><clipPath id="sh${i}"><path d="${shirt}"/></clipPath></defs><g clip-path="url(#sh${i})"><rect width="84" height="84" fill="#fff"/>${[0,1,2,3,4,5,6].map(k=>`<rect x="${k*12}" width="6" height="84" fill="#d71920"/>`).join('')}</g><path d="${shirt}" fill="none" stroke="#141416" stroke-width="2"/><circle cx="42" cy="52" r="13" fill="#141416"/><text x="42" y="59" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#fff">${i+1}</text></svg><h3>${t[0]}</h3><p class="pos">${t[1]}</p><p class="does">${t[2]}</p></article>`).join('');
 }
 </script>
 </body>
