@@ -172,6 +172,14 @@ p{margin:0 0 1em;max-width:62ch}
 .final .cta{justify-content:center}
 .final .btn{background:#fff;color:var(--red-dk);border-color:#fff}
 .final .btn:hover{background:var(--night);color:#fff;border-color:var(--night)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:0 auto;text-align:left}
+.pick-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:rgba(0,0,0,.16);border:2px solid rgba(255,255,255,.35);border-radius:var(--radius);padding:24px;color:#ffe3e3;text-decoration:none;font-size:16px;line-height:1.45;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.pick-card:hover{transform:translateY(-3px);border-color:#fff;background:rgba(0,0,0,.26)}
+.pick-card .tag{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85}
+.pick-card b{font:italic 800 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
+.pick-card .btn{margin-top:auto;transform:none}
+.pick-card:hover .btn{background:var(--night);color:#fff;border-color:var(--night)}
+.pick-card>span:nth-of-type(2){margin-bottom:12px}
 
 footer{background:var(--night);color:#a9a5a5;font-size:15px;padding:28px var(--gut)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
@@ -183,7 +191,7 @@ footer .logo svg{width:30px;height:30px}
   .hero .wrap,.idea .wrap,.room .wrap{grid-template-columns:minmax(0,1fr)}
   .match,.road{grid-template-columns:repeat(2,minmax(0,1fr))}
   .road{row-gap:28px}.road::before{display:none}
-  .sq-grid,.jobs{grid-template-columns:minmax(0,1fr)}
+  .sq-grid,.jobs,.pick{grid-template-columns:minmax(0,1fr)}
   .lineup{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
   .score-strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
   .stat:nth-child(3){border-left:0;padding-left:0}
@@ -224,7 +232,7 @@ Kick It Healthy</a>
 <p class="lede">Kick It Healthy turns the Immersive Space into a stadium. Young visitors answer questions about food, fitness and wellbeing by scoring penalties, and meet the real jobs that keep footballers at the top of their game.</p>
 <div class="cta">
 <a class="btn" href="game/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play the prototype</a>
-<a class="btn ghost" href="#how">How it plays</a>
+<a class="btn ghost" href="game3d/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 4v8l-7 4-7-4V6z M3 6l7 4 7-4 M10 10v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Try it in 3D</a>
 </div>
 </div>
 
@@ -444,8 +452,11 @@ Kick It Healthy</a>
 <!-- FINAL CTA -->
 <section class="band final" aria-labelledby="fin-title"><div class="wrap">
 <h2 id="fin-title">Fancy a penalty?</h2>
-<p>Try the prototype in your browser. Pick a squad, read the question and hit the right answer.</p>
-<div class="cta"><a class="btn" href="game/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play now</a></div>
+<p>Try the prototype in your browser. Pick a squad, read the question and hit the right answer. Choose your pitch:</p>
+<div class="pick">
+<a class="pick-card" href="game/"><span class="tag">2D · Room preview</span><b>All three walls</b><span>See the whole Immersive Space at once. 1 or 2 players, the full 9-penalty game.</span><span class="btn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play 2D</span></a>
+<a class="pick-card" href="game3d/"><span class="tag">New · 3D stadium</span><b>Step onto the pitch</b><span>A floodlit 3D goal, keeper and crowd. An early version with one round to try.</span><span class="btn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 4v8l-7 4-7-4V6z M3 6l7 4 7-4 M10 10v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Play 3D</span></a>
+</div>
 </div></section>
 
 </main>

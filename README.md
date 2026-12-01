@@ -6,6 +6,9 @@ Static site, no build step.
 - `game/index.html`: playable quiz prototype (A7 / B6)
 - `game3d/`: first 3D version in Babylon.js (see `game3d/README.md`), same wall modes
 
+The home page links to both games (hero buttons and the "Fancy a penalty?" cards). The 2D page uses the
+same nav, fonts, colours and footer as the home page, and has a 2D / 3D switch at the top.
+
 ## Cloudflare Pages
 - Framework preset: None
 - Build command: (leave empty)

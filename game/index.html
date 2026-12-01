@@ -3,28 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kick It Healthy Prototype</title>
+<title>Play · Kick It Healthy</title>
+<meta name="description" content="Play the Kick It Healthy prototype: a football penalty quiz about healthy habits and real jobs in sport.">
+<meta name="theme-color" content="#0e0e10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a kids' football quiz in an immersive room
-   IDEA a penalty shoot-out under stadium lights: every question is a penalty
-   PICTURE the three walls of the room side by side: stands, goal with keeper, stands with scoreboard
-   COLOUR Sunderland red and white stripes, black, pitch green under floodlights
-   TYPE Fredoka (round, friendly) + Inter
-   LAYOUT slim header; room strip full width (side walls narrower); notes below. Phone: goal wall only, sides become a slim strip */
-:root{color-scheme:light;--sky:#111111;--sky2:#b5121b;--pitch:#1e9b4f;--pitch2:#167a3c;--ink:#111111;--lime:#ffffff;--red:#e2231a;--white:#ffffff;--bg:#f6f2f2;--card:#ffffff;--edge:#e3d2d2;--dim:#5a4a4a}
+/* Play page. Same look as the home page (a matchday programme): Sunderland-style red and white, near-black,
+   pitch green, Barlow Condensed headings + Inter body, and the same nav and footer.
+   The room preview sits on a dark floodlit band, like the home page hero.
+   Wall mode (?wall=front / ?wall=room, bottom of this style block) hides all the page parts and shows only the game. */
+:root{color-scheme:light;
+  --red:#d71920;--red-dk:#a50f15;--red-lt:#ff5a5f;
+  --pitch:#178a45;--pitch-dk:#0f6b34;
+  --night:#0e0e10;--night2:#1a1a1f;
+  --ink:#141416;--dim:#55555c;--line:#e6e2e2;
+  --bg:#ffffff;--paper:#f7f4f2;
+  --radius:14px;
+  --gut:max(16px,5vw,env(safe-area-inset-left,0px));
+  --disp:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
+  /* names the game code below already uses */
+  --sky:var(--night);--sky2:var(--red-dk);--lime:#fff;--card:#fff;--edge:var(--line)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(16px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--red-dk)}
+:focus-visible{outline:3px solid var(--red-lt);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;z-index:99}
+.skip:focus{left:16px}
+.band{padding:clamp(16px,3vw,36px) var(--gut)}
 .wrap{max-width:1400px;margin:0 auto}
-header.band{background:var(--sky);color:#fff;padding-block:14px}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
-.brand{display:flex;align-items:center;gap:10px;font:700 24px Fredoka,sans-serif;color:#fff;text-decoration:none}.brand:hover{color:#ff6b63}.brand:focus-visible{outline:3px solid #ff6b63;outline-offset:3px}
-.brand svg{width:38px;height:38px}
-.hud{display:flex;gap:16px;font:600 15px Inter,sans-serif;align-items:center;flex-wrap:wrap}
-.hud b{font:700 22px Fredoka,sans-serif;color:var(--lime)}
+
+/* nav and footer: copied from the home page */
+.nav{position:sticky;top:0;z-index:30;background:rgba(14,14,16,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);color:#fff;padding:10px var(--gut);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:italic 800 26px var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.logo svg{width:38px;height:38px}
+.nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#e8e6e6;text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;display:inline-block}
+.nav ul a:hover{color:#fff}
+.nav ul a.btn{color:#fff;padding:8px 18px;min-height:0;font-size:17px}
+footer{background:var(--night);color:#a9a5a5;font-size:15px;padding:28px var(--gut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+footer a{color:#fff}
+footer .logo{font-size:22px}
+footer .logo svg{width:30px;height:30px}
+
+/* buttons: same red pill as the home page */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 18px/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase;background:var(--red);color:#fff;border:2px solid var(--red);border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--red-dk);border-color:var(--red-dk);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.6)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* page header: title and the 2D / 3D choice */
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 17px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+.kicker::before{content:"";width:28px;height:4px;background:currentColor;border-radius:2px}
+.playhead{background:radial-gradient(120% 90% at 85% 0%,#3b0a0e 0%,rgba(59,10,14,0) 60%),var(--night);color:#fff;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(20px,3vw,32px)}
+.playhead .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(24px,4vw,56px);align-items:end}
+.playhead .kicker{color:var(--red-lt)}
+.playhead h1{font:italic 800 clamp(42px,5.6vw,72px)/.92 var(--disp);text-transform:uppercase;margin:0 0 .25em}
+.playhead h1 .hl{color:var(--red-lt)}
+.playhead p{margin:0;color:#cfcaca;font-size:17px;max-width:56ch}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:var(--radius);background:var(--night2);border:2px solid rgba(255,255,255,.14);color:#c9c5c5;text-decoration:none;font-size:15px;line-height:1.4;transition:border-color .15s ease,transform .15s ease}
+.mode:hover{border-color:#fff;transform:translateY(-2px)}
+.mode .tag{font:800 14px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--red-lt)}
+.mode b{font:800 26px/1.05 var(--disp);text-transform:uppercase;color:#fff}
+.mode.on{border-color:var(--red);background:linear-gradient(180deg,rgba(215,25,32,.22),rgba(215,25,32,.08))}
+.mode.on .tag::after{content:" · playing now";color:#fff}
+
+/* the game band */
+main.band{background:linear-gradient(180deg,#16090b 0%,var(--night) 100%);color:#fff;padding-top:0;position:relative}
+.stripes{height:6px;margin:0 calc(-1 * var(--gut)) clamp(14px,2vw,22px);background:repeating-linear-gradient(90deg,#fff 0 28px,var(--red) 28px 56px)}
+.hud{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font:500 15px Inter,sans-serif;color:#cfcaca}
+.hud>span{background:var(--night2);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;display:inline-flex;align-items:baseline;gap:6px}
+.hud b{font:italic 800 24px/1 var(--disp);color:#fff}
+.hud #ageTag{font:800 16px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--red-lt)}
+.hud .btn{margin-left:auto}
+.playnote{color:#a9a5a5;font-size:14px;margin:12px 0 0;max-width:110ch}
 .room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:8px;align-items:stretch}
 .wall{position:relative;aspect-ratio:1566/1080;border-radius:8px;overflow:hidden;background:var(--sky)}
 .side{aspect-ratio:auto}
@@ -32,42 +89,34 @@ header.band{background:var(--sky);color:#fff;padding-block:14px}
 .lab{position:absolute;left:8px;bottom:8px;font:600 11px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:4px;z-index:9}
 .q{position:absolute;left:4%;right:4%;top:4%;z-index:5;text-align:center;color:#fff}
 .q .rnd{font:600 clamp(11px,1.1vw,15px) Inter,sans-serif;color:var(--lime)}
-.q h2{font:700 clamp(17px,2.3vw,34px)/1.1 Fredoka,sans-serif;margin:4px 0 0}
-.tgt{position:absolute;z-index:6;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;background:rgba(13,27,42,.55);color:#fff;font:700 clamp(11px,1.2vw,18px)/1.05 Fredoka,sans-serif;padding:4px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
-.tgt:hover,.tgt:focus-visible{background:rgba(226,35,26,.55);outline:3px solid #fff;outline-offset:2px}
+.q h2{font:800 clamp(17px,2.3vw,34px)/1.1 var(--disp);margin:4px 0 0}
+.tgt{position:absolute;z-index:6;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;background:rgba(14,14,16,.6);color:#fff;font:800 clamp(11px,1.2vw,18px)/1.05 var(--disp);padding:4px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.tgt:hover,.tgt:focus-visible{background:rgba(215,25,32,.55);outline:3px solid #fff;outline-offset:2px}
 .tgt[disabled]{cursor:default}
 .tgt.right{background:rgba(47,191,107,.85);color:#fff;border-color:#2fbf6b}
 .tgt.wrong{background:rgba(70,70,70,.85);border-color:#999}
 .ball{position:absolute;z-index:8;pointer-events:none;width:7%;aspect-ratio:1;left:50%;top:90%;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.2,.7,.3,1),top .55s cubic-bezier(.2,.7,.3,1),width .55s}
 .keeper{position:absolute;z-index:7;pointer-events:none;width:12%;left:50%;top:59%;transform:translate(-50%,-50%);transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out}
-.banner{position:absolute;z-index:9;left:50%;top:46%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 clamp(30px,6vw,90px)/1 Fredoka,sans-serif;color:#fff;text-shadow:0 5px 0 var(--red);pointer-events:none;transition:transform .3s,opacity .3s}
+.banner{position:absolute;z-index:9;left:50%;top:46%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:italic 800 clamp(34px,7vw,104px)/1 var(--disp);text-transform:uppercase;color:#fff;text-shadow:0 5px 0 var(--red);pointer-events:none;transition:transform .3s,opacity .3s}
 .banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .banner.save{color:#ddd;text-shadow:0 5px 0 #111}
 .fb{position:absolute;z-index:10;left:5%;right:5%;bottom:4%;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:clamp(12px,1.15vw,16px)}
 .fb[hidden]{display:none}
-.btn{font:700 16px Fredoka,sans-serif;background:var(--red);color:#fff;border:none;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;white-space:nowrap}
-.btn:focus-visible{outline:3px solid #111;outline-offset:2px}
 .card{position:absolute;z-index:11;inset:8%;background:#fff;color:var(--ink);border-radius:16px;padding:clamp(12px,2.5vw,32px);display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center;align-items:center}
 .card[hidden]{display:none}
-.card .k{font:600 13px Inter,sans-serif;color:var(--sky2)}
-.card h3{font:700 clamp(20px,2.6vw,36px)/1.1 Fredoka,sans-serif;margin:0}
+.card .k{font:600 15px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.card h3{font:800 clamp(22px,2.8vw,40px)/1 var(--disp);text-transform:uppercase;margin:0}
 .card p{margin:0;max-width:60ch;font-size:clamp(13px,1.2vw,17px)}
 .sidec{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:8%;z-index:4}
-.sb{background:#111;border:3px solid var(--red);border-radius:10px;padding:6% 10%;font:700 clamp(18px,2.6vw,40px)/1 Fredoka,sans-serif;color:var(--lime)}
+.sb{background:#111;border:3px solid var(--red);border-radius:10px;padding:6% 10%;font:800 clamp(18px,2.6vw,40px)/1 var(--disp);color:var(--lime)}
 .sbl{font:600 clamp(10px,1vw,14px) Inter,sans-serif}
 .dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .dots i{width:clamp(8px,1vw,14px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.3)}
 .dots i.g{background:#2fbf6b}.dots i.s{background:#777}
 .cheer .crowd{animation:jump .35s 4 alternate}
 @keyframes jump{to{transform:translateY(-6px)}}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.note{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:14px 16px}
-.note h3{font:700 18px Fredoka,sans-serif;margin:0 0 4px;color:var(--sky2)}
-.note p{margin:0;color:var(--dim);font-size:15px}
-h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:var(--sky2)}
-.stripes{height:10px;background:repeating-linear-gradient(90deg,#e2231a 0 36px,#fff 36px 72px)}
 .tgt.big{width:14%}
-.ages{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}.btn.age{font-size:20px;padding:14px 26px;display:flex;flex-direction:column;align-items:center;line-height:1.1}.btn.age small{font:600 12px Inter,sans-serif;opacity:.85;margin-top:2px}
+.ages{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}.btn.age{font-size:22px;border-radius:18px;padding:14px 26px;display:flex;flex-direction:column;align-items:center;line-height:1.1}.btn.age small{text-transform:none;letter-spacing:0;font:600 12px Inter,sans-serif;opacity:.85;margin-top:2px}
 .g2{position:absolute;inset:0;display:none;z-index:3}
 .g2 .gsvg{position:absolute;inset:0;width:100%;height:100%}
 .room.two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.45fr)}
@@ -81,21 +130,33 @@ h2.sec{font:700 clamp(22px,3vw,30px) Fredoka,sans-serif;margin:0 0 12px;color:va
 .two .fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px;bottom:3%}
 .two .card{inset:3%;padding:12px;gap:4px}.two .card p{font-size:13px}.two .card h3{font-size:clamp(18px,2vw,26px)}
 .duel{position:absolute;left:4%;right:4%;bottom:12%;z-index:5;color:#fff;text-align:center}
-.duel .sc{display:flex;justify-content:center;align-items:center;gap:10px;font:700 clamp(22px,3vw,40px)/1 Fredoka,sans-serif}
+.duel .sc{display:flex;justify-content:center;align-items:center;gap:10px;font:800 clamp(22px,3vw,40px)/1 var(--disp)}
 .duel .p{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:10px;border:2px solid transparent}
-.duel .p b{font:700 clamp(26px,3.4vw,46px)/1 Fredoka,sans-serif}
-.duel .p.on{border-color:var(--red);background:rgba(226,35,26,.25)}
-.duel .turn{margin-top:8px;font:700 clamp(13px,1.3vw,18px) Fredoka,sans-serif;color:#fff}
+.duel .p b{font:800 clamp(26px,3.4vw,46px)/1 var(--disp)}
+.duel .p.on{border-color:var(--red);background:rgba(215,25,32,.25)}
+.duel .turn{margin-top:8px;font:800 clamp(13px,1.3vw,18px) var(--disp);color:#fff}
 .banner.miss{color:#ddd;text-shadow:0 5px 0 #111}
 .ring{width:44px;height:44px;flex:none;align-self:center}
 .timer{width:min(320px,80%);height:10px;border-radius:999px;background:#eee;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;width:100%;background:var(--red)}
 @media(max-width:700px){.room.two{grid-template-columns:minmax(0,1fr)}.two .side{min-height:0;aspect-ratio:1566/1080}.two #front{min-height:340px}.two .side .lab{display:block}.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:15%;border-width:2px;font-size:9px;padding:1px}.card{inset:4%}.q h2{font-size:18px}}
+/* notes under the game: same cards as the home page */
+.notesband{background:var(--paper);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.notesband h2{font:800 clamp(34px,4.4vw,52px)/1 var(--disp);text-transform:uppercase;margin:0 0 .35em}
+.notesband .lede{font-size:18px;color:var(--dim);max-width:62ch;margin:0 0 clamp(24px,3vw,40px)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.note{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 22px}
+.note .min{display:inline-block;font:800 15px var(--disp);letter-spacing:.1em;background:var(--night);color:#fff;border-radius:6px;padding:3px 9px;margin-bottom:12px}
+.note:nth-child(3) .min{background:var(--pitch)}.note:nth-child(5) .min{background:var(--red)}
+.note h3{font:800 24px/1 var(--disp);text-transform:uppercase;margin:0 0 .35em}
+.note p{margin:0;color:var(--dim);font-size:15px}
+@media(max-width:860px){.playhead .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav ul li:not(:last-child){display:none}.modes{grid-template-columns:minmax(0,1fr)}.hud .btn{margin-left:0}}
 /* WALL MODE (?wall=front or ?wall=room): what runs on the real projectors. No page chrome, fills the screen,
    sizes text from the wall's height (1080 px per wall), hides the cursor, blocks zoom/selection/long-press menus */
 body.kiosk{background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 .kiosk *{cursor:none!important;-webkit-tap-highlight-color:transparent}
-.kiosk header,.kiosk .stripes,.kiosk section,.kiosk main>.wrap>p,.kiosk .lab{display:none!important}
-.kiosk main.band{padding:0}.kiosk .wrap{max-width:none}
+.kiosk header,.kiosk .stripes,.kiosk section,.kiosk footer,.kiosk .skip,.kiosk .hud,.kiosk main>.wrap>p,.kiosk .lab{display:none!important}
+.kiosk main.band{padding:0;background:none}.kiosk .wrap{max-width:none}
 .kiosk .room,.kiosk .room.two{height:100vh;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
 .kiosk .wall,.kiosk .two .side,.kiosk .two #front{aspect-ratio:auto;border-radius:0;container-type:size;min-height:0}
 .wall-front .room{grid-template-columns:minmax(0,1fr)!important}.wall-front #leftW,.wall-front #rightW{display:none}
@@ -106,20 +167,43 @@ body.kiosk{background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-
 .kiosk .ring{width:6cqh;height:6cqh}
 .kiosk .card,.kiosk .two .card{gap:1.2cqh;padding:4cqh}
 .kiosk .card .k{font-size:2.2cqh}.kiosk .card h3,.kiosk .two .card h3{font-size:5.6cqh}.kiosk .card p,.kiosk .two .card p{font-size:2.8cqh}
-.kiosk .btn,.kiosk .btn.age{font-size:3.4cqh;padding:2cqh 4cqh}.kiosk .btn.age small{font-size:2cqh}.kiosk .ages{gap:3cqh}
+.kiosk .btn,.kiosk .btn.age{font-size:3.4cqh;padding:2cqh 4cqh}.kiosk .btn.age small{text-transform:none;letter-spacing:0;font-size:2cqh}.kiosk .ages{gap:3cqh}
 .kiosk .sb{font-size:6cqh}.kiosk .sbl{font-size:2.4cqh}.kiosk .dots i{width:2cqh}
 .kiosk .duel .sc{font-size:5cqh}.kiosk .duel .p{font-size:2cqh}.kiosk .duel .p b{font-size:7cqh}.kiosk .duel .turn{font-size:3cqh}
 @media(prefers-reduced-motion:reduce){.ball,.keeper{transition:none}.cheer .crowd{animation:none}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap top">
-<a class="brand" href="../" aria-label="Kick It Healthy home page"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 9l7 5-3 8h-8l-3-8z" fill="#0d1b2a"/><path d="M20 31c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9z" fill="#e2231a" transform="translate(0 2) scale(1 .9)"/></svg>Kick It Healthy</a>
-<div class="hud"><span>Goals <b id="hGoals">0</b></span><span id="ageTag">Pick a squad</span><span>Question <b id="hQ">1</b>/<span id="hQn">9</span></span><button class="btn" id="restart" type="button">Restart</button></div>
-</div></header>
-<div class="stripes" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to the game</a>
 
-<main class="band"><div class="wrap">
+<header class="nav"><div class="wrap">
+<a class="logo" href="../" aria-label="Kick It Healthy home page">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 10.5l7.2 5.2-2.7 8.5h-9l-2.7-8.5z" fill="#0e0e10"/><path d="M20 2a18 18 0 0 1 17.4 13.5l-6.6-.2L20 10.5z M2.6 15.5A18 18 0 0 1 20 2v8.5L9.2 15.3z M11.5 36A18 18 0 0 1 2.3 22.5l5.7-3.3 6.4 7.6z M37.7 22.5A18 18 0 0 1 28.5 36l-2.9-9.2 6.4-7.6z" fill="#d71920"/></svg>
+Kick It Healthy</a>
+<nav aria-label="Main"><ul>
+<li><a href="../#idea">The idea</a></li>
+<li><a href="../#how">How it plays</a></li>
+<li><a href="../#careers">Careers</a></li>
+<li><a href="../#team">Team</a></li>
+<li><a class="btn" href="../game3d/">Play in 3D</a></li>
+</ul></nav>
+</div></header>
+
+<section class="band playhead" aria-labelledby="play-title"><div class="wrap">
+<div>
+<p class="kicker">Play the prototype</p>
+<h1 id="play-title">Take your <span class="hl">penalty</span></h1>
+<p>Pick a squad, read the question and hit the right answer. This version shows the whole Immersive Space at once: crowd on the left wall, goal on the front, scoreboard on the right.</p>
+</div>
+<nav class="modes" aria-label="Choose a version">
+<a class="mode on" href="./" aria-current="page"><span class="tag">2D</span><b>Room preview</b><span>All three walls, 1 or 2 players, full 9-penalty game</span></a>
+<a class="mode" href="../game3d/"><span class="tag">New · 3D</span><b>3D stadium</b><span>Floodlit 3D goal and keeper. Early version, one round</span></a>
+</nav>
+</div></section>
+
+<main class="band" id="main"><div class="wrap">
+<div class="stripes" aria-hidden="true"></div>
+<div class="hud" aria-label="Score"><span>Goals <b id="hGoals">0</b></span><span id="ageTag">Pick a squad</span><span>Question <b id="hQ">1</b>/<span id="hQn">9</span></span><button class="btn ghost" id="restart" type="button">Restart</button></div>
 <div class="room" id="room">
 <div class="wall side" id="leftW" aria-hidden="true">
 <svg class="bgsvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" id="standsL"></svg>
@@ -130,7 +214,7 @@ body.kiosk{background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-
 <svg class="bgsvg" viewBox="0 0 1566 1080" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#3a0b10"/></linearGradient>
 <pattern id="net" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0L34 34M34 0L0 34" stroke="rgba(255,255,255,.35)" stroke-width="2"/></pattern>
-<pattern id="stripe" width="160" height="10" patternUnits="userSpaceOnUse"><rect width="80" height="10" fill="#1e9b4f"/><rect x="80" width="80" height="10" fill="#22a957"/></pattern></defs>
+<pattern id="stripe" width="160" height="10" patternUnits="userSpaceOnUse"><rect width="80" height="10" fill="#178a45"/><rect x="80" width="80" height="10" fill="#1a9a4d"/></pattern></defs>
 <rect width="1566" height="1080" fill="url(#sky)"/><radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,255,240,.55)"/><stop offset="1" stop-color="rgba(255,255,240,0)"/></radialGradient><circle cx="90" cy="60" r="260" fill="url(#fl)"/><circle cx="1476" cy="60" r="260" fill="url(#fl)"/><g fill="#fffbe6"><rect x="40" y="30" width="100" height="40" rx="6"/><rect x="1426" y="30" width="100" height="40" rx="6"/></g>
 <rect y="760" width="1566" height="320" fill="url(#stripe)"/>
 <rect x="223" y="300" width="1120" height="470" fill="rgba(0,0,0,.25)"/>
@@ -142,10 +226,10 @@ body.kiosk{background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-
 <div class="duel" id="duel" hidden></div>
 <div class="q"><div class="rnd" id="rnd">Round 1 · Fuel up</div><h2 id="qText">Question</h2></div>
 <div id="tgts"></div>
-<svg class="keeper" id="keeper" viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="22" r="18" fill="#f2c79b"/><rect x="34" y="40" width="52" height="58" rx="12" fill="#ffd400"/><rect x="6" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(-35 23 51)"/><rect x="80" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(35 97 51)"/><circle cx="10" cy="30" r="10" fill="#fff"/><circle cx="110" cy="30" r="10" fill="#fff"/><rect x="38" y="96" width="18" height="48" rx="8" fill="#0d1b2a"/><rect x="64" y="96" width="18" height="48" rx="8" fill="#0d1b2a"/></svg>
-<svg class="ball" id="ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#0d1b2a" stroke-width="2"/><path d="M20 10l7 5-3 8h-8l-3-8z" fill="#0d1b2a"/><path d="M4 18l6-2M36 18l-6-2M14 33l2-6M26 33l-2-6" stroke="#0d1b2a" stroke-width="2"/></svg>
+<svg class="keeper" id="keeper" viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="22" r="18" fill="#f2c79b"/><rect x="34" y="40" width="52" height="58" rx="12" fill="#ffd400"/><rect x="6" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(-35 23 51)"/><rect x="80" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(35 97 51)"/><circle cx="10" cy="30" r="10" fill="#fff"/><circle cx="110" cy="30" r="10" fill="#fff"/><rect x="38" y="96" width="18" height="48" rx="8" fill="#141416"/><rect x="64" y="96" width="18" height="48" rx="8" fill="#141416"/></svg>
+<svg class="ball" id="ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#141416" stroke-width="2"/><path d="M20 10l7 5-3 8h-8l-3-8z" fill="#141416"/><path d="M4 18l6-2M36 18l-6-2M14 33l2-6M26 33l-2-6" stroke="#141416" stroke-width="2"/></svg>
 <div class="banner" id="banner" aria-hidden="true">GOAL!</div>
-<div class="fb" id="fb" hidden role="status"><span id="fbText"></span><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next penalty loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="ringFg" cx="22" cy="22" r="18" fill="none" stroke="#e2231a" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg></div>
+<div class="fb" id="fb" hidden role="status"><span id="fbText"></span><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next penalty loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="ringFg" cx="22" cy="22" r="18" fill="none" stroke="#d71920" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg></div>
 <div class="card" id="card" hidden></div>
 <span class="lab">Front wall: goal (touch or ball)</span>
 </div>
@@ -155,19 +239,27 @@ body.kiosk{background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-
 <div class="sidec"><div class="sbl">Scoreboard</div><div class="sb" id="sbScore">0 – 0</div><div class="sbl">Goals – Saves</div><div class="dots" id="dots"></div></div>
 <div class="g2" id="g2R"></div><span class="lab" id="labR">Right wall: scoreboard</span></div>
 </div>
-<p style="color:var(--dim);font-size:14px;margin:10px 0 0">Sunderland red and white, with no club crest or player images: those would need the Foundation's approval. Prototype: click an answer in the goal to take your penalty. In the real room, kids kick or throw a ball at the wall, or touch the answer. Quiz facts are draft and need checking by the content lead.</p>
+<p class="playnote">Sunderland red and white, with no club crest or player images: those would need the Foundation's approval. Prototype: click an answer in the goal to take your penalty. In the real room, kids kick or throw a ball at the wall, or touch the answer. Quiz facts are draft and need checking by the content lead.</p>
 </div></main>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2 class="sec">How this becomes the real room</h2>
-<div class="notes">
-<div class="note"><h3>Each question is 3 scenes</h3><p>A question scene with 3 big answer hotspots (up to 12) or 6 (12 to 16), a "goal" scene and a "save" scene. 9 questions plus intro, 3 job cards and the final score come to about 33 scenes, all from one template.</p></div>
-<div class="note"><h3>Animations become videos</h3><p>The shot, keeper dive and cheering crowd are recorded from this prototype as short mp4 clips: one goal clip and one save clip per target (18 clips across both age groups), reused for every question.</p></div>
-<div class="note"><h3>Ball or touch</h3><p>Up to 12s get 3 big targets and simpler questions; 12 to 16s get 6 targets (four corners, two up the middle) and harder questions. Either way and the keeper stays in the middle so nothing is hidden. Targets are smaller, so test that the cameras can tell them apart. Ask Ben whether the touch cameras register a thrown ball; if not, kids slap the answer instead.</p></div>
-<div class="note"><h3>2-player mode</h3><p>Player 1 shoots at the left wall and Player 2 at the right, taking turns. Each goal has a keeper who saves wrong answers, just like single player. The front wall shows the question and score, and a 10th penalty means 5 each.</p></div>
-<div class="note"><h3>Careers in every round</h3><p>Each round is set by a real job (nutritionist, physiotherapist, sports psychologist) with a job card at the end of the round. That keeps us on the client's careers brief.</p></div>
-</div>
+<section class="band notesband" aria-labelledby="notes-title"><div class="wrap">
+<p class="kicker">From prototype to the real room</p>
+<h2 id="notes-title">How this becomes the real room</h2>
+<p class="lede">This page is a preview. On the day it runs across the projected walls of the Immersive Space, built from scenes and touch hotspots.</p>
+<ol class="notes">
+<li class="note"><span class="min">Scenes</span><h3>Each question is 3 scenes</h3><p>A question scene with 3 big answer hotspots (up to 12) or 6 (12 to 16), a "goal" scene and a "save" scene. 9 questions plus intro, 3 job cards and the final score come to about 33 scenes, all from one template.</p></li>
+<li class="note"><span class="min">Video</span><h3>Animations become videos</h3><p>The shot, keeper dive and cheering crowd are recorded from this prototype as short mp4 clips: one goal clip and one save clip per target (18 clips across both age groups), reused for every question.</p></li>
+<li class="note"><span class="min">Input</span><h3>Ball or touch</h3><p>Up to 12s get 3 big targets and simpler questions; 12 to 16s get 6 targets (four corners, two up the middle) and harder questions. Either way and the keeper stays in the middle so nothing is hidden. Targets are smaller, so test that the cameras can tell them apart. Ask Ben whether the touch cameras register a thrown ball; if not, kids slap the answer instead.</p></li>
+<li class="note"><span class="min">Head to head</span><h3>2-player mode</h3><p>Player 1 shoots at the left wall and Player 2 at the right, taking turns. Each goal has a keeper who saves wrong answers, just like single player. The front wall shows the question and score, and a 10th penalty means 5 each.</p></li>
+<li class="note"><span class="min">Careers</span><h3>Careers in every round</h3><p>Each round is set by a real job (nutritionist, physiotherapist, sports psychologist) with a job card at the end of the round. That keeps us on the client's careers brief.</p></li>
+</ol>
 </div></section>
+
+<footer><div class="wrap">
+<a class="logo" href="../" aria-label="Kick It Healthy home page"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 10.5l7.2 5.2-2.7 8.5h-9l-2.7-8.5z" fill="#0e0e10"/><path d="M20 2a18 18 0 0 1 17.4 13.5l-6.6-.2L20 10.5z M2.6 15.5A18 18 0 0 1 20 2v8.5L9.2 15.3z M11.5 36A18 18 0 0 1 2.3 22.5l5.7-3.3 6.4 7.6z M37.7 22.5A18 18 0 0 1 28.5 36l-2.9-9.2 6.4-7.6z" fill="#d71920"/></svg>Kick It Healthy</a>
+<span>Team Blue · University of Sunderland · DTS203 · A student project for the Foundation of Light</span>
+<a href="../">Back to home ↑</a>
+</div></footer>
 
 <script>
 {
@@ -204,7 +296,7 @@ let POS=POSS.young;
 const $=id=>document.getElementById(id);
 const S={i:0,goals:0,saves:0,res:[],busy:true,age:null};
 
-function stands(el){let s='<defs><pattern id="sh" width="6" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#e2231a"/><rect x="3" width="3" height="16" fill="#fff"/></pattern></defs><rect width="400" height="300" fill="#141414"/>';const kits=['url(#sh)','url(#sh)','url(#sh)','#e2231a','#111111','#ffffff'];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;for(let row=0;row<7;row++){for(let k=0;k<14;k++){const x=k*29+(row%2)*14+6,y=40+row*36;s+=`<g class="crowd" style="animation-delay:${(rnd()*.3).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="7" fill="#f2c79b"/><rect x="${x-9}" y="${y+7}" width="18" height="16" rx="5" fill="${kits[Math.floor(rnd()*kits.length)]}" stroke="#111" stroke-width=".5"/></g>`}}s+='<rect y="270" width="400" height="15" fill="#fff"/><text x="200" y="281.5" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#e2231a" text-anchor="middle">KICK IT HEALTHY · KICK IT HEALTHY · KICK IT HEALTHY</text><rect y="285" width="400" height="15" fill="#1e9b4f"/>';el.innerHTML=s}
+function stands(el){let s='<defs><pattern id="sh" width="6" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#d71920"/><rect x="3" width="3" height="16" fill="#fff"/></pattern></defs><rect width="400" height="300" fill="#141414"/>';const kits=['url(#sh)','url(#sh)','url(#sh)','#d71920','#111111','#ffffff'];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;for(let row=0;row<7;row++){for(let k=0;k<14;k++){const x=k*29+(row%2)*14+6,y=40+row*36;s+=`<g class="crowd" style="animation-delay:${(rnd()*.3).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="7" fill="#f2c79b"/><rect x="${x-9}" y="${y+7}" width="18" height="16" rx="5" fill="${kits[Math.floor(rnd()*kits.length)]}" stroke="#111" stroke-width=".5"/></g>`}}s+='<rect y="270" width="400" height="15" fill="#fff"/><text x="200" y="281.5" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="11" fill="#d71920" text-anchor="middle">KICK IT HEALTHY · KICK IT HEALTHY · KICK IT HEALTHY</text><rect y="285" width="400" height="15" fill="#178a45"/>';el.innerHTML=s}
 stands($('standsL'));stands($('standsR'));
 
 const N=()=>Q.length;
@@ -227,14 +319,14 @@ S.res[S.i]=ok?1:0;if(two){if(ok)S.sc[S.i%2]++}else{ok?S.goals++:S.saves++}hud();
 if(ok&&!two){[$('leftW'),$('rightW')].forEach(w=>{w.classList.remove('cheer');void w.offsetWidth;w.classList.add('cheer')})}
 const who=two?`Player ${S.i%2+1}: `:'';$('fbText').textContent=who+(ok?'Get in! ':'Saved! ')+q.why;$('fb').hidden=false;ring()},600)}
 function ring(){const f=$('ringFg');f.style.transition='none';f.style.strokeDashoffset='0';void f.getBoundingClientRect();f.style.transition='stroke-dashoffset 7s linear';f.style.strokeDashoffset='113.1';clearTimeout(S.tm);S.tm=setTimeout(next,7000)}
-function jobCard(r){const c=$('card'),x=R[r],T=7;c.innerHTML=`<div class="k">End of round ${r+1} · the real job behind it</div><h3>${x.host}</h3><p>${x.job}</p><p><b>${x.route}</b></p><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next round loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="cardRing" cx="22" cy="22" r="18" fill="none" stroke="#e2231a" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg>`;c.hidden=false;const cr=$('cardRing');void cr.getBoundingClientRect();cr.style.transition=`stroke-dashoffset ${T}s linear`;cr.style.strokeDashoffset='113.1';clearTimeout(S.tm);S.tm=setTimeout(()=>{c.hidden=true;show()},T*1000)}
+function jobCard(r){const c=$('card'),x=R[r],T=7;c.innerHTML=`<div class="k">End of round ${r+1} · the real job behind it</div><h3>${x.host}</h3><p>${x.job}</p><p><b>${x.route}</b></p><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next round loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="cardRing" cx="22" cy="22" r="18" fill="none" stroke="#d71920" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg>`;c.hidden=false;const cr=$('cardRing');void cr.getBoundingClientRect();cr.style.transition=`stroke-dashoffset ${T}s linear`;cr.style.strokeDashoffset='113.1';clearTimeout(S.tm);S.tm=setTimeout(()=>{c.hidden=true;show()},T*1000)}
 function finale(){const c=$('card');let head,msg;if(S.players===2){const[a,b]=S.sc;head=a===b?`It's a draw, ${a} – ${b}!`:`Player ${a>b?1:2} wins ${Math.max(a,b)} – ${Math.min(a,b)}!`;msg='Great game, both of you.'}else{head=`${S.goals} goals out of ${N()}`;msg=S.goals>=7?'Player of the match!':S.goals>=4?'Solid performance!':'Keep training, you’ll get there!'}
-c.innerHTML=`<div class="k">Full time</div><h3>${head}</h3><p>${msg}</p><p>You just met three real jobs in sport: sports nutritionist, physiotherapist and sports psychologist. Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus();$('again').onclick=restart}
+c.innerHTML=`<div class="k">Full time</div><h3>${head}</h3><p>${msg}</p><p>You just met three real jobs in sport: sports nutritionist, physiotherapist and sports psychologist. Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus({preventScroll:true});$('again').onclick=restart}
 function next(){$('fb').hidden=true;const done=S.i;S.i++;if(S.i>=N()){finale();return}if(S.i%3===0){resetShot();jobCard(Q[done].r);return}show()}
 function setMode(n){['tgts','keeper','ball','banner'].forEach(id=>$('front').insertBefore($(id),$('fb')));S.players=n;$('room').classList.toggle('two',n===2);$('duel').hidden=n!==2;const cl=pre=>goalSVG.replace('class="bgsvg"','class="gsvg"').replace(/id="/g,'id="'+pre).replace(/url\(#/g,'url(#'+pre);$('g2L').innerHTML=n===2?cl('gl'):'';$('g2R').innerHTML=n===2?cl('gr'):'';$('labL').textContent=n===2?'Left wall: Player 1 goal':'Left wall: stands';$('labR').textContent=n===2?'Right wall: Player 2 goal':'Right wall: scoreboard';$('front').querySelector('.lab').textContent=n===2?'Front wall: question and score':'Front wall: goal (touch or ball)'}
 function restart(){clearTimeout(S.tm);S.fresh=true;S.i=0;S.goals=0;S.saves=0;S.sc=[0,0];S.res=[];S.busy=true;setMode(1);resetShot();place();$('tgts').innerHTML='';$('qText').textContent='Pick your squad';$('rnd').textContent='Kick It Healthy';$('ageTag').textContent='Pick a squad';hud();picker()}
-function picker(){const c=$('card');if(WALL==='front'){S.players=1;agePick();return}c.innerHTML=`<div class="k">Welcome to matchday</div><h3>How many players?</h3><div class="ages"><button class="btn age" type="button" data-n="1">1 player<small>Beat the keeper</small></button><button class="btn age" type="button" data-n="2">2 players<small>Take turns, a goal each</small></button></div>`;c.hidden=false;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.players=+b.dataset.n;agePick()})}
-function agePick(){const c=$('card');c.hidden=false;c.innerHTML=`<div class="k">${S.players===2?'2 players':'1 player'}</div><h3>Pick your squad</h3><p>Choose your age group to start the shoot-out.</p><div class="ages"><button class="btn age" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn age" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`;c.querySelector('.age').focus();c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;Q=S.players===2?QS[S.age].concat(EXTRA[S.age]):QS[S.age];POS=POSS[S.age];setMode(S.players);S.fresh=false;$('ageTag').textContent=(S.players===2?'2 players · ':'')+(S.age==='young'?'Up to 12':'12 to 16');c.hidden=true;show()})}
+function picker(){const c=$('card');if(WALL==='front'){S.players=1;agePick();return}c.innerHTML=`<div class="k">Welcome to matchday</div><h3>How many players?</h3><div class="ages"><button class="btn age" type="button" data-n="1">1 player<small>Beat the keeper</small></button><button class="btn age" type="button" data-n="2">2 players<small>Take turns, a goal each</small></button></div>`;c.hidden=false;c.querySelector('.age').focus({preventScroll:true});c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.players=+b.dataset.n;agePick()})}
+function agePick(){const c=$('card');c.hidden=false;c.innerHTML=`<div class="k">${S.players===2?'2 players':'1 player'}</div><h3>Pick your squad</h3><p>Choose your age group to start the shoot-out.</p><div class="ages"><button class="btn age" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn age" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`;c.querySelector('.age').focus({preventScroll:true});c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;Q=S.players===2?QS[S.age].concat(EXTRA[S.age]):QS[S.age];POS=POSS[S.age];setMode(S.players);S.fresh=false;$('ageTag').textContent=(S.players===2?'2 players · ':'')+(S.age==='young'?'Up to 12':'12 to 16');c.hidden=true;show()})}
 // WALL MODE. ?wall=front shows only the goal wall full screen (one 1566x1080 surface, single player).
 // ?wall=room shows left, front and right walls side by side full screen (one output spanning 3 walls, 4698x1080).
 // No parameter keeps the normal preview page.
