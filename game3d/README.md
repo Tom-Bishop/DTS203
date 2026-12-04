@@ -1,6 +1,16 @@
 # Kick It Healthy 3D (Babylon.js)
 
-A first playable 3D version of the penalty quiz. The 2D prototype in `../game/` is untouched.
+A playable 3D version of the penalty quiz. The 2D prototype in `../game/` is untouched (it still has the older health questions).
+
+Since the client meeting on 4 Dec 2026 the 3D game follows Team Blue's pitch to Ben: **meet the team behind the team**.
+Every question is about a real job at the club (groundsperson, physio, performance nutritionist, kit manager), and every
+question is a 50/50: one answer on the left of the goal, one on the right. Players kick a foam ball at the side they think is right.
+
+- **Age bands** on the start screen: Primary (under 11), Secondary (11 to 16), 16+ (college and grown-ups). Each band has its own 12 questions.
+- **Two modes**: Squad (everyone together) or Home v Away (two teams take a penalty each, like a shootout; the scoreboard shows the team score).
+- **Foam ball friendly**: two big boards, and a hit anywhere on the left or right half of the front wall counts as that answer (`halfWallAnswers` in SETTINGS).
+- **Facilitator launch**: `?age=primary|secondary|adult&mode=squad|vs` skips the start screen, so the iPad can launch straight into a game.
+- **Staff quotes**: each job in `questions.js` has empty `quote` / `quoteBy` placeholders for when Ben sends staff contacts. The job card shows the quote once it's filled in.
 
 Play it locally: from the repo root run `python3 -m http.server 8000`, then open
 http://localhost:8000/game3d/ (opening the file directly with `file://` won't work, browsers block it).
@@ -12,15 +22,17 @@ http://localhost:8000/game3d/ (opening the file directly with `file://` won't wo
 | `game3d/?wall=room` | Three walls side by side (4698x1080). Three cameras make a panorama, words sit on the front wall |
 | `?low=1` | No shadows, no glow, fewer fans. Try this if the venue PC is slow |
 | `?debug=1` | Shows frames per second bottom-right |
+| `?age=secondary&mode=vs` | Skip the start screen (any age band, `squad` or `vs`). Works with `wall=` too |
 
-Keys 1 to 6 shoot at that answer, which is handy for testing on a laptop.
+Keys 1 / 2 or the left / right arrows shoot left or right, which is handy for testing on a laptop.
 
 ## How it works, in plain English
 
 There are three files you'll touch:
 
-- **`questions.js`** is the content: every question, the answers, which one is right, the "why" message,
-  the job behind each round, and where the answer boards sit in the goal (in metres). Change words here, nothing else breaks.
+- **`questions.js`** is the content: every question for each age band, the two answers (right answer first, the game swaps
+  sides at random), the "why" message, the job behind each round with its placeholder quote, and where the two boards sit
+  in the goal (in metres). Change words here, nothing else breaks.
 - **`index.html`** is the page. The 3D scene is drawn into one `<canvas>`. Everything with words on it
   (the question, score, cards, "GOAL!") is normal HTML and CSS on top of the canvas, so you style it like any web page.
 - **`game.js`** is the game. It is split into numbered sections:
@@ -45,9 +57,10 @@ going from 0 to 1. For example, the ball flies by blending its start and end pos
 
 ## Easy tweaks to try
 
-- **Play all three rounds**: in `game.js` set `roundsToPlay: 3`.
+- **Shorter game**: in `game.js` set `roundsToPlay` to 1, 2 or 3 (it plays that many jobs).
+- **Team names and colours**: `teams` in SETTINGS.
 - **Keeper kit colour**: `keeperKit: "#2fd67b"`. Any hex colour.
-- **Move answer boards**: change the `x`/`y` numbers in `KIH_TARGETS` in `questions.js`. The posts are at x = ±3.66, the bar at y = 2.44.
+- **Move or resize the answer boards**: change `KIH_TARGETS` in `questions.js`. The posts are at x = ±3.66, the bar at y = 2.44.
 - **Camera**: `camera: { y, z, fov }`. Lower `z` (e.g. -15) stands further back; bigger `fov` sees more.
 - **Ad board messages**: the `msgs` list in `buildBoards()`.
 - **Crowd colours**: the `kits` list in `buildStands()`.

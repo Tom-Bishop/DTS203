@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play · Kick It Healthy</title>
-<meta name="description" content="Play the Kick It Healthy prototype: a football penalty quiz about healthy habits and real jobs in sport.">
+<meta name="description" content="Play the Kick It Healthy prototype: a football penalty shootout about the real jobs behind a football club.">
 <meta name="theme-color" content="#0e0e10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,36 +87,51 @@ main.band{background:linear-gradient(180deg,#16090b 0%,var(--night) 100%);color:
 .side{aspect-ratio:auto}
 .wall svg.bgsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lab{position:absolute;left:8px;bottom:8px;font:600 11px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:4px;z-index:9}
-.q{position:absolute;left:4%;right:4%;top:4%;z-index:5;text-align:center;color:#fff}
-.q .rnd{font:600 clamp(11px,1.1vw,15px) Inter,sans-serif;color:var(--lime)}
+.q{position:absolute;left:4%;right:4%;top:3%;z-index:5;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(10,10,12,.86),rgba(10,10,12,.7));border-radius:12px;padding:1.2% 2%;border-bottom:4px solid var(--qc,var(--red));box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.q .rnd{font:600 clamp(11px,1.1vw,15px) Inter,sans-serif;color:#ffd7d8;text-transform:uppercase;letter-spacing:.06em}
 .q h2{font:800 clamp(17px,2.3vw,34px)/1.1 var(--disp);margin:4px 0 0}
-.tgt{position:absolute;z-index:6;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;background:rgba(14,14,16,.6);color:#fff;font:800 clamp(11px,1.2vw,18px)/1.05 var(--disp);padding:4px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
-.tgt:hover,.tgt:focus-visible{background:rgba(215,25,32,.55);outline:3px solid #fff;outline-offset:2px}
+/* Answer boards: two big panels, one in each half of the goal, drawn as chunky 3D signs */
+.tgt{position:absolute;z-index:6;width:27%;height:22%;transform:translate(-50%,-50%) perspective(600px) rotateX(10deg);border-radius:14px;border:0;cursor:pointer;
+  background:linear-gradient(180deg,#ffffff 0%,#f1eeee 55%,#dcd6d6 100%);color:var(--ink);font:800 clamp(12px,1.7vw,26px)/1.05 var(--disp);text-transform:uppercase;padding:2% 3%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.2em;
+  box-shadow:0 .35em 0 #9e1015,0 .35em 0 2px #6d0a0e,0 1.2em 1.4em rgba(0,0,0,.55),inset 0 0 0 4px var(--red);transition:transform .15s,background .15s}
+.tgt .lr{font:700 .55em/1 Inter,sans-serif;letter-spacing:.14em;color:var(--red);aspect-ratio:auto}
+.tgt:hover,.tgt:focus-visible{transform:translate(-50%,-53%) perspective(600px) rotateX(10deg);outline:3px solid #ffd400;outline-offset:3px}
 .tgt[disabled]{cursor:default}
-.tgt.right{background:rgba(47,191,107,.85);color:#fff;border-color:#2fbf6b}
-.tgt.wrong{background:rgba(70,70,70,.85);border-color:#999}
-.ball{position:absolute;z-index:8;pointer-events:none;width:7%;aspect-ratio:1;left:50%;top:90%;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.2,.7,.3,1),top .55s cubic-bezier(.2,.7,.3,1),width .55s}
-.keeper{position:absolute;z-index:7;pointer-events:none;width:12%;left:50%;top:59%;transform:translate(-50%,-50%);transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out}
-.banner{position:absolute;z-index:9;left:50%;top:46%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:italic 800 clamp(34px,7vw,104px)/1 var(--disp);text-transform:uppercase;color:#fff;text-shadow:0 5px 0 var(--red);pointer-events:none;transition:transform .3s,opacity .3s}
+.tgt.right{background:linear-gradient(180deg,#45d884,#1e9b4f);color:#fff;box-shadow:0 .35em 0 #0f5f2f,0 1.2em 1.4em rgba(0,0,0,.55)}.tgt.right .side{color:#e8ffef}
+.tgt.wrong{background:linear-gradient(180deg,#8a8a8a,#4d4d4d);color:#eee;box-shadow:0 .35em 0 #2b2b2b,0 1.2em 1.4em rgba(0,0,0,.55)}.tgt.wrong .side{color:#ddd}
+.shadow{position:absolute;z-index:6;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));transform:translate(-50%,-50%)}
+.bshadow{width:6%;height:1.6%;left:50%;top:87.5%;transition:left .55s cubic-bezier(.2,.7,.3,1),top .55s cubic-bezier(.2,.7,.3,1),width .55s}
+.kshadow{width:15%;height:2.4%;left:50%;top:65%;transition:left .45s ease-out,width .45s}
+.ball{position:absolute;z-index:8;pointer-events:none;width:5.2%;aspect-ratio:1;left:50%;top:84.5%;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.2,.7,.3,1),top .55s cubic-bezier(.2,.7,.3,1),width .55s}
+.ball.fly svg{animation:spin .55s linear}
+@keyframes spin{to{transform:rotate(540deg)}}
+.ball svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.keeper{position:absolute;z-index:7;pointer-events:none;width:12.5%;left:50%;top:53%;transform:translate(-50%,-50%);transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.keeper.idle{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{margin-left:-1.2%}50%{margin-left:1.2%}}
+.banner{position:absolute;z-index:9;left:50%;top:46%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:italic 800 clamp(34px,7vw,104px)/1 var(--disp);text-transform:uppercase;color:#fff;text-shadow:0 5px 0 var(--red),0 12px 24px rgba(0,0,0,.6);pointer-events:none;transition:transform .3s,opacity .3s}
 .banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.banner.save{color:#ddd;text-shadow:0 5px 0 #111}
-.fb{position:absolute;z-index:10;left:5%;right:5%;bottom:4%;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:clamp(12px,1.15vw,16px)}
+.banner.save{color:#ddd;text-shadow:0 5px 0 #111,0 12px 24px rgba(0,0,0,.6)}
+.fb{position:absolute;z-index:10;left:5%;right:5%;bottom:4%;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:clamp(12px,1.15vw,16px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .fb[hidden]{display:none}
-.card{position:absolute;z-index:11;inset:8%;background:#fff;color:var(--ink);border-radius:16px;padding:clamp(12px,2.5vw,32px);display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center;align-items:center}
+.card{position:absolute;z-index:11;inset:8%;background:#fff;color:var(--ink);border-radius:16px;border-top:8px solid var(--red);padding:clamp(12px,2.5vw,32px);display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .card[hidden]{display:none}
 .card .k{font:600 15px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .card h3{font:800 clamp(22px,2.8vw,40px)/1 var(--disp);text-transform:uppercase;margin:0}
 .card p{margin:0;max-width:60ch;font-size:clamp(13px,1.2vw,17px)}
+.card blockquote{margin:4px 0;padding:8px 14px;border-left:4px solid var(--red);background:var(--paper);text-align:left;font-style:italic;max-width:60ch;font-size:clamp(13px,1.2vw,17px)}
+.card cite{display:block;margin-top:4px;font:600 .85em Inter,sans-serif;font-style:normal;color:var(--dim)}
 .sidec{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:8%;z-index:4}
-.sb{background:#111;border:3px solid var(--red);border-radius:10px;padding:6% 10%;font:800 clamp(18px,2.6vw,40px)/1 var(--disp);color:var(--lime)}
+.sb{background:linear-gradient(180deg,#1b1b1f,#070708);border:3px solid var(--red);border-radius:10px;padding:6% 10%;font:800 clamp(18px,2.6vw,40px)/1 var(--disp);color:#fff;box-shadow:0 0 30px rgba(215,25,32,.35),inset 0 0 20px rgba(0,0,0,.8)}
 .sbl{font:600 clamp(10px,1vw,14px) Inter,sans-serif}
+#hostName{font-size:clamp(14px,1.6vw,24px)}#sbLab{margin-bottom:4px}
 .dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .dots i{width:clamp(8px,1vw,14px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.3)}
 .dots i.g{background:#2fbf6b}.dots i.s{background:#777}
 .cheer .crowd{animation:jump .35s 4 alternate}
 @keyframes jump{to{transform:translateY(-6px)}}
-.tgt.big{width:14%}
-.ages{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}.btn.age{font-size:22px;border-radius:18px;padding:14px 26px;display:flex;flex-direction:column;align-items:center;line-height:1.1}.btn.age small{text-transform:none;letter-spacing:0;font:600 12px Inter,sans-serif;opacity:.85;margin-top:2px}
+.ages{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}.btn.age{font-size:22px;border-radius:18px;padding:14px 26px;display:flex;flex-direction:column;align-items:center;line-height:1.1;box-shadow:0 5px 0 var(--red-dk)}.btn.age small{text-transform:none;letter-spacing:0;font:600 12px Inter,sans-serif;opacity:.85;margin-top:2px}
 .g2{position:absolute;inset:0;display:none;z-index:3}
 .g2 .gsvg{position:absolute;inset:0;width:100%;height:100%}
 .room.two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.45fr)}
@@ -129,16 +144,15 @@ main.band{background:linear-gradient(180deg,#16090b 0%,var(--night) 100%);color:
 .two .q h2{font-size:clamp(15px,1.6vw,24px)}
 .two .fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px;bottom:3%}
 .two .card{inset:3%;padding:12px;gap:4px}.two .card p{font-size:13px}.two .card h3{font-size:clamp(18px,2vw,26px)}
+.two .tgt{font-size:clamp(10px,1.1vw,16px)}
 .duel{position:absolute;left:4%;right:4%;bottom:12%;z-index:5;color:#fff;text-align:center}
 .duel .sc{display:flex;justify-content:center;align-items:center;gap:10px;font:800 clamp(22px,3vw,40px)/1 var(--disp)}
 .duel .p{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:10px;border:2px solid transparent}
 .duel .p b{font:800 clamp(26px,3.4vw,46px)/1 var(--disp)}
-.duel .p.on{border-color:var(--red);background:rgba(215,25,32,.25)}
+.duel .p.on{border-color:var(--tc,var(--red));background:rgba(255,255,255,.08)}
 .duel .turn{margin-top:8px;font:800 clamp(13px,1.3vw,18px) var(--disp);color:#fff}
-.banner.miss{color:#ddd;text-shadow:0 5px 0 #111}
 .ring{width:44px;height:44px;flex:none;align-self:center}
-.timer{width:min(320px,80%);height:10px;border-radius:999px;background:#eee;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;width:100%;background:var(--red)}
-@media(max-width:700px){.room.two{grid-template-columns:minmax(0,1fr)}.two .side{min-height:0;aspect-ratio:1566/1080}.two #front{min-height:340px}.two .side .lab{display:block}.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{width:15%;border-width:2px;font-size:9px;padding:1px}.card{inset:4%}.q h2{font-size:18px}}
+@media(max-width:700px){.room.two{grid-template-columns:minmax(0,1fr)}.two .side{min-height:0;aspect-ratio:1566/1080}.two #front{min-height:340px}.two .side .lab{display:block}.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front{grid-column:1/-1;order:-1}.front{aspect-ratio:auto;min-height:460px}.side{aspect-ratio:auto;min-height:120px}.side .lab{display:none}.sidec{gap:2px;padding:4%}.fb{flex-direction:column;align-items:stretch;text-align:center;font-size:13px;padding:8px}.tgt{font-size:12px;border-radius:10px}.card{inset:4%}.q h2{font-size:18px}}
 /* notes under the game: same cards as the home page */
 .notesband{background:var(--paper);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
 .notesband h2{font:800 clamp(34px,4.4vw,52px)/1 var(--disp);text-transform:uppercase;margin:0 0 .35em}
@@ -161,14 +175,14 @@ body.kiosk{background:#000;overflow:hidden;cursor:none;user-select:none;-webkit-
 .kiosk .wall,.kiosk .two .side,.kiosk .two #front{aspect-ratio:auto;border-radius:0;container-type:size;min-height:0}
 .wall-front .room{grid-template-columns:minmax(0,1fr)!important}.wall-front #leftW,.wall-front #rightW{display:none}
 .kiosk .q .rnd{font-size:2.4cqh}.kiosk .q h2,.kiosk .two .q h2{font-size:5.6cqh}
-.kiosk .tgt{font-size:2.8cqh;border-width:.5cqh}
+.kiosk .tgt{font-size:4cqh}
 .kiosk .banner{font-size:13cqh}
 .kiosk .fb,.kiosk .two .fb{font-size:2.8cqh;padding:1.6cqh 2cqh}
 .kiosk .ring{width:6cqh;height:6cqh}
 .kiosk .card,.kiosk .two .card{gap:1.2cqh;padding:4cqh}
 .kiosk .card .k{font-size:2.2cqh}.kiosk .card h3,.kiosk .two .card h3{font-size:5.6cqh}.kiosk .card p,.kiosk .two .card p{font-size:2.8cqh}
 .kiosk .btn,.kiosk .btn.age{font-size:3.4cqh;padding:2cqh 4cqh}.kiosk .btn.age small{text-transform:none;letter-spacing:0;font-size:2cqh}.kiosk .ages{gap:3cqh}
-.kiosk .sb{font-size:6cqh}.kiosk .sbl{font-size:2.4cqh}.kiosk .dots i{width:2cqh}
+.kiosk .sb{font-size:6cqh}.kiosk #hostName{font-size:4.5cqh}.kiosk .sbl{font-size:2.4cqh}.kiosk .dots i{width:2cqh}
 .kiosk .duel .sc{font-size:5cqh}.kiosk .duel .p{font-size:2cqh}.kiosk .duel .p b{font-size:7cqh}.kiosk .duel .turn{font-size:3cqh}
 @media(prefers-reduced-motion:reduce){.ball,.keeper{transition:none}.cheer .crowd{animation:none}}
 </style>
@@ -185,7 +199,7 @@ Kick It Healthy</a>
 <li><a href="../#how">How it plays</a></li>
 <li><a href="../#careers">Careers</a></li>
 <li><a href="../#team">Team</a></li>
-<li><a class="btn" href="../game3d/">Play in 3D</a></li>
+<li><a class="btn" href="?wall=room">Wall mode</a></li>
 </ul></nav>
 </div></header>
 
@@ -193,65 +207,64 @@ Kick It Healthy</a>
 <div>
 <p class="kicker">Play the prototype</p>
 <h1 id="play-title">Take your <span class="hl">penalty</span></h1>
-<p>Pick a squad, read the question and hit the right answer. This version shows the whole Immersive Space at once: crowd on the left wall, goal on the front, scoreboard on the right.</p>
+<p>Pick who's playing, read the question and kick the ball left or right. Every question is about a real job at a football club. This preview shows the Immersive Space at once: crowd on the left wall, goal on the front, scoreboard on the right.</p>
 </div>
-<nav class="modes" aria-label="Choose a version">
-<a class="mode on" href="./" aria-current="page"><span class="tag">2D</span><b>Room preview</b><span>All three walls, 1 or 2 players, full 9-penalty game</span></a>
-<a class="mode" href="../game3d/"><span class="tag">New · 3D</span><b>3D stadium</b><span>Floodlit 3D goal and keeper. Early version, one round</span></a>
+<nav class="modes" aria-label="Choose a view">
+<a class="mode on" href="./" aria-current="page"><span class="tag">Preview</span><b>Room preview</b><span>Three walls on one screen. Squad or Home v Away, 12 penalties</span></a>
+<a class="mode" href="?wall=room"><span class="tag">For the room</span><b>Wall mode</b><span>Full screen across 3 walls, no cursor, resets itself when idle</span></a>
 </nav>
 </div></section>
 
 <main class="band" id="main"><div class="wrap">
 <div class="stripes" aria-hidden="true"></div>
-<div class="hud" aria-label="Score"><span>Goals <b id="hGoals">0</b></span><span id="ageTag">Pick a squad</span><span>Question <b id="hQ">1</b>/<span id="hQn">9</span></span><button class="btn ghost" id="restart" type="button">Restart</button></div>
+<div class="hud" aria-label="Score"><span id="hScoreL">Goals <b id="hGoals">0</b></span><span id="ageTag">Pick your players</span><span>Penalty <b id="hQ">1</b>/<span id="hQn">12</span></span><button class="btn ghost" id="restart" type="button">Restart</button></div>
 <div class="room" id="room">
 <div class="wall side" id="leftW" aria-hidden="true">
 <svg class="bgsvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" id="standsL"></svg>
-<div class="sidec"><div class="sbl" id="hostL">Today's coach</div><div class="sb" style="font-size:clamp(14px,1.6vw,24px)" id="hostName">Nutritionist</div></div>
+<div class="sidec"><div class="sbl" id="hostL">Today's job</div><div class="sb" id="hostName">The team behind the team</div></div>
 <div class="g2" id="g2L"></div><span class="lab" id="labL">Left wall: stands</span></div>
 
 <div class="wall front" id="front">
-<svg class="bgsvg" viewBox="0 0 1566 1080" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#3a0b10"/></linearGradient>
-<pattern id="net" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0L34 34M34 0L0 34" stroke="rgba(255,255,255,.35)" stroke-width="2"/></pattern>
-<pattern id="stripe" width="160" height="10" patternUnits="userSpaceOnUse"><rect width="80" height="10" fill="#178a45"/><rect x="80" width="80" height="10" fill="#1a9a4d"/></pattern></defs>
-<rect width="1566" height="1080" fill="url(#sky)"/><radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,255,240,.55)"/><stop offset="1" stop-color="rgba(255,255,240,0)"/></radialGradient><circle cx="90" cy="60" r="260" fill="url(#fl)"/><circle cx="1476" cy="60" r="260" fill="url(#fl)"/><g fill="#fffbe6"><rect x="40" y="30" width="100" height="40" rx="6"/><rect x="1426" y="30" width="100" height="40" rx="6"/></g>
-<rect y="760" width="1566" height="320" fill="url(#stripe)"/>
-<rect x="223" y="300" width="1120" height="470" fill="rgba(0,0,0,.25)"/>
-<rect x="223" y="300" width="1120" height="470" fill="url(#net)"/>
-<path d="M223 772V300h1120v472" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
-<line x1="0" y1="772" x2="1566" y2="772" stroke="#fff" stroke-width="8"/>
-<ellipse cx="783" cy="985" rx="18" ry="8" fill="#fff"/>
-</svg>
+<svg class="bgsvg" id="pitchSVG" viewBox="0 0 1566 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="duel" id="duel" hidden></div>
-<div class="q"><div class="rnd" id="rnd">Round 1 · Fuel up</div><h2 id="qText">Question</h2></div>
+<div class="q"><div class="rnd" id="rnd">Kick It Healthy</div><h2 id="qText">Question</h2></div>
 <div id="tgts"></div>
-<svg class="keeper" id="keeper" viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="22" r="18" fill="#f2c79b"/><rect x="34" y="40" width="52" height="58" rx="12" fill="#ffd400"/><rect x="6" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(-35 23 51)"/><rect x="80" y="44" width="34" height="14" rx="7" fill="#ffd400" transform="rotate(35 97 51)"/><circle cx="10" cy="30" r="10" fill="#fff"/><circle cx="110" cy="30" r="10" fill="#fff"/><rect x="38" y="96" width="18" height="48" rx="8" fill="#141416"/><rect x="64" y="96" width="18" height="48" rx="8" fill="#141416"/></svg>
-<svg class="ball" id="ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#141416" stroke-width="2"/><path d="M20 10l7 5-3 8h-8l-3-8z" fill="#141416"/><path d="M4 18l6-2M36 18l-6-2M14 33l2-6M26 33l-2-6" stroke="#141416" stroke-width="2"/></svg>
+<div class="shadow kshadow" id="kshadow"></div>
+<svg class="keeper idle" id="keeper" viewBox="0 0 120 150" aria-hidden="true">
+<defs><linearGradient id="kit" x1="0" x2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset=".55" stop-color="#ffd400"/><stop offset="1" stop-color="#c9a400"/></linearGradient>
+<radialGradient id="skin" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffdcb8"/><stop offset="1" stop-color="#d9a273"/></radialGradient>
+<linearGradient id="shorts" x1="0" x2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient></defs>
+<rect x="6" y="44" width="34" height="14" rx="7" fill="url(#kit)" transform="rotate(-35 23 51)"/><rect x="80" y="44" width="34" height="14" rx="7" fill="url(#kit)" transform="rotate(35 97 51)"/>
+<circle cx="10" cy="30" r="10" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="110" cy="30" r="10" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="38" y="96" width="18" height="48" rx="8" fill="url(#shorts)"/><rect x="64" y="96" width="18" height="48" rx="8" fill="url(#shorts)"/>
+<rect x="34" y="40" width="52" height="60" rx="12" fill="url(#kit)"/><text x="60" y="80" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#141416">1</text>
+<circle cx="60" cy="22" r="18" fill="url(#skin)"/><path d="M42 18a18 18 0 0 1 36 0q-18-8-36 0z" fill="#3a2a1e"/></svg>
+<div class="shadow bshadow" id="bshadow"></div>
+<div class="ball" id="ball"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="bg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e9e9e9"/><stop offset="1" stop-color="#9a9a9a"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#bg)" stroke="#141416" stroke-width="1.5"/><path d="M20 10l7 5-3 8h-8l-3-8z" fill="#141416"/><path d="M4 18l6-2M36 18l-6-2M14 33l2-6M26 33l-2-6M20 2v8" stroke="#141416" stroke-width="2"/></svg></div>
 <div class="banner" id="banner" aria-hidden="true">GOAL!</div>
 <div class="fb" id="fb" hidden role="status"><span id="fbText"></span><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next penalty loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="ringFg" cx="22" cy="22" r="18" fill="none" stroke="#d71920" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg></div>
 <div class="card" id="card" hidden></div>
-<span class="lab">Front wall: goal (touch or ball)</span>
+<span class="lab">Front wall: goal (foam ball or touch)</span>
 </div>
 
 <div class="wall side" id="rightW" aria-hidden="true">
 <svg class="bgsvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" id="standsR"></svg>
-<div class="sidec"><div class="sbl">Scoreboard</div><div class="sb" id="sbScore">0 – 0</div><div class="sbl">Goals – Saves</div><div class="dots" id="dots"></div></div>
+<div class="sidec"><div class="sbl">Scoreboard</div><div class="sb" id="sbScore">0 – 0</div><div class="sbl" id="sbLab">Goals – Saves</div><div class="dots" id="dots"></div></div>
 <div class="g2" id="g2R"></div><span class="lab" id="labR">Right wall: scoreboard</span></div>
 </div>
-<p class="playnote">Sunderland red and white, with no club crest or player images: those would need the Foundation's approval. Prototype: click an answer in the goal to take your penalty. In the real room, kids kick or throw a ball at the wall, or touch the answer. Quiz facts are draft and need checking by the content lead.</p>
+<p class="playnote">Sunderland red and white, with no club crest or player images: those need the Foundation's approval. Click a board, or anywhere on that half of the goal, to shoot; keys 1/2 or the arrow keys work too. In the real room players kick a foam football at the wall. Facilitators can launch straight into a game with <code>?age=primary|secondary|adult&amp;mode=squad|vs</code>. Questions are a first draft for club staff to check.</p>
 </div></main>
 
 <section class="band notesband" aria-labelledby="notes-title"><div class="wrap">
 <p class="kicker">From prototype to the real room</p>
 <h2 id="notes-title">How this becomes the real room</h2>
-<p class="lede">This page is a preview. On the day it runs across the projected walls of the Immersive Space, built from scenes and touch hotspots.</p>
+<p class="lede">This page is a preview. On the day it runs across the walls of the Immersive Space, launched by a facilitator from the iPad.</p>
 <ol class="notes">
-<li class="note"><span class="min">Scenes</span><h3>Each question is 3 scenes</h3><p>A question scene with 3 big answer hotspots (up to 12) or 6 (12 to 16), a "goal" scene and a "save" scene. 9 questions plus intro, 3 job cards and the final score come to about 33 scenes, all from one template.</p></li>
-<li class="note"><span class="min">Video</span><h3>Animations become videos</h3><p>The shot, keeper dive and cheering crowd are recorded from this prototype as short mp4 clips: one goal clip and one save clip per target (18 clips across both age groups), reused for every question.</p></li>
-<li class="note"><span class="min">Input</span><h3>Ball or touch</h3><p>Up to 12s get 3 big targets and simpler questions; 12 to 16s get 6 targets (four corners, two up the middle) and harder questions. Either way and the keeper stays in the middle so nothing is hidden. Targets are smaller, so test that the cameras can tell them apart. Ask Ben whether the touch cameras register a thrown ball; if not, kids slap the answer instead.</p></li>
-<li class="note"><span class="min">Head to head</span><h3>2-player mode</h3><p>Player 1 shoots at the left wall and Player 2 at the right, taking turns. Each goal has a keeper who saves wrong answers, just like single player. The front wall shows the question and score, and a 10th penalty means 5 each.</p></li>
-<li class="note"><span class="min">Careers</span><h3>Careers in every round</h3><p>Each round is set by a real job (nutritionist, physiotherapist, sports psychologist) with a job card at the end of the round. That keeps us on the client's careers brief.</p></li>
+<li class="note"><span class="min">Jobs</span><h3>The team behind the team</h3><p>Four real jobs at the club: groundsperson, physio, performance nutritionist and kit manager. Three questions each, then a job card with what they do, how to get in, and a quote from the real person (coming from club staff).</p></li>
+<li class="note"><span class="min">Left or right</span><h3>Every question is a 50/50</h3><p>One answer in each half of the goal. A hit anywhere on that half counts, so a foam ball only has to go the right way. Ben approved foam footballs; the walls are too thin for slapping.</p></li>
+<li class="note"><span class="min">Ages</span><h3>Pick who's playing</h3><p>Primary, Secondary or 16+. Each has its own 12 questions, so the same game works for school trips, SEND groups, college groups and older visitors.</p></li>
+<li class="note"><span class="min">Head to head</span><h3>Home v Away</h3><p>Split the room into two teams. Home shoots at the goal on the left wall, Away at the right, taking turns like a shootout. The front wall shows the question and the score.</p></li>
+<li class="note"><span class="min">Session</span><h3>Fits a 15 to 20 minute slot</h3><p>A game is about 4 minutes, so a group can play Squad then a Home v Away rematch. It goes back to the start screen after a minute with nobody playing.</p></li>
 </ol>
 </div></section>
 
@@ -261,93 +274,168 @@ Kick It Healthy</a>
 <a href="../">Back to home ↑</a>
 </div></footer>
 
+<script src="questions.js"></script>
 <script>
 {
-const QS={
-young:[
-{r:0,q:"How many portions of fruit and veg should you eat every day?",a:["1","At least 5","20"],c:1,why:"Aim for at least 5 portions of fruit and veg every day."},
-{r:0,q:"What's the best drink when you're playing football?",a:["Water","Fizzy drink","Energy drink"],c:0,why:"Water is best. Fizzy and energy drinks are full of sugar."},
-{r:0,q:"Which food gives you energy for the whole match?",a:["Sweets","Crisps","Pasta"],c:2,why:"Pasta gives you energy slowly, so it lasts the whole game."},
-{r:1,q:"What should you do before you play?",a:["Sit still","Warm up","Eat a big meal"],c:1,why:"A warm-up gets your body ready and stops you getting hurt."},
-{r:1,q:"How long should you be active every day?",a:["60 minutes","5 minutes","No time at all"],c:0,why:"Try to be active for about an hour every day. Football counts!"},
-{r:1,q:"You hurt your ankle. What should you do?",a:["Keep playing","Run it off","Stop and tell an adult"],c:2,why:"Stop, rest it and tell an adult. Playing on can make it worse."},
-{r:2,q:"How much sleep do kids your age need?",a:["4 hours","9 to 12 hours","20 hours"],c:1,why:"Kids need about 9 to 12 hours of sleep to grow and feel great."},
-{r:2,q:"You feel nervous before a match. What helps?",a:["Big deep breaths","Shouting","Skipping breakfast"],c:0,why:"Slow, deep breaths help you feel calm. Footballers do it too!"},
-{r:2,q:"What helps you sleep well?",a:["Gaming late","Fizzy drink","Screens off early"],c:2,why:"Turning screens off before bed helps your brain get ready to sleep."}],
-teen:[
-{r:0,q:"What's the most free sugar people aged 11+ should have a day?",a:["10g","120g","30g","200g","60g","90g"],c:2,why:"The NHS says no more than 30g of free sugar a day for 11+, about 7 sugar cubes. One can of cola has about 35g."},
-{r:0,q:"What's protein's main job after training?",a:["Instant energy","Repair muscles","Hydrate you","Burn fat","Store vitamins","Better eyesight"],c:1,why:"Protein helps your muscles repair and grow after exercise."},
-{r:0,q:"Why aren't energy drinks recommended for under-16s?",a:["Too much protein","Too cold","Too many vitamins","Too much caffeine","Not fizzy enough","Too salty"],c:3,why:"They're high in caffeine and sugar, which can affect sleep, mood and heart rate."},
-{r:1,q:"What does the E in RICE injury treatment stand for?",a:["Exercise","Energy","Effort","Ease","Elevation","Extension"],c:4,why:"RICE is Rest, Ice, Compression, Elevation. Raising the injury helps reduce swelling."},
-{r:1,q:"Which of these is a dynamic warm-up?",a:["Leg swings","Sitting stretch","Lying down","Holding a stretch","Standing still","A nap"],c:0,why:"Dynamic warm-ups use movement, like leg swings and high knees, to get muscles ready."},
-{r:1,q:"UK guidance: young people should average at least how much activity a day?",a:["10 minutes","20 minutes","30 minutes","45 minutes","5 minutes","60 minutes"],c:5,why:"The UK Chief Medical Officers say 5 to 18 year olds should average at least 60 minutes a day."},
-{r:2,q:"How many hours of sleep do teenagers need?",a:["4 to 5","5 to 6","6 to 7","8 to 10","12 to 14","15+"],c:3,why:"Teenagers need about 8 to 10 hours to recover, learn and stay focused."},
-{r:2,q:"Screen light at night reduces which sleep hormone?",a:["Adrenaline","Insulin","Melatonin","Oestrogen","Thyroxine","Glucagon"],c:2,why:"Blue light from screens reduces melatonin, the hormone that makes you sleepy."},
-{r:2,q:"In box breathing, how many seconds is each step?",a:["1","2","10","20","4","30"],c:4,why:"Box breathing: in for 4, hold for 4, out for 4, hold for 4. It calms nerves before big moments."}]};
-const EXTRA={young:{r:3,q:"What's a good snack after training?",a:["Banana","Sweets","Crisps"],c:0,why:"A banana gives you energy back and is full of goodness."},
-teen:{r:3,q:"How many glasses of fluid does the NHS say to aim for each day?",a:["1","2","3","20","6 to 8","None"],c:4,why:"The NHS says aim for 6 to 8 glasses of fluid a day, and more when you're training."}};
-let Q=QS.young;
-const R=[
-{name:"Fuel up",host:"Sports nutritionist",job:"Sports nutritionists plan what players eat and drink so they have the energy to train, play and recover.",route:"Route in: college course in sport or science, then a nutrition degree or apprenticeship."},
-{name:"Fit to play",host:"Physiotherapist",job:"Physiotherapists help players avoid injuries and get back on the pitch when they're hurt.",route:"Route in: college course in sport or science, then a physiotherapy degree or degree apprenticeship."},
-{name:"Mind games",host:"Sports psychologist",job:"Sports psychologists help players stay calm, confident and focused under pressure.",route:"Route in: college course, then a psychology degree and further training."}];
-const POSS={young:[{x:22,y:44},{x:50,y:40},{x:78,y:44}],teen:[{x:22,y:39},{x:38,y:40},{x:22,y:61},{x:78,y:39},{x:62,y:40},{x:78,y:61}]};
-let POS=POSS.young;
+// Content (questions, jobs, age bands) lives in questions.js next to this page.
+const QS=window.KIH_QUESTIONS,R=window.KIH_ROUNDS,AGES=window.KIH_AGES;
+const TEAMS=[{name:'Home',colour:'#d71920'},{name:'Away',colour:'#2f7bf5'}];
+// The two answer boards, as % of the wall: one in each half of the goal.
+const POS=[{x:34,y:49},{x:66,y:49}];
 const $=id=>document.getElementById(id);
-const S={i:0,goals:0,saves:0,res:[],busy:true,age:null};
+const params=new URLSearchParams(location.search);
+const WALL=params.get('wall');const KIOSK=WALL==='front'||WALL==='room';
+const S={i:0,goals:0,saves:0,sc:[0,0],res:[],busy:true,age:null,mode:'squad',Q:[],fresh:true,tm:0};
+const two=()=>S.mode==='vs';
+const team=()=>two()?S.i%2:-1;
 
-function stands(el){let s='<defs><pattern id="sh" width="6" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#d71920"/><rect x="3" width="3" height="16" fill="#fff"/></pattern></defs><rect width="400" height="300" fill="#141414"/>';const kits=['url(#sh)','url(#sh)','url(#sh)','#d71920','#111111','#ffffff'];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;for(let row=0;row<7;row++){for(let k=0;k<14;k++){const x=k*29+(row%2)*14+6,y=40+row*36;s+=`<g class="crowd" style="animation-delay:${(rnd()*.3).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="7" fill="#f2c79b"/><rect x="${x-9}" y="${y+7}" width="18" height="16" rx="5" fill="${kits[Math.floor(rnd()*kits.length)]}" stroke="#111" stroke-width=".5"/></g>`}}s+='<rect y="270" width="400" height="15" fill="#fff"/><text x="200" y="281.5" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="11" fill="#d71920" text-anchor="middle">KICK IT HEALTHY · KICK IT HEALTHY · KICK IT HEALTHY</text><rect y="285" width="400" height="15" fill="#178a45"/>';el.innerHTML=s}
-stands($('standsL'));stands($('standsR'));
+// ---------- The look: a flat SVG drawn in perspective so it reads as 3D ----------
+// A pinhole camera stands at the penalty spot area, 1.3 m up. A point X metres sideways, Y metres up and Z metres
+// away lands on screen at x = 783 + X*F/Z, y = 520 + (1.32 - Y)*F/Z. The goal line is 20 m away.
+const F=2732,CX=783,HY=520,CH=1.32;
+const px=(X,Z)=>CX+X*F/Z, py=(Y,Z)=>HY+(CH-Y)*F/Z;
+function crowdRows(x0,x1,yTop,yBot,rows,size0,size1,seed){
+  // rows of fans from the back (small, high) to the front (bigger, low); shirts in red/white stripes, red, black, white
+  let s='',sd=seed;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const kits=['url(#shirt)','url(#shirt)','#d71920','#111','#fff','#d71920'];
+  for(let r=0;r<rows;r++){const t=r/(rows-1),y=yTop+(yBot-yTop)*t,sz=size0+(size1-size0)*t,step=sz*2.15;
+    s+=`<g class="crowd" style="animation-delay:${(rnd()*.3).toFixed(2)}s" opacity="${(.55+.45*t).toFixed(2)}">`;
+    for(let x=x0+(r%2)*step/2;x<x1;x+=step){const k=kits[Math.floor(rnd()*kits.length)];
+      s+=`<circle cx="${x.toFixed(1)}" cy="${(y-sz*.9).toFixed(1)}" r="${(sz*.55).toFixed(1)}" fill="#e8b48a"/><rect x="${(x-sz*.75).toFixed(1)}" y="${(y-sz*.35).toFixed(1)}" width="${(sz*1.5).toFixed(1)}" height="${(sz*1.2).toFixed(1)}" rx="${(sz*.35).toFixed(1)}" fill="${k}"/>`}
+    s+='</g>'}
+  return s}
+function pitchSVG(){
+  const W=1566,H=1080;let s=`<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060a"/><stop offset="1" stop-color="#1c0a0d"/></linearGradient>
+<radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,255,235,.7)"/><stop offset=".35" stop-color="rgba(255,255,235,.18)"/><stop offset="1" stop-color="rgba(255,255,235,0)"/></radialGradient>
+<linearGradient id="post" x1="0" x2="1"><stop offset="0" stop-color="#a9a9a9"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#c8c8c8"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9b9b9"/></linearGradient>
+<pattern id="net" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26" stroke="rgba(255,255,255,.5)" stroke-width="1.6"/></pattern>
+<pattern id="netS" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L16 16M16 0L0 16" stroke="rgba(255,255,255,.32)" stroke-width="1.2"/></pattern>
+<pattern id="shirt" width="6" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#d71920"/><rect x="3" width="3" height="16" fill="#fff"/></pattern>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(0,0,0,.45)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></linearGradient>
+<linearGradient id="led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1e"/><stop offset="1" stop-color="#050506"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".55" r=".75"><stop offset=".6" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.55)"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+  // stands: upper tier, a dark gap, lower tier, all receding
+  s+=`<polygon points="0,70 ${W},70 ${W},330 0,330" fill="#17171b"/>`+crowdRows(-10,W+10,95,320,7,9,15,11);
+  s+=`<rect y="330" width="${W}" height="16" fill="#0c0c0e"/><rect y="346" width="${W}" height="6" fill="#d71920"/>`;
+  s+=`<polygon points="0,352 ${W},352 ${W},566 0,566" fill="#1d1d22"/>`+crowdRows(-10,W+10,382,560,6,15,21,29);
+  // roof and floodlights
+  s+=`<polygon points="0,0 ${W},0 ${W},70 0,70" fill="#0b0b0e"/><polygon points="0,70 ${W},70 ${W},84 0,84" fill="#2a2a30"/>`;
+  [[110,40],[W-110,40],[520,28],[W-520,28]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="230" fill="url(#fl)"/><rect x="${x-60}" y="${y-14}" width="120" height="28" rx="5" fill="#fffbe6"/>`});
+  // LED advertising boards on the far touchline (0.9 m tall, 26 m away)
+  const by0=py(.9,26),by1=py(0,26);
+  s+=`<rect y="${by0}" width="${W}" height="${by1-by0}" fill="url(#led)"/><rect y="${by0}" width="${W}" height="3" fill="#333"/>`;
+  s+=`<text x="${W/2}" y="${(by0+by1)/2+14}" font-family="Barlow Condensed, sans-serif" font-style="italic" font-weight="800" font-size="46" fill="#d71920" text-anchor="middle" letter-spacing="2">KICK IT HEALTHY <tspan fill="#fff">·</tspan> <tspan fill="#fff">THE TEAM BEHIND THE TEAM</tspan> <tspan fill="#fff">·</tspan> KICK IT HEALTHY <tspan fill="#fff">·</tspan> <tspan fill="#fff">WHAT JOB WILL YOU DO?</tspan></text>`;
+  // grass: mowing bands every 3 m, each one drawn between its near and far edge, so they get taller closer to you
+  s+=`<rect y="${by1}" width="${W}" height="${H-by1}" fill="#1b8c45"/>`;
+  for(let z=26,k=0;z>3&&py(0,z)<H;z-=3,k++){const y0=py(0,z),y1=Math.min(H,py(0,Math.max(z-3,2.5)));s+=`<rect y="${y0.toFixed(1)}" width="${W}" height="${(y1-y0).toFixed(1)}" fill="${k%2?'#1f9a4c':'#178a41'}"/>`}
+  s+=`<rect y="${by1}" width="${W}" height="${(py(0,14)-by1).toFixed(0)}" fill="url(#fade)"/>`;
+  // white lines: goal line, six-yard box, penalty spot (all in perspective)
+  const ln=(X1,Z1,X2,Z2,w)=>`<line x1="${px(X1,Z1).toFixed(1)}" y1="${py(0,Z1).toFixed(1)}" x2="${px(X2,Z2).toFixed(1)}" y2="${py(0,Z2).toFixed(1)}" stroke="#f4f4f4" stroke-width="${w}" stroke-linecap="round"/>`;
+  s+=ln(-60,20,60,20,5)+ln(-9.16,20,-9.16,14.5,5)+ln(9.16,20,9.16,14.5,5)+ln(-9.16,14.5,9.16,14.5,6)+ln(-60,30,-34,14.5,4);
+  s+=`<ellipse cx="${CX}" cy="${py(0,9).toFixed(1)}" rx="16" ry="5" fill="#f4f4f4"/>`;
+  // the goal: front frame 20 m away, back of the net 22 m away, so you can see inside it
+  const gz=20,bz=22.2,gw=3.66,gh=2.44;
+  const fl=px(-gw,gz),fr=px(gw,gz),ft=py(gh,gz),fb=py(0,gz),bl=px(-gw,bz),br=px(gw,bz),bt=py(gh*.92,bz),bb=py(0,bz);
+  s+=`<polygon points="${fl},${fb} ${fr},${fb} ${fr+40},${fb+18} ${fl-40},${fb+18}" fill="rgba(0,0,0,.28)"/>`;            // shadow on the grass
+  s+=`<polygon points="${bl},${bt} ${br},${bt} ${br},${bb} ${bl},${bb}" fill="rgba(0,0,0,.35)"/><polygon points="${bl},${bt} ${br},${bt} ${br},${bb} ${bl},${bb}" fill="url(#net)"/>`; // back net
+  s+=`<polygon points="${fl},${ft} ${bl},${bt} ${bl},${bb} ${fl},${fb}" fill="url(#netS)"/><polygon points="${fr},${ft} ${br},${bt} ${br},${bb} ${fr},${fb}" fill="url(#netS)"/>`; // side nets
+  s+=`<polygon points="${fl},${ft} ${fr},${ft} ${br},${bt} ${bl},${bt}" fill="url(#netS)"/>`; // roof net
+  s+=`<path d="M${bl} ${bb}V${bt}H${br}V${bb}" fill="none" stroke="#cfcfcf" stroke-width="6"/><line x1="${bl}" y1="${bb}" x2="${fl}" y2="${fb}" stroke="#ddd" stroke-width="4"/><line x1="${br}" y1="${bb}" x2="${fr}" y2="${fb}" stroke="#ddd" stroke-width="4"/>`;
+  s+=`<rect x="${fl-12}" y="${ft-12}" width="24" height="${fb-ft+12}" fill="url(#post)"/><rect x="${fr-12}" y="${ft-12}" width="24" height="${fb-ft+12}" fill="url(#post)"/><rect x="${fl-12}" y="${ft-12}" width="${fr-fl+24}" height="24" fill="url(#bar)"/>`;
+  s+=`<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
+  return s}
+function sideStands(el,seed){
+  // side walls: the stands, viewed along the touchline, rows getting smaller towards the top
+  let s=`<defs><pattern id="shirt${seed}" width="6" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#d71920"/><rect x="3" width="3" height="16" fill="#fff"/></pattern><linearGradient id="ss${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0c"/><stop offset="1" stop-color="#202026"/></linearGradient></defs><rect width="400" height="300" fill="url(#ss${seed})"/>`;
+  s+=crowdRows(-5,405,40,262,9,5,13,seed).replace(/url\(#shirt\)/g,`url(#shirt${seed})`);
+  s+='<rect y="268" width="400" height="14" fill="#0b0b0d"/><text x="200" y="279" font-family="Barlow Condensed, sans-serif" font-weight="800" font-style="italic" font-size="11" fill="#d71920" text-anchor="middle">KICK IT HEALTHY · THE TEAM BEHIND THE TEAM · KICK IT HEALTHY</text><rect y="282" width="400" height="18" fill="#178a41"/>';
+  el.innerHTML=s}
+$('pitchSVG').innerHTML=pitchSVG();sideStands($('standsL'),7);sideStands($('standsR'),13);
+const goalSVG=$('pitchSVG').outerHTML;
 
-const N=()=>Q.length;
-const goalSVG=$('front').querySelector('.bgsvg').outerHTML;
-function hud(){const two=S.players===2;$('hGoals').textContent=two?`${S.sc[0]} – ${S.sc[1]}`:S.goals;$('hQ').textContent=Math.min(S.i+1,N());$('hQn').textContent=N();$('sbScore').textContent=`${S.goals} – ${S.saves}`;$('dots').innerHTML=Q.map((_,k)=>`<i class="${S.res[k]===1?'g':S.res[k]===0?'s':''}"></i>`).join('');
-if(two){const t=S.i%2;$('duel').innerHTML=`<div class="sc"><div class="p ${t===0?'on':''}"><span>Player 1</span><b>${S.sc[0]}</b></div><span>–</span><div class="p ${t===1?'on':''}"><span>Player 2</span><b>${S.sc[1]}</b></div></div><div class="turn">${t===0?'← Player 1, shoot at the left goal':'Player 2, shoot at the right goal →'}</div>`}}
-function stage(){return S.players===2?(S.i%2===0?$('g2L'):$('g2R')):$('front')}
-function place(){const st=stage();['tgts','keeper','ball','banner'].forEach(id=>st.appendChild($(id)));if(S.players===2){$('g2L').classList.toggle('wait',st!==$('g2L'));$('g2R').classList.toggle('wait',st!==$('g2R'))}}
-function resetShot(){const b=$('ball');b.style.transition='none';b.style.left='50%';b.style.top='90%';b.style.width='7%';void b.offsetWidth;b.style.transition='';$('keeper').style.left='50%';$('keeper').style.top='59%';$('keeper').style.transform='translate(-50%,-50%)';$('banner').className='banner';$('fb').hidden=true}
-function show(){resetShot();place();const q=Q[S.i],r=R[q.r];$('rnd').textContent=q.r===3?'Final penalty · the decider':`Round ${q.r+1} · ${r.name} · set by a ${r.host.toLowerCase()}`;if(q.r<3)$('hostName').textContent=r.host;$('qText').textContent=q.q;
-$('tgts').innerHTML=q.a.map((a,k)=>`<button class="tgt${S.age==='young'?' big':''}" type="button" data-k="${k}" style="left:${POS[k].x}%;top:${POS[k].y}%">${a}</button>`).join('');S.busy=false;hud()}
-function shoot(k){if(S.busy)return;S.busy=true;const q=Q[S.i],ok=k===q.c,p=POS[k],two=S.players===2;const b=$('ball'),kp=$('keeper');
-document.querySelectorAll('.tgt').forEach(t=>t.disabled=true);
-b.style.left=p.x+'%';b.style.top=p.y+'%';b.style.width='4.5%';
-{if(ok){const away=POS.filter((_,j)=>j!==k).sort((m,n)=>Math.abs(n.x-p.x)-Math.abs(m.x-p.x))[0];kp.style.left=(away.x<50?36:64)+'%';kp.style.top=away.y+'%';kp.style.transform=`translate(-50%,-50%) rotate(${away.x<50?-70:70}deg)`}
-else{kp.style.left=p.x+'%';kp.style.top=p.y+'%';kp.style.transform=`translate(-50%,-50%) rotate(${p.x<50?-50:50}deg)`}}
-setTimeout(()=>{const bn=$('banner');bn.textContent=ok?'GOAL!':'SAVED!';bn.className='banner on'+(ok?'':' save');
-document.querySelector(`.tgt[data-k="${k}"]`).classList.add(ok?'right':'wrong');if(!ok)document.querySelector(`.tgt[data-k="${q.c}"]`).classList.add('right');
-S.res[S.i]=ok?1:0;if(two){if(ok)S.sc[S.i%2]++}else{ok?S.goals++:S.saves++}hud();
-if(ok&&!two){[$('leftW'),$('rightW')].forEach(w=>{w.classList.remove('cheer');void w.offsetWidth;w.classList.add('cheer')})}
-const who=two?`Player ${S.i%2+1}: `:'';$('fbText').textContent=who+(ok?'Get in! ':'Saved! ')+q.why;$('fb').hidden=false;ring()},600)}
+// ---------- Game ----------
+const N=()=>S.Q.length;
+function hud(){const T=TEAMS;
+  $('hScoreL').innerHTML=two()?`${T[0].name} <b>${S.sc[0]}</b> – <b>${S.sc[1]}</b> ${T[1].name}`:`Goals <b id="hGoals">${S.goals}</b>`;
+  $('hQ').textContent=Math.min(S.i+1,N()||1);$('hQn').textContent=N()||12;
+  $('sbScore').textContent=two()?`${S.sc[0]} – ${S.sc[1]}`:`${S.goals} – ${S.saves}`;$('sbLab').textContent=two()?`${T[0].name} – ${T[1].name}`:'Goals – Saves';
+  $('dots').innerHTML=S.Q.map((_,k)=>`<i class="${S.res[k]===1?'g':S.res[k]===0?'s':''}"></i>`).join('');
+  if(two()){const t=team();$('duel').innerHTML=`<div class="sc"><div class="p ${t===0?'on':''}" style="--tc:${T[0].colour}"><span>${T[0].name}</span><b>${S.sc[0]}</b></div><span>–</span><div class="p ${t===1?'on':''}" style="--tc:${T[1].colour}"><span>${T[1].name}</span><b>${S.sc[1]}</b></div></div><div class="turn">${t===0?`← ${T[0].name}, shoot at the left goal`:`${T[1].name}, shoot at the right goal →`}</div>`}}
+function stage(){return two()?(S.i%2===0?$('g2L'):$('g2R')):$('front')}
+const MOVERS=['tgts','kshadow','keeper','bshadow','ball','banner'];
+function place(){const st=stage();MOVERS.forEach(id=>st.appendChild($(id)));if(two()){$('g2L').classList.toggle('wait',st!==$('g2L'));$('g2R').classList.toggle('wait',st!==$('g2R'))}}
+function resetShot(){const b=$('ball'),bs=$('bshadow'),kp=$('keeper'),ks=$('kshadow');[b,bs].forEach(e=>e.style.transition='none');b.classList.remove('fly');b.style.left='50%';b.style.top='84.5%';b.style.width='5.2%';bs.style.left='50%';bs.style.top='87.5%';bs.style.width='6%';void b.offsetWidth;[b,bs].forEach(e=>e.style.transition='');
+  kp.style.left='50%';kp.style.top='53%';kp.style.transform='translate(-50%,-50%)';kp.classList.add('idle');ks.style.left='50%';ks.style.width='15%';$('banner').className='banner';$('fb').hidden=true}
+function show(){resetShot();place();const q=S.Q[S.i],r=R[q.r],t=team();
+  $('rnd').textContent=(t>=0?`${TEAMS[t].name} to shoot · `:'')+`Job ${q.r+1} of ${R.length} · ${r.host} · left or right?`;
+  document.querySelector('.q').style.setProperty('--qc',t>=0?TEAMS[t].colour:'');
+  $('hostName').textContent=r.host;$('qText').textContent=q.q;
+  $('tgts').innerHTML=q.a.map((a,k)=>`<button class="tgt" type="button" data-k="${k}" style="left:${POS[k].x}%;top:${POS[k].y}%"><span class="lr">${k?'Right →':'← Left'}</span>${a}</button>`).join('');S.busy=false;hud()}
+function shoot(k){if(S.busy||!S.Q[S.i])return;S.busy=true;const q=S.Q[S.i],ok=k===q.c,p=POS[k],o=POS[1-k];const b=$('ball'),bs=$('bshadow'),kp=$('keeper'),ks=$('kshadow');
+  document.querySelectorAll('.tgt').forEach(t=>t.disabled=true);
+  b.classList.add('fly');b.style.left=p.x+'%';b.style.top=p.y+'%';b.style.width='2.6%';bs.style.left=p.x+'%';bs.style.top='65%';bs.style.width='3%';
+  kp.classList.remove('idle');
+  // Keeper: dives the wrong way if you're right (goal), straight at the ball if you're wrong (save)
+  const d=ok?o:p;kp.style.left=(ok?(d.x<50?38:62):d.x)+'%';kp.style.top=(ok?60:p.y+4)+'%';kp.style.transform=`translate(-50%,-50%) rotate(${d.x<50?-68:68}deg)`;ks.style.left=(ok?(d.x<50?38:62):d.x)+'%';ks.style.width='22%';
+  setTimeout(()=>{const bn=$('banner');bn.textContent=ok?'GOAL!':'SAVED!';bn.className='banner on'+(ok?'':' save');setTimeout(()=>bn.classList.remove('on'),1800);
+    document.querySelector(`.tgt[data-k="${k}"]`).classList.add(ok?'right':'wrong');if(!ok)document.querySelector(`.tgt[data-k="${q.c}"]`).classList.add('right');
+    S.res[S.i]=ok?1:0;if(ok){S.goals++;if(two())S.sc[team()]++}else S.saves++;hud();
+    if(ok){[$('leftW'),$('rightW'),$('front')].forEach(w=>{w.classList.remove('cheer');void w.offsetWidth;w.classList.add('cheer')})}
+    const who=two()?`${TEAMS[team()].name}: `:'';$('fbText').textContent=who+(ok?'Get in! ':'Saved! ')+q.why;$('fb').hidden=false;ring()},600)}
 function ring(){const f=$('ringFg');f.style.transition='none';f.style.strokeDashoffset='0';void f.getBoundingClientRect();f.style.transition='stroke-dashoffset 7s linear';f.style.strokeDashoffset='113.1';clearTimeout(S.tm);S.tm=setTimeout(next,7000)}
-function jobCard(r){const c=$('card'),x=R[r],T=7;c.innerHTML=`<div class="k">End of round ${r+1} · the real job behind it</div><h3>${x.host}</h3><p>${x.job}</p><p><b>${x.route}</b></p><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next round loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="cardRing" cx="22" cy="22" r="18" fill="none" stroke="#d71920" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg>`;c.hidden=false;const cr=$('cardRing');void cr.getBoundingClientRect();cr.style.transition=`stroke-dashoffset ${T}s linear`;cr.style.strokeDashoffset='113.1';clearTimeout(S.tm);S.tm=setTimeout(()=>{c.hidden=true;show()},T*1000)}
-function finale(){const c=$('card');let head,msg;if(S.players===2){const[a,b]=S.sc;head=a===b?`It's a draw, ${a} – ${b}!`:`Player ${a>b?1:2} wins ${Math.max(a,b)} – ${Math.min(a,b)}!`;msg='Great game, both of you.'}else{head=`${S.goals} goals out of ${N()}`;msg=S.goals>=7?'Player of the match!':S.goals>=4?'Solid performance!':'Keep training, you’ll get there!'}
-c.innerHTML=`<div class="k">Full time</div><h3>${head}</h3><p>${msg}</p><p>You just met three real jobs in sport: sports nutritionist, physiotherapist and sports psychologist. Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus({preventScroll:true});$('again').onclick=restart}
-function next(){$('fb').hidden=true;const done=S.i;S.i++;if(S.i>=N()){finale();return}if(S.i%3===0){resetShot();jobCard(Q[done].r);return}show()}
-function setMode(n){['tgts','keeper','ball','banner'].forEach(id=>$('front').insertBefore($(id),$('fb')));S.players=n;$('room').classList.toggle('two',n===2);$('duel').hidden=n!==2;const cl=pre=>goalSVG.replace('class="bgsvg"','class="gsvg"').replace(/id="/g,'id="'+pre).replace(/url\(#/g,'url(#'+pre);$('g2L').innerHTML=n===2?cl('gl'):'';$('g2R').innerHTML=n===2?cl('gr'):'';$('labL').textContent=n===2?'Left wall: Player 1 goal':'Left wall: stands';$('labR').textContent=n===2?'Right wall: Player 2 goal':'Right wall: scoreboard';$('front').querySelector('.lab').textContent=n===2?'Front wall: question and score':'Front wall: goal (touch or ball)'}
-function restart(){clearTimeout(S.tm);S.fresh=true;S.i=0;S.goals=0;S.saves=0;S.sc=[0,0];S.res=[];S.busy=true;setMode(1);resetShot();place();$('tgts').innerHTML='';$('qText').textContent='Pick your squad';$('rnd').textContent='Kick It Healthy';$('ageTag').textContent='Pick a squad';hud();picker()}
-function picker(){const c=$('card');if(WALL==='front'){S.players=1;agePick();return}c.innerHTML=`<div class="k">Welcome to matchday</div><h3>How many players?</h3><div class="ages"><button class="btn age" type="button" data-n="1">1 player<small>Beat the keeper</small></button><button class="btn age" type="button" data-n="2">2 players<small>Take turns, a goal each</small></button></div>`;c.hidden=false;c.querySelector('.age').focus({preventScroll:true});c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.players=+b.dataset.n;agePick()})}
-function agePick(){const c=$('card');c.hidden=false;c.innerHTML=`<div class="k">${S.players===2?'2 players':'1 player'}</div><h3>Pick your squad</h3><p>Choose your age group to start the shoot-out.</p><div class="ages"><button class="btn age" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn age" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`;c.querySelector('.age').focus({preventScroll:true});c.querySelectorAll('.age').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;Q=S.players===2?QS[S.age].concat(EXTRA[S.age]):QS[S.age];POS=POSS[S.age];setMode(S.players);S.fresh=false;$('ageTag').textContent=(S.players===2?'2 players · ':'')+(S.age==='young'?'Up to 12':'12 to 16');c.hidden=true;show()})}
-// WALL MODE. ?wall=front shows only the goal wall full screen (one 1566x1080 surface, single player).
+function jobCard(r){const c=$('card'),x=R[r],T=8;
+  const quote=x.quote?`<blockquote>“${x.quote}”${x.quoteBy?`<cite>${x.quoteBy}</cite>`:''}</blockquote>`:'';
+  c.innerHTML=`<div class="k">Job ${r+1} of ${R.length} · meet the team behind the team</div><h3>${x.host}</h3><p>${x.job}</p>${quote}<p><b>${x.route}</b></p><svg class="ring" viewBox="0 0 44 44" role="progressbar" aria-label="Next job loading"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="cardRing" cx="22" cy="22" r="18" fill="none" stroke="#d71920" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg>`;
+  c.hidden=false;const cr=$('cardRing');void cr.getBoundingClientRect();cr.style.transition=`stroke-dashoffset ${T}s linear`;cr.style.strokeDashoffset='113.1';clearTimeout(S.tm);S.tm=setTimeout(()=>{c.hidden=true;show()},T*1000)}
+function finale(){const c=$('card'),T=TEAMS;let head,msg;
+  if(two()){const[a,b]=S.sc;head=`${T[0].name} ${a} – ${b} ${T[1].name}`;msg=a===b?"It's a draw! Both teams know their stuff.":`${T[a>b?0:1].name} win the shootout!`}
+  else{head=`${S.goals} goal${S.goals===1?'':'s'} out of ${N()}`;const r=S.goals/N();msg=r>=.75?'Player of the match!':r>=.4?'Solid performance!':'Keep training, you’ll get there!'}
+  const jobs=[...new Set(S.Q.map(q=>R[q.r].host.toLowerCase()))];
+  c.innerHTML=`<div class="k">Full time</div><h3>${head}</h3><p>${msg}</p><p>You just met ${jobs.length} real jobs at a football club: ${jobs.join(', ')}. Which one could you do? Ask the Foundation team how to find out more.</p><button class="btn" type="button" id="again">Play again</button>`;c.hidden=false;$('again').focus({preventScroll:true});$('again').onclick=restart}
+function next(){clearTimeout(S.tm);$('fb').hidden=true;const done=S.i;S.i++;if(S.i>=N()){resetShot();finale();return}if(S.Q[S.i].r!==S.Q[done].r){resetShot();$('tgts').innerHTML='';jobCard(S.Q[done].r);return}show()}
+function setMode(mode){MOVERS.forEach(id=>$('front').insertBefore($(id),$('fb')));S.mode=mode;const v=mode==='vs';$('room').classList.toggle('two',v);$('duel').hidden=!v;
+  const cl=pre=>goalSVG.replace('class="bgsvg"','class="gsvg"').replace(/id="/g,'id="'+pre).replace(/url\(#/g,'url(#'+pre);$('g2L').innerHTML=v?cl('gl'):'';$('g2R').innerHTML=v?cl('gr'):'';
+  $('labL').textContent=v?`Left wall: ${TEAMS[0].name} goal`:'Left wall: stands';$('labR').textContent=v?`Right wall: ${TEAMS[1].name} goal`:'Right wall: scoreboard';$('front').querySelector('.lab').textContent=v?'Front wall: question and score':'Front wall: goal (foam ball or touch)'}
+function restart(){clearTimeout(S.tm);Object.assign(S,{fresh:true,i:0,goals:0,saves:0,sc:[0,0],res:[],busy:true,age:null,Q:[]});setMode('squad');resetShot();place();$('tgts').innerHTML='';$('qText').textContent='Meet the team behind the team';$('rnd').textContent='Kick It Healthy';$('ageTag').textContent='Pick your players';$('hostName').textContent='The team behind the team';hud();
+  // The facilitator can skip the start screens from the iPad: ?age=primary|secondary|adult&mode=squad|vs
+  const pa=params.get('age'),pm=params.get('mode');if(QS[pa]&&(pm==='squad'||pm==='vs')){start(pa,pm);return}
+  agePick()}
+function agePick(){const c=$('card');c.hidden=false;c.innerHTML=`<div class="k">Welcome to matchday</div><h3>Meet the team behind the team</h3><p>Every question is about a real job at a football club. Kick the ball at the answer: <b>left</b> or <b>right</b>. Get it wrong and the keeper saves it!</p><p>Who's playing?</p><div class="ages">${AGES.map(a=>`<button class="btn age" type="button" data-age="${a.id}">${a.label}<small>${a.sub}</small></button>`).join('')}</div>`;
+  c.querySelector('.age').focus({preventScroll:true});c.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>WALL==='front'?start(b.dataset.age,'squad'):modePick(b.dataset.age))}
+function modePick(age){const c=$('card'),T=TEAMS;c.innerHTML=`<div class="k">How do you want to play?</div><h3>Squad or shootout?</h3><div class="ages"><button class="btn age" type="button" data-mode="squad">Squad<small>Everyone together, take turns</small></button><button class="btn age" type="button" data-mode="vs">${T[0].name} v ${T[1].name}<small>Two teams, a goal each</small></button></div>`;
+  c.querySelector('.age').focus({preventScroll:true});c.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(age,b.dataset.mode))}
+function start(age,mode){if(WALL==='front')mode='squad';S.age=age;
+  // a[0] is always the right answer in questions.js; swap sides at random so it isn't always on the left
+  S.Q=QS[age].map(q=>{const sw=Math.random()<.5;return{...q,a:sw?[q.a[1],q.a[0]]:[q.a[0],q.a[1]],c:sw?1:0}});
+  setMode(mode);S.fresh=false;const A=AGES.find(a=>a.id===age);$('ageTag').textContent=(mode==='vs'?`${TEAMS[0].name} v ${TEAMS[1].name} · `:'Squad · ')+`${A.label} (${A.sub})`;$('card').hidden=true;show()}
+
+// WALL MODE. ?wall=front shows only the goal wall full screen (one 1566x1080 surface, Squad mode only).
 // ?wall=room shows left, front and right walls side by side full screen (one output spanning 3 walls, 4698x1080).
 // No parameter keeps the normal preview page.
-const WALL=new URLSearchParams(location.search).get('wall');const KIOSK=WALL==='front'||WALL==='room';
 if(KIOSK){document.body.classList.add('kiosk','wall-'+WALL);document.addEventListener('contextmenu',e=>e.preventDefault())}
 // Idle reset: in wall mode, go back to the start screen after 60 seconds with nobody touching the wall
 const IDLE_MS=60000;let lastInput=Date.now();
 ['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{lastInput=Date.now()},{passive:true,capture:true}));
 if(KIOSK)setInterval(()=>{if(!S.fresh&&Date.now()-lastInput>IDLE_MS)restart()},5000);
-// Input. Touch walls usually send a touch or a mouse click. pointerdown fires the moment the wall registers contact,
-// which suits a quick slap or a ball hit better than click (click needs a clean press and release on the same spot).
-// click stays for keyboard users. shoot() ignores repeats because S.busy is set on the first hit.
+// Input. The room's IR cameras send a foam-ball hit or a touch as a click. pointerdown fires the moment the wall
+// registers contact. A hit on a board answers it; a hit anywhere else on the goal wall counts for that half
+// (left half = left answer), so a foam ball only has to go the right way. shoot() ignores repeats while S.busy.
 let lastPtr=0;
 document.addEventListener('pointerdown',e=>{lastPtr=Date.now();const t=e.target.closest('.tgt');if(t){shoot(+t.dataset.k);return}
-const b=e.target.closest('.card .btn');if(b&&KIOSK){b.click()}},{passive:true});
+  const b=e.target.closest('.card .btn');if(b){if(KIOSK)b.click();return}
+  if(S.busy||e.target.closest('.card,.fb,.hud'))return;const st=stage();if(!st.contains(e.target))return;
+  const r=st.getBoundingClientRect();shoot(e.clientX<r.left+r.width/2?0:1)},{passive:true});
 // In wall mode a button already fired on pointerdown, so swallow the mouse click that follows it
 document.addEventListener('click',e=>{if(KIOSK&&e.isTrusted&&Date.now()-lastPtr<800&&e.target.closest('.card .btn')){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('click',e=>{const t=e.target.closest('.tgt');if(t)shoot(+t.dataset.k)});
+// Keyboard: 1 or left arrow = left answer, 2 or right arrow = right answer
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.card'))return;if(e.key==='1'||e.key==='ArrowLeft')shoot(0);else if(e.key==='2'||e.key==='ArrowRight')shoot(1)});
 $('restart').addEventListener('click',restart);
 restart();
 }
+</script>
 </script>
 </body>
 </html>

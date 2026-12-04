@@ -3,11 +3,13 @@
 Static site, no build step.
 
 - `index.html`: promotional website (B2)
-- `game/index.html`: playable quiz prototype (A7 / B6)
-- `game3d/`: first 3D version in Babylon.js (see `game3d/README.md`), same wall modes
+- `game/index.html`: the game (A7 / B6). A 2D page drawn in perspective so it looks 3D. Content in `game/questions.js`
+- `game3d/`: Babylon.js 3D experiment, on hold since 4 Dec 2026 (kept, but no longer linked from the site)
 
-The home page links to both games (hero buttons and the "Fancy a penalty?" cards). The 2D page uses the
-same nav, fonts, colours and footer as the home page, and has a 2D / 3D switch at the top.
+Since the client meeting on 4 Dec 2026 the game is about real jobs at a football club: four jobs, left-or-right
+answers, three age bands (Primary, Secondary, 16+), Squad or Home v Away, and foam-ball friendly input (a hit
+anywhere on that half of the goal counts). Facilitators can skip the start screens with
+`game/?age=primary|secondary|adult&mode=squad|vs` (add `&wall=room` for the walls).
 
 ## Cloudflare Pages
 - Framework preset: None
@@ -16,8 +18,8 @@ same nav, fonts, colours and footer as the home page, and has a 2D / 3D switch a
 - Custom domain: add it under the Pages project > Custom domains
 
 ## Running it on the touch walls
-- `game/?wall=front`: goal wall only, full screen, 1 player (one 1566x1080 surface)
-- `game/?wall=room`: left, front and right walls side by side, full screen, 1 or 2 players (one 4698x1080 output)
+- `game/?wall=front`: goal wall only, full screen, Squad mode (one 1566x1080 surface)
+- `game/?wall=room`: left, front and right walls side by side, full screen, Squad or Home v Away (one 4698x1080 output)
 - `game/`: normal preview page with notes
 
 Wall mode hides the page chrome and cursor, sizes text to the wall height, fires answers on the first
