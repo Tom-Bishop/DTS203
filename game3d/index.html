@@ -45,6 +45,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#070b18;color:var(--in
 .card .k{font:600 .8em/1.2 Inter,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
 .card h2{margin:.3em 0 .4em;font:700 2em/1.1 Fredoka,sans-serif}
 .card p{margin:.5em 0;line-height:1.4}
+.card blockquote{margin:.8em 0;padding:.6em 1em;border-left:.3em solid var(--red);background:#f5f5f5;text-align:left;font-style:italic}
+.card cite{display:block;margin-top:.4em;font:600 .8em/1.2 Inter,sans-serif;font-style:normal;color:var(--grey)}
 .choices{display:flex;gap:1em;justify-content:center;margin-top:1em;flex-wrap:wrap}
 .btn{font:700 1.3em/1.1 Fredoka,sans-serif;background:var(--red);color:#fff;border:0;border-radius:.7em;padding:.7em 1.3em;cursor:pointer;min-width:8em;box-shadow:0 .25em 0 #8d140f}
 .btn small{display:block;font:500 .6em/1.3 Inter,sans-serif;opacity:.9;margin-top:.3em}
@@ -70,12 +72,12 @@ body.wall-room{--u:min(.3333vw,1.6vh)}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="3D stadium with a goal, a keeper and answer targets"></canvas>
+<canvas id="c" aria-label="3D stadium with a goal, a keeper and two answer boards, left and right"></canvas>
 
 <div id="ui">
   <div class="hud">
     <div class="pill" id="hRound">Kick It Healthy</div>
-    <div class="pill">Penalty <b id="hQ">1</b>/<span id="hQn">3</span> · Goals <b id="hGoals">0</b></div>
+    <div class="pill">Penalty <b id="hQ">1</b>/<span id="hQn">12</span> · <span id="hScore">Goals <b>0</b></span></div>
   </div>
   <div class="q" id="qBox" hidden><div class="k" id="qKicker">Round 1</div><h1 id="qText"></h1></div>
   <div class="banner" id="banner">GOAL!</div>

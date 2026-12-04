@@ -20,7 +20,7 @@ const KIOSK = WALL === "front" || WALL === "room";
 const LOW = params.get("low") === "1";          // ?low=1 for a slow PC
 
 const SETTINGS = {
-  roundsToPlay: 1,        // 1 = this first slice (round 1 only). Set to 3 for the full game.
+  roundsToPlay: 4,        // how many jobs (rounds) to play. 4 = all of them, 3 questions each.
   answerSeconds: 7,       // how long the "why" message stays before the next penalty
   jobCardSeconds: 8,      // how long the "real job" card stays up
   idleResetMs: 60000,     // wall mode: back to the start screen after 60s with no touches
@@ -32,10 +32,15 @@ const SETTINGS = {
   sound: true,            // a made-up crowd roar on goals (no audio files needed)
   // Camera: where the player "stands". z is distance from the goal line (negative = in front).
   camera: { x: 0, y: 1.45, z: -12.5, lookY: 0.95, fov: 0.62 },
-  ballSpot: -8.5          // where the ball sits. A real penalty spot is -11, closer reads better on a wall.
+  ballSpot: -8.5,         // where the ball sits. A real penalty spot is -11, closer reads better on a wall.
+  // Foam ball: a ball hit lands wherever it lands. With this on, a hit anywhere on the LEFT half of the
+  // front wall answers left, and anywhere on the RIGHT half answers right, even if it misses the board.
+  halfWallAnswers: true,
+  teams: [ { name: "Home", colour: "#e2231a" }, { name: "Away", colour: "#2f7bf5" } ]  // head-to-head mode
 };
+// The facilitator can skip the start screen from the iPad: ?age=primary|secondary|adult and ?mode=squad|vs
 
-const QS = window.KIH_QUESTIONS, ROUNDS = window.KIH_ROUNDS, TARGETS = window.KIH_TARGETS;
+const QS = window.KIH_QUESTIONS, ROUNDS = window.KIH_ROUNDS, TARGETS = window.KIH_TARGETS, AGES = window.KIH_AGES;
 const $ = id => document.getElementById(id);
 const C3 = hex => B.Color3.FromHexString(hex);
 
@@ -289,7 +294,7 @@ function buildFloodlights() {
 // Advertising boards with scrolling healthy messages (no club or sponsor logos).
 let boardTex;
 function buildBoards() {
-  const msgs = ["KICK IT HEALTHY", "DRINK WATER", "WARM UP FIRST", "5 A DAY", "SLEEP WELL", "BREATHE DEEP", "ACTIVE 60 MINS"];
+  const msgs = ["KICK IT HEALTHY", "THE TEAM BEHIND THE TEAM", "GROUNDSPERSON", "PHYSIO", "NUTRITIONIST", "KIT MANAGER", "WHAT JOB WILL YOU DO?"];
   boardTex = canvasTexture("boards", 2048, 128, (ctx, w, h) => {
     ctx.fillStyle = "#111"; ctx.fillRect(0, 0, w, h);
     ctx.font = "700 74px Fredoka, sans-serif"; ctx.textBaseline = "middle";
@@ -333,9 +338,10 @@ function drawScoreboard() {
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillStyle = "#e2231a"; ctx.font = "700 64px Fredoka, sans-serif"; ctx.fillText("KICK IT HEALTHY", w / 2, 62);
   ctx.fillStyle = "#fff"; ctx.font = "700 120px Fredoka, sans-serif";
-  ctx.fillText(`${S.goals}  –  ${S.saves}`, w / 2, 185);
+  const vs = S.mode === "vs";
+  ctx.fillText(vs ? `${S.score[0]}  –  ${S.score[1]}` : `${S.goals}  –  ${S.saves}`, w / 2, 185);
   ctx.font = "600 40px Inter, sans-serif"; ctx.fillStyle = "#ffd23f";
-  ctx.fillText("GOALS          SAVES", w / 2, 285);
+  ctx.fillText(vs ? `${SETTINGS.teams[0].name.toUpperCase()}          ${SETTINGS.teams[1].name.toUpperCase()}` : "GOALS          SAVES", w / 2, 285);
   scoreTex.update();
 }
 
@@ -445,9 +451,9 @@ scene.onBeforeRenderObservable.add(() => {
 // One board per answer, floating in the goal mouth. Each has its own little canvas texture with the answer on it.
 const targets = [];
 function buildTargets() {
-  for (let k = 0; k < 6; k++) {
+  for (let k = 0; k < 2; k++) {
     const p = B.MeshBuilder.CreatePlane("target" + k, { width: 1, height: 1 }, scene);
-    const tex = new B.DynamicTexture("tt" + k, { width: 512, height: 240 }, scene, true);
+    const tex = new B.DynamicTexture("tt" + k, { width: 512, height: 256 }, scene, true);
     tex.hasAlpha = true;
     const m = new B.StandardMaterial("tm" + k, scene);
     m.diffuseTexture = tex; m.emissiveTexture = tex; m.useAlphaFromDiffuseTexture = true; m.disableLighting = true;
@@ -461,17 +467,17 @@ function buildTargets() {
 }
 // state: "idle", "right", "wrong" (changes the colour)
 function drawTarget(k, text, state = "idle") {
-  const tex = targets[k].metadata.tex, ctx = tex.getContext(), w = 512, h = 240;
+  const tex = targets[k].metadata.tex, ctx = tex.getContext(), w = 512, h = 256;
   ctx.clearRect(0, 0, w, h);
   const fill = { idle: "#ffffff", right: "#1e9b4f", wrong: "#555a63" }[state];
   const ink = state === "idle" ? "#141414" : "#ffffff";
   ctx.fillStyle = fill; ctx.strokeStyle = state === "idle" ? "#e2231a" : "#ffffff"; ctx.lineWidth = 14;
   roundRect(ctx, 10, 10, w - 20, h - 20, 46); ctx.fill(); ctx.stroke();
   ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  // shrink the text until it fits on two lines
-  let size = 92, lines;
+  // shrink the text until it fits on three lines
+  let size = 84, lines;
   do { ctx.font = `700 ${size}px Fredoka, sans-serif`; lines = wrap(ctx, text, w - 70); size -= 4; }
-  while ((lines.length > 2 || lines.length * size * 1.1 > h - 50) && size > 30);
+  while ((lines.length > 3 || lines.length * size * 1.1 > h - 50) && size > 26);
   lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.08 + 4));
   tex.update();
 }
@@ -485,7 +491,7 @@ function wrap(ctx, text, max) {
   out.push(cur); return out;
 }
 function layoutTargets(q) {
-  const L = TARGETS[S.age];
+  const L = TARGETS;
   targets.forEach((p, k) => {
     const on = k < q.a.length;
     p.setEnabled(on);
@@ -499,14 +505,19 @@ function layoutTargets(q) {
 }
 
 // ============================================================ 6. GAME FLOW
-const S = { i: 0, goals: 0, saves: 0, busy: true, age: null, Q: [], fresh: true, timer: 0 };
+// mode: "squad" (everyone together) or "vs" (Home v Away take turns, like a shootout)
+const S = { i: 0, goals: 0, saves: 0, busy: true, age: null, mode: null, score: [0, 0], Q: [], fresh: true, timer: 0 };
+const team = () => (S.mode === "vs" ? S.i % 2 : -1);   // whose penalty it is in head-to-head
 
 function hud() {
   const q = S.Q[S.i], r = q ? ROUNDS[q.r] : null;
-  $("hRound").textContent = r ? `Round ${q.r + 1} · ${r.name}` : "Kick It Healthy";
+  $("hRound").textContent = r ? `Job ${q.r + 1} · ${r.host}` : "Kick It Healthy";
   $("hQ").textContent = Math.min(S.i + 1, S.Q.length || 1);
-  $("hQn").textContent = S.Q.length || 3;
-  $("hGoals").textContent = S.goals;
+  $("hQn").textContent = S.Q.length || 12;
+  const T = SETTINGS.teams;
+  $("hScore").innerHTML = S.mode === "vs"
+    ? `${T[0].name} <b>${S.score[0]}</b> – <b>${S.score[1]}</b> ${T[1].name}`
+    : `Goals <b>${S.goals}</b>`;
   drawScoreboard();
 }
 
@@ -524,7 +535,9 @@ function showQuestion() {
   resetShot();
   attract = false;
   const q = S.Q[S.i], r = ROUNDS[q.r];
-  $("qKicker").textContent = `Round ${q.r + 1} · ${r.name} · set by a ${r.host.toLowerCase()}`;
+  const t = team();
+  $("qKicker").textContent = (t >= 0 ? `${SETTINGS.teams[t].name} to shoot · ` : "") + `${r.host} · left or right?`;
+  $("qBox").style.borderBottomColor = t >= 0 ? SETTINGS.teams[t].colour : "";
   $("qText").textContent = q.q;
   $("qBox").hidden = false;
   layoutTargets(q);
@@ -536,7 +549,7 @@ async function shoot(k) {
   if (S.busy) return;
   S.busy = true;
   const q = S.Q[S.i], ok = k === q.c;
-  const spot = TARGETS[S.age].spots[k];
+  const spot = TARGETS.spots[k];
   targets.forEach(p => (p.renderingGroupId = 0));   // now the keeper can be in front of the boards
   sfxKick();
 
@@ -565,6 +578,7 @@ async function shoot(k) {
     tween(0.22, e => { ball.position = B.Vector3.Lerp(from, inNet, e); netNode.position.z = Math.sin(e * Math.PI) * 0.35; })
       .then(() => tween(0.45, e => { ball.position.y = lerp(inNet.y, 0.12, e * e); }));
     S.goals++;
+    if (team() >= 0) S.score[team()]++;
     cheerUntil = clock + 3.2; shake = 0.035;
     sfxCheer();
   } else {
@@ -649,39 +663,73 @@ function jobCard(r, then) {
   targets.forEach(p => p.setEnabled(false));
   $("qBox").hidden = true;
   const x = ROUNDS[r];
-  const c = card(`<div class="k">End of round ${r + 1} · the real job behind it</div><h2>${x.host}</h2><p>${x.job}</p><p><b>${x.route}</b></p>
+  const quote = x.quote ? `<blockquote>“${x.quote}”${x.quoteBy ? `<cite>${x.quoteBy}</cite>` : ""}</blockquote>` : "";
+  const c = card(`<div class="k">Job ${r + 1} of ${SETTINGS.roundsToPlay} · meet the team behind the team</div><h2>${x.host}</h2><p>${x.job}</p>${quote}<p><b>${x.route}</b></p>
     <svg class="ring" viewBox="0 0 44 44" style="width:3em;height:3em;margin-top:.4em" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#eee" stroke-width="6"/><circle id="cardRing" cx="22" cy="22" r="18" fill="none" stroke="#e2231a" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" transform="rotate(-90 22 22)"/></svg>`);
   countdown(SETTINGS.jobCardSeconds, () => { c.hidden = true; then(); }, "cardRing");
 }
 
 function finale() {
   attract = true;
-  const n = S.Q.length, g = S.goals, ratio = g / n;
-  const msg = ratio >= 0.75 ? "Player of the match!" : ratio >= 0.4 ? "Solid performance!" : "Keep training, you'll get there!";
+  const n = S.Q.length, g = S.goals, ratio = g / n, T = SETTINGS.teams;
+  let head, msg;
+  if (S.mode === "vs") {
+    const [a, b] = S.score;
+    head = `${T[0].name} ${a} – ${b} ${T[1].name}`;
+    msg = a === b ? "It's a draw! Both teams know their stuff." : `${T[a > b ? 0 : 1].name} win the shootout!`;
+  } else {
+    head = `${g} goal${g === 1 ? "" : "s"} out of ${n}`;
+    msg = ratio >= 0.75 ? "Player of the match!" : ratio >= 0.4 ? "Solid performance!" : "Keep training, you'll get there!";
+  }
   const jobs = [...new Set(S.Q.map(q => ROUNDS[q.r].host.toLowerCase()))];
-  const c = card(`<div class="k">Full time</div><h2>${g} goal${g === 1 ? "" : "s"} out of ${n}</h2><p>${msg}</p>
-    <p>You just met ${jobs.length === 1 ? "a real job" : jobs.length + " real jobs"} in sport: ${jobs.join(", ")}. Ask the Foundation team how to find out more.</p>
+  const c = card(`<div class="k">Full time</div><h2>${head}</h2><p>${msg}</p>
+    <p>You just met ${jobs.length === 1 ? "a real job" : jobs.length + " real jobs"} at a football club: ${jobs.join(", ")}. Which one could you do? Ask the Foundation team how to find out more.</p>
     <div class="choices"><button class="btn" type="button" id="again">Play again</button></div>`);
   onTap(c.querySelector("#again"), restart);
 }
 
 function restart() {
   clearTimeout(S.timer);
-  Object.assign(S, { i: 0, goals: 0, saves: 0, busy: true, age: null, Q: [], fresh: true });
+  Object.assign(S, { i: 0, goals: 0, saves: 0, busy: true, age: null, mode: null, score: [0, 0], Q: [], fresh: true });
   resetShot();
   attract = true;
   targets.forEach(p => p.setEnabled(false));
   $("qBox").hidden = true;
   hud();
-  const c = card(`<div class="k">Welcome to matchday</div><h2>Pick your squad</h2><p>Answer by shooting at the right board. Get it wrong and the keeper saves it!</p>
-    <div class="choices"><button class="btn" type="button" data-age="young">Up to 12<small>3 targets</small></button><button class="btn" type="button" data-age="teen">12 to 16<small>6 targets</small></button></div>`);
-  c.querySelectorAll("[data-age]").forEach(b => onTap(b, () => start(b.dataset.age)));
+  // The facilitator can pick both from the URL (?age=secondary&mode=vs) and skip this screen.
+  const pAge = params.get("age"), pMode = params.get("mode");
+  if (QS[pAge] && (pMode === "squad" || pMode === "vs")) return start(pAge, pMode);
+  pickAge();
+}
+
+// Start screen, step 1: who's playing? Sets how hard the questions are.
+function pickAge() {
+  const c = card(`<div class="k">Welcome to matchday</div><h2>Meet the team behind the team</h2>
+    <p>Every question is about a real job at a football club. Kick the ball at the answer: <b>left</b> or <b>right</b>. Get it wrong and the keeper saves it!</p>
+    <p>Who's playing?</p>
+    <div class="choices">${AGES.map(a => `<button class="btn" type="button" data-age="${a.id}">${a.label}<small>${a.sub}</small></button>`).join("")}</div>`);
+  c.querySelectorAll("[data-age]").forEach(b => onTap(b, () => pickMode(b.dataset.age)));
   if (!KIOSK) c.querySelector("button").focus();
 }
 
-function start(age) {
+// Step 2: play together, or split the room into two teams.
+function pickMode(age) {
+  const T = SETTINGS.teams;
+  const c = card(`<div class="k">How do you want to play?</div><h2>Squad or shootout?</h2>
+    <div class="choices"><button class="btn" type="button" data-mode="squad">Squad<small>Everyone together, take turns</small></button>
+    <button class="btn" type="button" data-mode="vs">${T[0].name} v ${T[1].name}<small>Two teams, a penalty each</small></button></div>`);
+  c.querySelectorAll("[data-mode]").forEach(b => onTap(b, () => start(age, b.dataset.mode)));
+  if (!KIOSK) c.querySelector("button").focus();
+}
+
+function start(age, mode = "squad") {
   S.age = age;
-  S.Q = QS[age].filter(q => q.r < SETTINGS.roundsToPlay);
+  S.mode = mode;
+  // a[0] is always the right answer in questions.js. Swap sides at random so it isn't always on the left.
+  S.Q = QS[age].filter(q => q.r < SETTINGS.roundsToPlay).map(q => {
+    const swap = Math.random() < 0.5;
+    return { ...q, a: swap ? [q.a[1], q.a[0]] : [q.a[0], q.a[1]], c: swap ? 1 : 0 };
+  });
   S.fresh = false;
   $("card").hidden = true;
   showQuestion();
@@ -720,12 +768,18 @@ function onTap(el, fn) {
 scene.onPointerObservable.add(info => {
   if (info.type !== B.PointerEventTypes.POINTERDOWN || S.busy) return;
   const pick = scene.pick(scene.pointerX, scene.pointerY, m => m.isEnabled() && m.metadata && m.metadata.answer !== undefined, false, frontCam);
-  if (pick && pick.hit) shoot(pick.pickedMesh.metadata.answer);
+  if (pick && pick.hit) return shoot(pick.pickedMesh.metadata.answer);
+  if (!SETTINGS.halfWallAnswers || !S.Q[S.i]) return;
+  // Missed the boards: use which half of the front wall was hit. In ?wall=room the front wall is the middle third.
+  const w = canvas.clientWidth, x = scene.pointerX;   // both in CSS pixels
+  const [lo, hi] = WALL === "room" ? [w / 3, (2 * w) / 3] : [0, w];
+  if (x >= lo && x <= hi) shoot(x < (lo + hi) / 2 ? 0 : 1);
 });
-// Keyboard: number keys 1-6 shoot at that answer (handy for testing).
+// Keyboard: 1 or left arrow = left answer, 2 or right arrow = right answer (handy for testing).
 addEventListener("keydown", e => {
-  const n = parseInt(e.key, 10);
-  if (n >= 1 && n <= 6 && S.Q[S.i] && n <= S.Q[S.i].a.length) shoot(n - 1);
+  if (!S.Q[S.i]) return;
+  if (e.key === "1" || e.key === "ArrowLeft") shoot(0);
+  else if (e.key === "2" || e.key === "ArrowRight") shoot(1);
 });
 onTap($("fb"), next);
 $("restart").addEventListener("click", restart);
